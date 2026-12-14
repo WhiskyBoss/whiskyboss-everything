@@ -1,5 +1,5 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
-/* Kavalan Sheet 圖表：長條圖 / 折線圖 / 圓餅圖（canvas）與插入圖表對話框。
+/* WhiskyBoss Sheet 圖表：長條圖 / 折線圖 / 圓餅圖（canvas）與插入圖表對話框。
    資料慣例：範圍第一列若為文字視為數列名稱，第一欄若為文字視為類別標籤。 */
 (function () {
   'use strict';

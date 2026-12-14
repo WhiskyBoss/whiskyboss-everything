@@ -1,7 +1,7 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 
 /*
- * Kavalan Everything — Voxelcraft 玩家與生存系統 (voxel-player)
+ * WhiskyBoss Everything — Voxelcraft 玩家與生存系統 (voxel-player)
  *
  * 本檔負責：玩家建立/序列化、傷害與死亡、飢餓與進食、空氣/火焰/凍結、
  * 經驗值與經驗球、狀態效果與藥水、日夜與天氣、遊戲模式與遊戲規則、

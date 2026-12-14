@@ -4,7 +4,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   var RPG = KOS.rpg = KOS.rpg || {};
 
   /* ============================================================
-     Kavalan Everything — RPG 渲染器 (rpg-render)
+     WhiskyBoss Everything — RPG 渲染器 (rpg-render)
      純 Canvas 2D 程序化繪圖:像素精靈、地磚、相機、粒子、
      浮動文字、預警圈、投射物、天氣、夜間光照、小地圖、
      世界地圖與 HUD 輔助。載入時不碰 document/canvas,

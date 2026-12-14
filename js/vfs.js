@@ -338,7 +338,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
   function welcomeText() {
     return [
-      '歡迎使用 Kavalan OS！',
+      '歡迎使用 WhiskyBoss OS！',
       '====================',
       '',
       '這是第 1001 個網站，一個完全在瀏覽器裡運作的作業系統。',
@@ -348,7 +348,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       '--------',
       '1. 點兩下桌面圖示，或按工作列左下角的開始按鈕開啟應用程式。',
       '2. 到「檔案總管」逛逛你的家目錄 /home/user。',
-      '3. 開啟 Programs/hello.kv，按執行看看 Kavalan Lang 程式語言。',
+      '3. 開啟 Programs/hello.kv，按執行看看 WhiskyBoss Lang 程式語言。',
       '4. 開啟 Sheets/預算範例.sheet，改改數字，公式會自動重算。',
       '5. 開啟 Cities/示範城市.city，蓋一座屬於你的城市。',
       '6. 打開「終端機」，輸入 help 看看有哪些指令。',
@@ -367,7 +367,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
   function manualText() {
     return [
-      'Kavalan OS 使用手冊',
+      'WhiskyBoss OS 使用手冊',
       '===================',
       '版本 1.0.0（第 1001 個網站）',
       '',
@@ -384,10 +384,10 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       '- 終端機：指令列介面，支援管線 |、重新導向 > >>、分號串接。',
       '- 檔案總管：瀏覽虛擬檔案系統，新增/改名/刪除/複製貼上/搜尋。',
       '- 文字編輯器：開啟與儲存 .txt、尋找取代、行號、字型大小。',
-      '- Kavalan Lang IDE：寫 .kv 程式，語法上色、自動完成、',
+      '- WhiskyBoss Lang IDE：寫 .kv 程式，語法上色、自動完成、',
       '  執行主控台、位元組碼反組譯、斷點除錯器。',
-      '- Kavalan Sheet：試算表，100+ 函式、圖表、CSV 匯入匯出。',
-      '- Kavalan City：城市模擬，區域規劃、電力/水源、預算、災害（示意）。',
+      '- WhiskyBoss Sheet：試算表，100+ 函式、圖表、CSV 匯入匯出。',
+      '- WhiskyBoss City：城市模擬，區域規劃、電力/水源、預算、災害（示意）。',
       '- 小畫家：筆刷、圖形、填滿、復原，可匯出 PNG。',
       '- 小算盤：標準與科學模式，附歷史紙帶。',
       '- 音樂播放器：WebAudio 合成晶片音樂與視覺化。',
@@ -418,7 +418,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       '      echo 你好 > ~/Documents/筆記.txt',
       '      kv run ~/Programs/sort.kv',
       '',
-      '五、Kavalan Lang 快速入門',
+      '五、WhiskyBoss Lang 快速入門',
       '-------------------------',
       'let name = "世界";',
       'fn fib(n) { if (n < 2) { return n; } return fib(n-1) + fib(n-2); }',
@@ -445,14 +445,14 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
   function helloProgram() {
     return [
-      '// hello.kv — 你的第一個 Kavalan Lang 程式',
-      'let name = "Kavalan";',
+      '// hello.kv — 你的第一個 WhiskyBoss Lang 程式',
+      'let name = "WhiskyBoss";',
       'let year = 2026;',
       '',
       'print("你好，${name}！");',
-      'print("歡迎來到 Kavalan OS，現在是 ${year} 年。");',
+      'print("歡迎來到 WhiskyBoss OS，現在是 ${year} 年。");',
       '',
-      'let langs = ["Kavalan Lang", "試算表公式", "城市模擬"];',
+      'let langs = ["WhiskyBoss Lang", "試算表公式", "城市模擬"];',
       'for (let lang of langs) {',
       '  print("內建好玩的東西：" + lang);',
       '}',
@@ -606,7 +606,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         {
           name: '說明',
           cells: {
-            A1: { raw: '這是 Kavalan Sheet 範例：改 B2:B6 的數字，合計與結餘會自動重算。' },
+            A1: { raw: '這是 WhiskyBoss Sheet 範例：改 B2:B6 的數字，合計與結餘會自動重算。' },
             A2: { raw: '公式範例：=SUM(B3:B6)、=B2-B7、=IF(B2=0,0,B8/B2)' },
             A3: { raw: '本範例僅供教育示意，不構成投資或理財建議。' }
           },
@@ -619,7 +619,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   }
 
   function citySeed() {
-    // Kavalan City 存檔格式 v1：tiles 每格為
+    // WhiskyBoss City 存檔格式 v1：tiles 每格為
     // [kindCode, level, pop, jobs, variant, burning]
     // kindCode: 0 草地 1 水域 2 森林 3 道路 4 住宅 5 商業 6 工業
     //           7 煤電 8 風電 9 太陽能 10 抽水站 11 警局 12 消防
@@ -724,7 +724,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
   function aboutText() {
     return [
-      'Kavalan OS',
+      'WhiskyBoss OS',
       '==========',
       '版本：1.0.0',
       '網站編號：第 1001 個網站',

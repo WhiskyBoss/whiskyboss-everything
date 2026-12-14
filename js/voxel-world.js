@@ -1,4 +1,4 @@
-/* Kavalan Everything — Voxelcraft 世界核心 (voxel-world.js)
+/* WhiskyBoss Everything — Voxelcraft 世界核心 (voxel-world.js)
  * 區塊儲存、光照傳播、方塊更新、流體、隨機刻、爆炸、天氣與存檔序列化。
  * 載入順序:voxel-blocks → voxel-gen → voxel-world → 其餘模組。
  * 本檔在 voxel-gen 缺席時以平坦地形退路運作,方便單獨測試。

@@ -1,5 +1,5 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
-/* Kavalan OS — Shell（終端機指令解譯器 + 終端機 App）
+/* WhiskyBoss OS — Shell（終端機指令解譯器 + 終端機 App）
  * 純邏輯部分不依賴 DOM，可在 Node 載入測試；UI 註冊以 document 守衛。
  * 指令回傳 { out: string, err?: string, code: number }：
  *   out 是標準輸出（管線傳遞用），err 直接送到 io.printErr（不進管線）。
@@ -474,11 +474,11 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   }
   function runReplLine(line, session, io) {
     var trimmed = line.trim(); if (trimmed === 'exit' || trimmed === 'quit') {
-      session.mode = null; io.print('已離開 Kavalan REPL。');
+      session.mode = null; io.print('已離開 WhiskyBoss REPL。');
       return 0;
     } if (!trimmed) return 0;
     if (!isObj(KOS.lang) || typeof KOS.lang.run !== 'function') {
-      io.printErr('kv: Kavalan 語言執行環境尚未載入'); session.mode = null;
+      io.printErr('kv: WhiskyBoss 語言執行環境尚未載入'); session.mode = null;
       return 1;
     } var result;
     try { result = KOS.lang.run(line, { args: [] }); }
@@ -695,11 +695,11 @@ var groups = [
 'rev', 'tee', 'base64', 'seq', 'yes']],
 ['系統資訊', ['date', 'cal', 'whoami', 'hostname', 'uname', 'env', 'export',
 'unset', 'which', 'apps', 'ps', 'kill', 'neofetch', 'uptime', 'id', 'history']],
-['Kavalan 專屬', ['kv', 'sheet', 'city']],
+['WhiskyBoss 專屬', ['kv', 'sheet', 'city']],
 ['其他', ['clear', 'cowsay', 'fortune', 'chmod', 'sudo', 'sleep', 'true',
 'false', 'man', 'exit', 'help']]
 ];
-var lines = ['Kavalan Shell — 可用指令（共 ' + Object.keys(COMMANDS).length + ' 個）',
+var lines = ['WhiskyBoss Shell — 可用指令（共 ' + Object.keys(COMMANDS).length + ' 個）',
 '支援管線 |、重新導向 > >>、; 依序執行、&& / || 條件執行、$變數、~ 家目錄、# 註解。', ''];
 groups.forEach(function (group) {
 lines.push('');
@@ -1342,11 +1342,11 @@ return ok('正在開啟 ' + path + ' …');
     var parsed = parseFlags('uname', args, { bool: 'asr' });
     if (parsed.error) return fail(parsed.error);
     if (parsed.flags.a) {
-      return ok('KavalanOS ' + HOSTNAME + ' ' + getVersion() +
+      return ok('WhiskyBossOS ' + HOSTNAME + ' ' + getVersion() +
         ' kvsh 瀏覽器核心 zh_TW.UTF-8');
     }
     if (parsed.flags.r) return ok(getVersion());
-    return ok('KavalanOS');
+    return ok('WhiskyBossOS');
   });
   def('uptime', '顯示系統開機至今的時間', 'uptime', function () {
     var boot = isObj(KOS.stats) ? KOS.stats.bootTime : null;
@@ -1495,16 +1495,16 @@ return ok('正在開啟 ' + path + ' …');
     var art = [
       '        _  __                    ', '       | |/ /  __ ___   __ _     ',
       '       | \' /  / _` \\ \\ / / _` |   ', '       | . \\ | (_| |\\ V / (_| |   ',
-      '       |_|\\_\\ \\__,_| \\_/ \\__,_|   ', '          K A V A L A N          ',
-      '      ~ 噶瑪蘭 · 瀏覽器作業系統 ~   '
+      '       |_|\\_\\ \\__,_| \\_/ \\__,_|   ', '       W H I S K Y B O S S       ',
+      '   ~ WhiskyBoss · 瀏覽器作業系統 ~   '
     ];
     var info = [
       session.env.USER + '@' + HOSTNAME,
       repeatStr('-', displayWidth(session.env.USER + '@' + HOSTNAME)),
-      '作業系統：Kavalan OS ' + getVersion(),
+      '作業系統：WhiskyBoss OS ' + getVersion(),
       '主機：瀏覽器虛擬機器',
       '核心：kvsh ' + getVersion(),
-      'Shell：Kavalan Shell（' + Object.keys(COMMANDS).length + ' 個指令）',
+      'Shell：WhiskyBoss Shell（' + Object.keys(COMMANDS).length + ' 個指令）',
       '已安裝 App：' + (apps ? apps.length + ' 個' : '未知'),
       '檔案系統用量：' + (used === null ? '未知' : formatSize(used)),
       '運作時間：' + (boot ? formatDuration(Date.now() - boot) : '未知'),
@@ -1577,7 +1577,7 @@ return ok('正在開啟 ' + path + ' …');
   def('fortune', '隨機抽一句今日籤言', 'fortune', function () {
     return ok(FORTUNES[Math.floor(Math.random() * FORTUNES.length)]);
   });
-  def('chmod', '更改檔案權限（在 Kavalan OS 裡僅供娛樂）', 'chmod <模式> <檔案...>',
+  def('chmod', '更改檔案權限（在 WhiskyBoss OS 裡僅供娛樂）', 'chmod <模式> <檔案...>',
     function (args, stdin, session) {
       if (args.length < 2) return fail('chmod: 用法 chmod <模式> <檔案...>');
       var mode = args[0];
@@ -1589,13 +1589,13 @@ return ok('正在開啟 ' + path + ' …');
       });
       if (missing.length) return fail('chmod: ' + missing[0] + ': 沒有這個檔案或目錄');
       return ok('已將 ' + args.slice(1).join('、') + ' 的權限設為 ' + mode +
-        '（心理作用版：Kavalan OS 的檔案本來就人人可讀寫）');
+        '（心理作用版：WhiskyBoss OS 的檔案本來就人人可讀寫）');
     });
   def('sudo', '以管理員身分執行（僅供娛樂）', 'sudo <指令...>', function (args, stdin, session) {
     if (!args.length) return fail('sudo: 請指定要執行的指令');
     var jokes = [
       session.env.USER + ' 不在 sudoers 名單裡。此事件將被記錄並報告給……你自己。',
-      '權限不足：這台瀏覽器裡你已經是最大的人了。', 'sudo 在 Kavalan OS 只是個裝飾品，直接輸入指令就好。'
+      '權限不足：這台瀏覽器裡你已經是最大的人了。', 'sudo 在 WhiskyBoss OS 只是個裝飾品，直接輸入指令就好。'
     ];
     return fail(jokes[Math.floor(Math.random() * jokes.length)]);
   });
@@ -1612,7 +1612,7 @@ return ok('正在開啟 ' + path + ' …');
     function (args, stdin, session, io) {
       if (session.mode === 'repl') {
         session.mode = null;
-        return ok('已離開 Kavalan REPL。');
+        return ok('已離開 WhiskyBoss REPL。');
       }
       var code = 0;
       if (args.length) {
@@ -1624,17 +1624,17 @@ return ok('正在開啟 ' + path + ' …');
       return { out: '再見！', code: code };
     });
 
-  /* ---------------- Kavalan 專屬：kv / sheet / city ---------------- */
+  /* ---------------- WhiskyBoss 專屬：kv / sheet / city ---------------- */
   function langReady() {
     return isObj(KOS.lang) && typeof KOS.lang.run === 'function';
   }
-  def('kv', 'Kavalan 語言：執行 .kv 檔案、進入 REPL、查看版本',
+  def('kv', 'WhiskyBoss 語言：執行 .kv 檔案、進入 REPL、查看版本',
     'kv run <檔案.kv> [參數...] | kv repl | kv version | kv help',
     function (args, stdin, session, io) {
       var sub = args[0];
       if (!sub || sub === 'help' || sub === '--help') {
         var lines = [
-          'Kavalan 語言（.kv）— Kavalan OS 內建的程式語言', '',
+          'WhiskyBoss 語言（.kv）— WhiskyBoss OS 內建的程式語言', '',
           '用法：', '  kv run <檔案.kv> [參數...]   執行程式，參數可由程式讀取',
           '  kv repl                      進入互動模式（輸入 exit 離開）', '  kv version                   顯示語言版本',
           '  kv examples                  列出範例程式（若有提供）', '  kv help                      顯示本說明'
@@ -1644,7 +1644,7 @@ return ok('正在開啟 ' + path + ' …');
       }
       if (sub === 'version' || sub === '--version' || sub === '-v') {
         var v = isObj(KOS.lang) && KOS.lang.version ? String(KOS.lang.version) : getVersion();
-        return ok('Kavalan 語言版本 ' + v + (langReady() ? '' : '（執行環境尚未載入）'));
+        return ok('WhiskyBoss 語言版本 ' + v + (langReady() ? '' : '（執行環境尚未載入）'));
       }
       if (sub === 'examples') {
         var examples = isObj(KOS.lang) ? KOS.lang.examples : null;
@@ -1656,15 +1656,15 @@ return ok('正在開啟 ' + path + ' …');
       }
       if (sub === 'repl') {
         if (!langReady()) {
-          return fail('kv: Kavalan 語言執行環境尚未載入，無法進入 REPL（請確認語言模組已啟動）');
+          return fail('kv: WhiskyBoss 語言執行環境尚未載入，無法進入 REPL（請確認語言模組已啟動）');
         }
         session.mode = 'repl';
-        return ok('Kavalan REPL — 輸入程式碼逐行執行，輸入 exit 離開。');
+        return ok('WhiskyBoss REPL — 輸入程式碼逐行執行，輸入 exit 離開。');
       }
       if (sub === 'run') {
         if (!args[1]) return fail('kv: 用法 kv run <檔案.kv> [參數...]');
         if (!langReady()) {
-          return fail('kv: Kavalan 語言執行環境尚未載入，無法執行 ' + args[1] +
+          return fail('kv: WhiskyBoss 語言執行環境尚未載入，無法執行 ' + args[1] +
             '（請確認語言模組已啟動）');
         }
         var path = resolvePath(session, args[1]);
@@ -1697,7 +1697,7 @@ return ok('正在開啟 ' + path + ' …');
     if (!id) return false;
     try { KOS.openApp(id, args); return true; } catch (e) { return false; }
   }
-  def('sheet', 'Kavalan 試算表資訊（sheet open [檔案] 開啟）', 'sheet [open [檔案]]',
+  def('sheet', 'WhiskyBoss 試算表資訊（sheet open [檔案] 開啟）', 'sheet [open [檔案]]',
     function (args, stdin, session) {
       if (args[0] === 'open') {
         if (args[1] && typeof KOS.openFile === 'function') {
@@ -1713,14 +1713,14 @@ return ok('正在開啟 ' + path + ' …');
       }
       var ready = isObj(KOS.sheet);
       var lines = [
-        'Kavalan 試算表 — 內建電子試算表引擎',
+        'WhiskyBoss 試算表 — 內建電子試算表引擎',
         '狀態：' + (ready ? '已載入' : '尚未載入'),
         '功能：公式計算、函數庫、圖表、CSV 匯入匯出', '用法：sheet open            開啟試算表',
         '      sheet open <檔案>     開啟指定的試算表檔案'
       ];
       return ok(lines.join('\n'));
     });
-  def('city', 'Kavalan 城市模擬資訊（city open 開啟）', 'city [open]',
+  def('city', 'WhiskyBoss 城市模擬資訊（city open 開啟）', 'city [open]',
     function (args) {
       if (args[0] === 'open') {
         if (openAppByCandidates(['city', 'city-sim', 'citysim'], {})) {
@@ -1730,7 +1730,7 @@ return ok('正在開啟 ' + path + ' …');
       }
       var ready = isObj(KOS.city);
       var lines = [
-        'Kavalan 城市 — 城市建造與模擬',
+        'WhiskyBoss 城市 — 城市建造與模擬',
         '狀態：' + (ready ? '已載入' : '尚未載入'),
         '功能：分區規劃、道路、預算、人口與交通模擬', '用法：city open             開啟城市模擬'
       ];
@@ -1841,7 +1841,7 @@ return ok('正在開啟 ' + path + ' …');
       refreshPrompt();
       scrollToBottom();
     }
-    appendLine('Kavalan OS ' + getVersion() + ' — 終端機（kvsh）', '#79c0ff');
+    appendLine('WhiskyBoss OS ' + getVersion() + ' — 終端機（kvsh）', '#79c0ff');
     appendLine('輸入 help 查看可用指令，Tab 補全，↑/↓ 翻歷史，Ctrl+L 清畫面。', '#8b949e');
     appendLine('');
     refreshPrompt();

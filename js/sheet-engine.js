@@ -1,6 +1,6 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 /*
- * Kavalan Sheet — spreadsheet engine (pure logic, no DOM).
+ * WhiskyBoss Sheet — spreadsheet engine (pure logic, no DOM).
  *
  * Formula AST node shapes (parseFormula):
  *   {t:'num', v, raw}            number literal (raw = source text)
@@ -1344,7 +1344,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   function deserialize(str) {
     var data = typeof str === 'string' ? JSON.parse(str) : str;
     if (!data || !Array.isArray(data.sheets)) {
-      throw new Error('不是有效的 Kavalan Sheet 檔案'); }
+      throw new Error('不是有效的 WhiskyBoss Sheet 檔案'); }
     var wb = createWorkbook();
     data.sheets.forEach(function (sheetData, index) {
       var sheet = createSheet(

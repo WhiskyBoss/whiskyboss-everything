@@ -1,4 +1,4 @@
-/* Kavalan Everything — Voxelcraft 生物系統 (voxel-mobs.js)
+/* WhiskyBoss Everything — Voxelcraft 生物系統 (voxel-mobs.js)
  *
  * 生物定義、AI 狀態機、A* 尋路-lite、生成規則、戰鬥、掉落、
  * 繁殖/馴服/交易、Boss-lite 與序列化。純邏輯、零外部相依，

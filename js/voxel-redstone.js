@@ -1,4 +1,4 @@
-/* Kavalan Everything — Voxelcraft 紅石 lite (voxel-redstone.js)
+/* WhiskyBoss Everything — Voxelcraft 紅石 lite (voxel-redstone.js)
  * 載入順序:voxel-blocks → voxel-gen → voxel-world → voxel-physics →
  *   voxel-craft → voxel-redstone → voxel-mobs → voxel-player →
  *   voxel-render → voxel-ui。本檔在其他模組缺席時仍可獨立載入與測試:

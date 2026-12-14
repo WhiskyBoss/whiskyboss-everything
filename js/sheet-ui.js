@@ -1,5 +1,5 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
-/* Kavalan Sheet 網格 UI：虛擬化渲染（52 欄 x 200 列）、選取/編輯/填滿把手、
+/* WhiskyBoss Sheet 網格 UI：虛擬化渲染（52 欄 x 200 列）、選取/編輯/填滿把手、
    格式化、條件格式、凍結窗格、排序/篩選、圖表疊加、CSV、復原/重做、VFS 存讀。
    所有狀態都在 open() closure 內，支援多視窗實例。 */
 (function () {
@@ -733,7 +733,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       if (filter) parts.push('篩選中（隱藏 ' + filter.hidden.size + ' 列）'); statsSpan.textContent = parts.join('　');
     }
     function updateTitle() {
-      var name = filePath ? filePath.split('/').pop() : '未命名.sheet'; win.setTitle('📊 ' + name + (dirty ? ' •' : '') + ' — Kavalan Sheet');
+      var name = filePath ? filePath.split('/').pop() : '未命名.sheet'; win.setTitle('📊 ' + name + (dirty ? ' •' : '') + ' — WhiskyBoss Sheet');
     }
     function renderTabs() {
       tabsEl.innerHTML = '';
@@ -1992,7 +1992,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   KOS.sheetUI = { open: open };
   if (KOS.registerApp) {
     KOS.registerApp({
-      id: 'sheet', name: 'Kavalan Sheet', icon: '📊', category: '辦公',
+      id: 'sheet', name: 'WhiskyBoss Sheet', icon: '📊', category: '辦公',
       width: 980, height: 640, open: open
     });
   }

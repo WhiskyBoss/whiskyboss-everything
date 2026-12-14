@@ -1,4 +1,4 @@
-/* Voxelcraft UI — game shell for Kavalan Everything (site #1002).
+/* Voxelcraft UI — game shell for WhiskyBoss Everything (site #1002).
    Owns: title/world screens, HUD, inventory/crafting/furnace/chest/creative,
    input (keyboard/mouse/touch), game loop, synthesized audio, chat/commands,
    debug overlay, statistics, achievements, pause/death, persistence.
@@ -3237,7 +3237,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
           '</div>' +
         '</div>' +
         '<div class="vx-title-footer">' +
-          '<span>Voxelcraft — Kavalan Everything #1002</span>' +
+          '<span>Voxelcraft — WhiskyBoss Everything #1002</span>' +
           '<span class="vx-title-footer-right">原創方塊沙盒 · 非官方作品 · 部分功能為示意</span>' +
         '</div>' +
       '</div>';
@@ -3631,7 +3631,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       '<div class="vx-panel-screen">' +
         '<h1 class="vx-screen-title">📜 製作人員</h1>' +
         '<div class="vx-scroll vx-credits">' +
-          '<p><strong>Voxelcraft</strong> — Kavalan Everything（站點 #1002）的方塊沙盒。</p>' +
+          '<p><strong>Voxelcraft</strong> — WhiskyBoss Everything（站點 #1002）的方塊沙盒。</p>' +
           '<p>地形生成、方塊與物品、物理、合成與熔煉、紅石、生物 AI、' +
           '玩家系統、渲染器與本介面，皆為原創 JavaScript 實作，零外部相依。</p>' +
           '<p>音效與音樂由 WebAudio 即時合成；圖示由 Canvas 程式繪製。</p>' +

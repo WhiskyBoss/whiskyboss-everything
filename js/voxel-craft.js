@@ -1,4 +1,4 @@
-/* Kavalan Everything — Voxelcraft crafting / inventory / furnace module.
+/* WhiskyBoss Everything — Voxelcraft crafting / inventory / furnace module.
  * Load order: voxel-blocks, voxel-gen, voxel-world, voxel-physics,
  * voxel-craft (this file), voxel-redstone, voxel-mobs, voxel-player,
  * voxel-render, voxel-ui.

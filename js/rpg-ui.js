@@ -1,4 +1,4 @@
-// Kavalan Everything — RPG 使用者介面與遊戲主迴圈 (site #1002)
+// WhiskyBoss Everything — RPG 使用者介面與遊戲主迴圈 (site #1002)
 // 標題/創角/遊戲畫面/HUD/背包/技能/任務/地圖/商店/製作/對話/
 // 隊伍/成就/設定/存讀檔/死亡與勝利畫面/教學,加上即時戰鬥膠水層、
 // 輸入 (鍵盤/滑鼠/觸控/手把)、敵人生成、掉落、區域與地城切換。
@@ -2210,11 +2210,11 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     }
     if (this.win && this.win.setTitle) {
       var titles = {
-        title: 'Kavalan RPG', create: 'Kavalan RPG — 建立角色',
-        game: 'Kavalan RPG — ' + zoneName(this.state.zoneId),
-        dead: 'Kavalan RPG — 你倒下了'
+        title: 'WhiskyBoss RPG', create: 'WhiskyBoss RPG — 建立角色',
+        game: 'WhiskyBoss RPG — ' + zoneName(this.state.zoneId),
+        dead: 'WhiskyBoss RPG — 你倒下了'
       };
-      call(this.win.setTitle.bind(this.win), null, titles[screen] || 'Kavalan RPG');
+      call(this.win.setTitle.bind(this.win), null, titles[screen] || 'WhiskyBoss RPG');
     }
   };
   Game.prototype.screenShell = function (cls) {
@@ -2249,7 +2249,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     var wrap = this.screenShell('rpg-title');
     var logo = el('div', 'rpg-title-logo', '⚔️');
     setStyle(logo, { fontSize: '64px', lineHeight: '1' });
-    var title = el('div', 'rpg-title-name', 'Kavalan RPG');
+    var title = el('div', 'rpg-title-name', 'WhiskyBoss RPG');
     setStyle(title, {
       fontSize: '52px', fontWeight: '900', letterSpacing: '3px',
       color: '#ffd54f', textShadow: '0 4px 24px rgba(255,167,38,.45)',
@@ -2303,7 +2303,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       wrap.appendChild(warn);
     }
     var foot = el('div', 'rpg-title-foot',
-      'Kavalan Everything · 站點 #1002 · 虛構世界,所有地名與角色皆為示意');
+      'WhiskyBoss Everything · 站點 #1002 · 虛構世界,所有地名與角色皆為示意');
     setStyle(foot, { marginTop: '22px', fontSize: '12px', opacity: '0.6' });
     wrap.appendChild(foot);
     this.startMusicForZone();
@@ -5268,7 +5268,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     this.updateQuestEvent({ type: 'reach', zoneId: zone.id });
     this.updateHud();
     if (this.win && this.win.setTitle) {
-      call(this.win.setTitle.bind(this.win), null, 'Kavalan RPG — ' + zoneName(zone.id));
+      call(this.win.setTitle.bind(this.win), null, 'WhiskyBoss RPG — ' + zoneName(zone.id));
     }
   };
   Game.prototype.loadMapData = function (map, zone, seed) {
@@ -7846,7 +7846,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   if (typeof document !== 'undefined' && KOS.registerApp) {
     KOS.registerApp({
       id: 'rpg',
-      name: 'Kavalan RPG',
+      name: 'WhiskyBoss RPG',
       icon: '⚔️',
       category: '遊戲',
       width: 1100,

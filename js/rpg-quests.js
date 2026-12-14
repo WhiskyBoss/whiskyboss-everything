@@ -4,7 +4,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   var RPG = KOS.rpg = KOS.rpg || {};
 
   /* ================================================================
-     Kavalan Everything — RPG 任務／對話／NPC／聲望系統
+     WhiskyBoss Everything — RPG 任務／對話／NPC／聲望系統
      純邏輯核心：可在 Node vm 以 stub KOS 載入，不碰 DOM。
      兄弟模組（gainXp / addItem / makeItem / countItem）在呼叫時
      才以 guard 方式查詢，缺席時退回角色物件的素樸欄位操作。

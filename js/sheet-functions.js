@@ -1,7 +1,7 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 KOS.sheet = KOS.sheet || {}; KOS.sheet.FUNCTIONS = KOS.sheet.FUNCTIONS || {};
 /*
- * Kavalan Sheet — spreadsheet function library (140+ functions).
+ * WhiskyBoss Sheet — spreadsheet function library (140+ functions).
  *
  * Plain script, no modules, no DOM. Each entry in KOS.sheet.FUNCTIONS is
  * { fn, min, max, desc, lazy?, volatile? } where fn(args, ctx) receives

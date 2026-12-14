@@ -4,7 +4,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 var V = KOS.voxel || (KOS.voxel = {});
 
 /* =====================================================================
- * voxel-gen.js — 程序化世界生成（Voxelcraft / Kavalan Everything #1002）
+ * voxel-gen.js — 程序化世界生成（Voxelcraft / WhiskyBoss Everything #1002）
  * 純邏輯、無 DOM 相依，可在 Node vm 中 headless 載入。
  * 決定性原則：所有隨機皆由 seed + 世界座標雜湊推導，
  * 不使用 Math.random / Date；同一 seed+座標永遠產生相同位元組。

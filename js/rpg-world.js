@@ -4,7 +4,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   var RPG = KOS.rpg = KOS.rpg || {};
 
   /* ================================================================
-     Kavalan Everything — RPG 世界模組 (rpg-world)
+     WhiskyBoss Everything — RPG 世界模組 (rpg-world)
      區域 / 程序化地圖 / A* 尋路 / 時鐘 / 天氣 / 商店經濟 /
      世界狀態 / 旅行遭遇 / 小地圖與世界地圖資料。
      純邏輯、零外部相依，可在 Node vm 以 stub KOS 載入。

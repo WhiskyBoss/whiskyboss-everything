@@ -1,4 +1,4 @@
-/* Kavalan Everything - Voxelcraft physics (voxel-physics.js)
+/* WhiskyBoss Everything - Voxelcraft physics (voxel-physics.js)
  *
  * Collision, movement, player controller, raycasting, projectiles,
  * item entities, falling blocks, primed TNT, boats, minecarts and
