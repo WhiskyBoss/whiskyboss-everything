@@ -1,4 +1,4 @@
-// Kavalan Studio — 合成器引擎 (js/daw-synth.js)
+// WhiskyBoss Studio — 合成器引擎 (js/daw-synth.js)
 // 七種引擎：類比減法 / FM / 波表 / 加法 / Karplus-Strong 撥弦 /
 // 噪音質地 / 模態物理。兩條路徑共用同一份參數定義：
 //   1. 純 DSP：renderNote() 直接算出 Float32Array，Node 可無頭測試，
@@ -1514,7 +1514,7 @@ KOS.daw = KOS.daw || {};
   function parsePreset(json) {
     var data = typeof json === 'string' ? JSON.parse(json) : json;
     if (!data || data.format !== 'kavalan-synth-preset') {
-      throw new Error('不是 Kavalan 合成器音色檔');
+      throw new Error('不是 WhiskyBoss 合成器音色檔');
     }
     if (!PARAMS_BY_ENGINE[data.engine]) throw new Error('未知引擎：' + data.engine);
     return {

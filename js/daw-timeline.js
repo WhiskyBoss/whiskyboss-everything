@@ -1,4 +1,4 @@
-// Kavalan Studio — 時間軸 / 編曲引擎（純邏輯，無 DOM；繪製由 daw-ui.js 負責）
+// WhiskyBoss Studio — 時間軸 / 編曲引擎（純邏輯，無 DOM；繪製由 daw-ui.js 負責）
 // Clip={id,name,startBeat,lengthBeats,notes,loopCount,muted,...}
 // Track={id,name,type,instrument,clips,volume,pan,mute,solo,effects,automation}
 // Project={bpm,tempoMap,timeSig,tracks,markers,loop,...}

@@ -6,7 +6,7 @@ globalThis.KOS = globalThis.KOS || {};
   var E = KOS.engine;
 
   /* ================================================================
-   * Kavalan Engine — AI 模組（純邏輯，無 DOM）
+   * WhiskyBoss Engine — AI 模組（純邏輯，無 DOM）
    * 內容：格子尋路（A* / Dijkstra / BFS / 流場）、視線判定、
    *       Steering 行為與群聚、有限狀態機、行為樹、效用 AI、
    *       感知系統、目標選擇／隊形／影響力地圖、GOAP 規劃。

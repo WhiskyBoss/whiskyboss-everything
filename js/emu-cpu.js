@@ -1,4 +1,4 @@
-// Kavalan 主機 KC-8 — CPU 核心與主機本體（console）
+// WhiskyBoss 主機 KC-8 — CPU 核心與主機本體（console）
 // ------------------------------------------------------------
 // 本檔負責：
 //   1. emu.OPCODES        256 格指令表（組譯器／反組譯器共用契約）
@@ -1951,7 +1951,7 @@
     if (!input) {
       return {
         title: '無卡帶',
-        author: 'Kavalan',
+        author: 'WhiskyBoss',
         desc: '',
         version: 1,
         entry: MEM.ROM_START,
@@ -1974,7 +1974,7 @@
     }
     return {
       title: obj.title || '未命名卡帶',
-      author: obj.author || 'Kavalan',
+      author: obj.author || 'WhiskyBoss',
       desc: obj.desc || '',
       version: obj.version || 1,
       entry: obj.entry != null ? (obj.entry & 0xFFFF) : MEM.ROM_START,
@@ -3327,7 +3327,7 @@
 
   Console.prototype.info = function () {
     return {
-      name: emu.CONSOLE_NAME || 'Kavalan 主機 KC-8',
+      name: emu.CONSOLE_NAME || 'WhiskyBoss 主機 KC-8',
       cartTitle: this.cart.title,
       cartAuthor: this.cart.author,
       bank: this.bank,

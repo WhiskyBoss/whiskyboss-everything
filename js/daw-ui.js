@@ -1,4 +1,4 @@
-/* Kavalan Studio — DAW 使用者介面（js/daw-ui.js）
+/* WhiskyBoss Studio — DAW 使用者介面（js/daw-ui.js）
    完整數位音樂工作站介面：傳輸列、編曲時間軸、鋼琴捲簾、步進音序、
    混音器、樂器/效果檢查器、自動化、樂理工具、視覺化與專案檔案。
    其他 DAW 模組（KOS.daw.{theory,core,synth,drums,sampler,effects,
@@ -830,7 +830,7 @@ KOS.daw = KOS.daw || {};
 
   /* 示範歌曲：C 大調流行進行 + 主旋律 + 鼓組，4 小節循環 */
   function makeDemoProject() {
-    var project = makeProjectBlank('示範歌曲 — Kavalan 之歌');
+    var project = makeProjectBlank('示範歌曲 — WhiskyBoss 之歌');
     project.bpm = 112;
     project.loop = { on: true, start: 0, end: PPQ * 16 };
     project.markers = [
@@ -1155,7 +1155,7 @@ KOS.daw = KOS.daw || {};
       writeVarLen(payload.length).forEach(function (b) { data.push(b); });
       payload.forEach(function (b) { data.push(b); });
     }
-    meta(conductor, 0x03, asciiBytes(project.name || 'Kavalan Studio'));
+    meta(conductor, 0x03, asciiBytes(project.name || 'WhiskyBoss Studio'));
     var mpqn = Math.round(60000000 / clamp(project.bpm, 30, 300));
     conductor.push(0x00, 0xFF, 0x51, 0x03,
       (mpqn >> 16) & 0xFF, (mpqn >> 8) & 0xFF, mpqn & 0xFF);
@@ -2941,7 +2941,7 @@ KOS.daw = KOS.daw || {};
       if (state.statusMsgEl) state.statusMsgEl.textContent = msg;
     };
     state.updateTitle = function () {
-      var title = '🎹 Kavalan Studio — ' + state.project.name +
+      var title = '🎹 WhiskyBoss Studio — ' + state.project.name +
         (state.dirty ? ' ●' : '');
       try { win.setTitle(title); } catch (e) { /* ignore */ }
       if (state.dirtyDotEl) state.dirtyDotEl.textContent = state.dirty ? '●' : '';
@@ -3096,7 +3096,7 @@ KOS.daw = KOS.daw || {};
     /* ============================================================ */
     var menubar = h('div', 'daw-menubar', null, root);
     var logo = h('span', 'daw-logo', null, menubar);
-    logo.innerHTML = '🎹 Kavalan <span class="daw-logo-accent">Studio</span>';
+    logo.innerHTML = '🎹 WhiskyBoss <span class="daw-logo-accent">Studio</span>';
     var openMenuEl = null;
     function closeMenu() {
       if (openMenuEl) { openMenuEl.remove(); openMenuEl = null; }
@@ -3203,7 +3203,7 @@ KOS.daw = KOS.daw || {};
             state.renderView();
           } },
         { label: '⌨ 快捷鍵一覽', action: function () { showShortcutsDialog(state); } },
-        { label: 'ℹ 關於 Kavalan Studio', action: function () { showAboutDialog(state); } }
+        { label: 'ℹ 關於 WhiskyBoss Studio', action: function () { showAboutDialog(state); } }
       ]);
     });
 
@@ -3567,7 +3567,7 @@ KOS.daw = KOS.daw || {};
     state.switchView('arrange');
     state.refreshTransport();
     state.updateStatusBar();
-    state.status('歡迎使用 Kavalan Studio — 按空白鍵播放，或載入示範歌曲 🎧');
+    state.status('歡迎使用 WhiskyBoss Studio — 按空白鍵播放，或載入示範歌曲 🎧');
     setTimeout(function () { try { root.focus(); } catch (e) { /* ignore */ } }, 60);
     return state;
   }
@@ -3976,7 +3976,7 @@ KOS.daw = KOS.daw || {};
     state.selectedTrackId = demo.tracks[4].id;
     state.selectedClipId = demo.tracks[4].clips[0].id;
     state.renderView();
-    notify('Kavalan Studio', '示範歌曲已載入，按空白鍵播放');
+    notify('WhiskyBoss Studio', '示範歌曲已載入，按空白鍵播放');
   }
   function confirmDiscard(state, action) {
     if (!state.dirty) { action(state); return; }
@@ -4008,7 +4008,7 @@ KOS.daw = KOS.daw || {};
       state.dirty = false;
       state.updateTitle();
       state.status('💾 已儲存至 ' + path);
-      notify('Kavalan Studio', '專案已儲存：' + path);
+      notify('WhiskyBoss Studio', '專案已儲存：' + path);
     } catch (err) {
       state.status('⚠️ 儲存失敗：' + err.message);
     }
@@ -4031,7 +4031,7 @@ KOS.daw = KOS.daw || {};
       }
       state.status('⬇ MIDI 已匯出：' + filename + '（' +
         Math.round(bytes.length / 1024 * 10) / 10 + ' KB）');
-      notify('Kavalan Studio', 'MIDI 已匯出：' + filename);
+      notify('WhiskyBoss Studio', 'MIDI 已匯出：' + filename);
     } catch (err) {
       state.status('⚠️ MIDI 匯出失敗：' + err.message);
     }
@@ -4053,7 +4053,7 @@ KOS.daw = KOS.daw || {};
       }
       state.status('⬇ WAV 已匯出：' + filename + '（' +
         Math.round(bytes.length / 1024 / 1024 * 10) / 10 + ' MB）');
-      notify('Kavalan Studio', 'WAV 已匯出：' + filename);
+      notify('WhiskyBoss Studio', 'WAV 已匯出：' + filename);
     }).catch(function (err) {
       dialog.close();
       state.status('⚠️ WAV 匯出失敗：' + err.message);
@@ -4263,10 +4263,10 @@ KOS.daw = KOS.daw || {};
     btn('關閉', actions, function () { dialog.close(); }, null, 'daw-btn daw-primary');
   }
   function showAboutDialog(state) {
-    var dialog = showDialog(state, 'ℹ 關於 Kavalan Studio');
+    var dialog = showDialog(state, 'ℹ 關於 WhiskyBoss Studio');
     var status = moduleStatus();
     var lines = [
-      'Kavalan Studio 是 Kavalan Everything（第 1002 個網站）內建的數位音樂工作站，',
+      'WhiskyBoss Studio 是 WhiskyBoss Everything（第 1002 個網站）內建的數位音樂工作站，',
       '完全在瀏覽器以 WebAudio 運行，零外部相依。',
       '',
       '功能：編曲時間軸、鋼琴捲簾、步進音序、混音器、樂器/效果檢查器、',
@@ -6929,7 +6929,7 @@ KOS.daw = KOS.daw || {};
       state.updateStatusBar();
       state.status('已插入「' + label + '」至 ' + target.name +
         '（' + formatPosition(startTick, state.project) + '）');
-      notify('Kavalan Studio', '和弦進行已插入：' + label);
+      notify('WhiskyBoss Studio', '和弦進行已插入：' + label);
     }
 
     /* ---- 音階 / 和弦探索 ---- */
@@ -7265,7 +7265,7 @@ KOS.daw = KOS.daw || {};
   if (typeof document === 'undefined' || !KOS.registerApp) return;
   KOS.registerApp({
     id: 'daw',
-    name: 'Kavalan Studio',
+    name: 'WhiskyBoss Studio',
     icon: '🎹',
     category: '音樂',
     width: 1180,

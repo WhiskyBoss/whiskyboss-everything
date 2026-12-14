@@ -1,4 +1,4 @@
-// Kavalan Everything — 遊戲引擎音訊系統
+// WhiskyBoss Everything — 遊戲引擎音訊系統
 // 樂理（音名/音階/和弦/進行）、合成音效、音樂音序器、程序生成音樂、空間音訊。
 // 純邏輯不依賴 AudioContext，可在 Node vm 測試；無 WebAudio 時引擎為靜音 no-op，
 // 但音量/播放狀態仍完整追蹤，方便遊戲邏輯與測試。

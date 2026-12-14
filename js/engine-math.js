@@ -6,7 +6,7 @@ globalThis.KOS = globalThis.KOS || {};
   var E = KOS.engine;
 
   /* ============================================================
-     Kavalan Engine — 數學核心 (engine-math)
+     WhiskyBoss Engine — 數學核心 (engine-math)
      純邏輯、零外部相依、可在 Node vm 以 stub KOS 載入。
      涵蓋：純量、向量、矩陣、幾何、隨機、噪聲、緩動、曲線、
      顏色與常用資料結構。所有角度預設為弧度。

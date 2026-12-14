@@ -1,4 +1,4 @@
-// Kavalan Studio (DAW) — 預設庫：樂器 / 效果 / 示範歌曲 / 模板 / 和弦與律動
+// WhiskyBoss Studio (DAW) — 預設庫：樂器 / 效果 / 示範歌曲 / 模板 / 和弦與律動
 // 純邏輯、零相依、可在 Node vm 無 DOM 環境載入。所有旋律皆為原創。
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 KOS.daw = KOS.daw || {};

@@ -1,4 +1,4 @@
-// Kavalan Everything — 2D 物理引擎（engine-physics）
+// WhiskyBoss Everything — 2D 物理引擎（engine-physics）
 // 座標系：螢幕座標，x 向右、y 向下；重力預設 +y（980 px/s^2）。
 // Body 位置為形狀中心；AABB 以半寬/半高表示，圓以半徑表示，多邊形以本地頂點表示。
 // 純邏輯、無 DOM，可在 Node vm 以 stub KOS 載入測試。

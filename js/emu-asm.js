@@ -1,4 +1,4 @@
-// Kavalan 主機 KC-8 — 組譯器與反組譯器（emu-asm.js）
+// WhiskyBoss 主機 KC-8 — 組譯器與反組譯器（emu-asm.js）
 // ------------------------------------------------------------
 // 本檔提供：
 //   emu.assemble(source, opts)        兩階段（多輪收斂）組譯器
@@ -2797,7 +2797,7 @@
     } else {
       cart = {
         title: (meta && meta.title) || '未命名卡帶',
-        author: (meta && meta.author) || 'Kavalan',
+        author: (meta && meta.author) || 'WhiskyBoss',
         desc: (meta && meta.desc) || '',
         version: (meta && meta.version) || 1,
         entry: result.entry, nmi: result.nmi, irq: result.irq,
@@ -3304,7 +3304,7 @@
     '        RTI                  ; vblank 中斷：什麼都不做',
     '',
     'message:',
-    '        .asciiz "HELLO, KAVALAN!"',
+    '        .asciiz "HELLO, WHISKYBOSS!"',
     '',
     'palette_data:',
     '        .byte $0F,$00,$10,$30, $0F,$01,$11,$21',

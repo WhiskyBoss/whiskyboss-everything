@@ -6,7 +6,7 @@ globalThis.KOS = globalThis.KOS || {};
   var E = KOS.engine;
 
   /* =====================================================================
-   * Kavalan Engine 核心（engine-core）
+   * WhiskyBoss Engine 核心（engine-core）
    * ECS 世界、場景圖、場景管理、固定步長遊戲迴圈、資產管理、
    * 排程器、存檔系統、關卡格式、除錯工具與通用基礎設施。
    * 設計原則：
@@ -5338,7 +5338,7 @@ globalThis.KOS = globalThis.KOS || {};
 
   E.coreInfo = function () {
     return {
-      name: 'Kavalan Engine 核心',
+      name: 'WhiskyBoss Engine 核心',
       version: E.VERSION,
       components: listComponents(),
       phases: SYSTEM_PHASES.slice(),
@@ -5348,5 +5348,5 @@ globalThis.KOS = globalThis.KOS || {};
     };
   };
 
-  debugApi.info('Kavalan Engine 核心載入完成，版本 ' + E.VERSION);
+  debugApi.info('WhiskyBoss Engine 核心載入完成，版本 ' + E.VERSION);
 })();

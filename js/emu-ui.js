@@ -1,4 +1,4 @@
-// Kavalan 主機 KC-8 — 主機介面（emu-ui.js）
+// WhiskyBoss 主機 KC-8 — 主機介面（emu-ui.js）
 // 分頁：主機 / 除錯器 / 組譯器 / BASIC / 編輯器 / 音樂。
 // 其他 emu-* 模組平行開發中，本檔對所有外部 API 做防禦性呼叫：
 // 缺少 createConsole 時退回示範主機、缺少 BASIC 時退回迷你直譯器、
@@ -918,7 +918,7 @@
       for (var y = 0; y < SCREEN_H; y += 16) {
         canvas.rect(0, y, SCREEN_W, 8, 0x11 + ((y / 16) % 4) * 0x10, true);
       }
-      canvas.text(56, 96, 'KAVALAN KC-8', 0x30);
+      canvas.text(56, 96, 'WHISKYBOSS KC-8', 0x30);
       canvas.text(40, 116, 'NO CART LOADED', 0x27);
       canvas.text(24, 136, 'CPU MODULE PENDING', 0x2A);
       fb.set(canvas.fb);
@@ -1240,7 +1240,7 @@
     });
     return {
       title: cart.title || '未命名卡帶',
-      author: cart.author || 'Kavalan',
+      author: cart.author || 'WhiskyBoss',
       desc: cart.desc || '',
       version: cart.version || 1,
       banks: (cart.banks || []).length,
@@ -1619,7 +1619,7 @@
     var header = el('div', 'emu-header', null, root);
     var logo = el('div', 'emu-logo', null, header);
     el('span', 'emu-logo-mark', 'KC-8', logo);
-    el('span', 'emu-logo-text', 'Kavalan 主機', logo);
+    el('span', 'emu-logo-text', 'WhiskyBoss 主機', logo);
     var headerStatus = el('div', 'emu-header-status', '就緒', header);
     var headerFps = el('div', 'emu-header-fps', '— FPS', header);
 
@@ -1645,7 +1645,7 @@
     });
 
     var statusBar = el('div', 'emu-statusbar', null, root);
-    var statusText = el('span', 'emu-status-text', '歡迎來到 Kavalan 主機 KC-8', statusBar);
+    var statusText = el('span', 'emu-status-text', '歡迎來到 WhiskyBoss 主機 KC-8', statusBar);
     var statusRight = el('span', 'emu-status-right', '', statusBar);
 
     function setStatus(text) { statusText.textContent = text; }
@@ -1732,7 +1732,7 @@
       opts = opts || {};
       if (!fs()) {
         setStatus('虛擬檔案系統不可用，無法開啟檔案');
-        notify('Kavalan 主機', '虛擬檔案系統不可用');
+        notify('WhiskyBoss 主機', '虛擬檔案系統不可用');
         return;
       }
       modalState = {
@@ -1772,7 +1772,7 @@
         ensureDir(dirName(path));
         fsWrite(path, content);
         setStatus(okMessage || ('已儲存 ' + path));
-        notify('Kavalan 主機', '已儲存 ' + baseName(path));
+        notify('WhiskyBoss 主機', '已儲存 ' + baseName(path));
         return true;
       } catch (err) {
         setStatus('儲存失敗：' + err.message);
@@ -2357,7 +2357,7 @@
       powerOverlay.classList.add('emu-hidden');
       setPaused(false);
       cartLabel.textContent = '🎴 ' + state.cartTitle;
-      if (win && win.setTitle) win.setTitle('Kavalan 主機 — ' + state.cartTitle);
+      if (win && win.setTitle) win.setTitle('WhiskyBoss 主機 — ' + state.cartTitle);
       renderLibrary();
       refreshSlots();
       renderScreen();
@@ -2423,7 +2423,7 @@
       state.cartTitle = '未插入卡帶';
       newConsole(null);
       cartLabel.textContent = '未插入卡帶';
-      if (win && win.setTitle) win.setTitle('Kavalan 主機');
+      if (win && win.setTitle) win.setTitle('WhiskyBoss 主機');
       renderLibrary();
       refreshSlots();
       renderScreen();
@@ -2577,7 +2577,7 @@
         switchTab('debug');
         setStatus('命中中斷點 ' +
           UI.hex16(state.con.cpu ? state.con.cpu.pc : 0));
-        notify('Kavalan 主機', '命中中斷點');
+        notify('WhiskyBoss 主機', '命中中斷點');
       }
       return result;
     }
@@ -3237,7 +3237,7 @@
     var asmTitleInput = textInput('emu-meta-input', '我的遊戲', '標題');
     asmMetaRow.appendChild(asmTitleInput);
     el('span', 'emu-field-label', '作者', asmMetaRow);
-    var asmAuthorInput = textInput('emu-meta-input', 'Kavalan', '作者');
+    var asmAuthorInput = textInput('emu-meta-input', 'WhiskyBoss', '作者');
     asmMetaRow.appendChild(asmAuthorInput);
     var asmStatus = el('span', 'emu-asm-status', '', asmMetaRow);
 
@@ -3361,7 +3361,7 @@
       var asm = state.asmResult;
       var meta = {
         title: asmTitleInput.value.trim() || '未命名卡帶',
-        author: asmAuthorInput.value.trim() || 'Kavalan'
+        author: asmAuthorInput.value.trim() || 'WhiskyBoss'
       };
       if (emu.cartFromAssembly) return emu.cartFromAssembly(asm, meta);
       return {
@@ -4703,7 +4703,7 @@
   if (KOS.registerApp) {
     KOS.registerApp({
       id: 'emu',
-      name: 'Kavalan 主機',
+      name: 'WhiskyBoss 主機',
       icon: '🕹️',
       category: '遊戲',
       width: 980,

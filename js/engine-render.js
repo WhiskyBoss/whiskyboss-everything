@@ -6,7 +6,7 @@ globalThis.KOS = globalThis.KOS || {};
   var E = KOS.engine;
 
   // ============================================================
-  // Kavalan Engine — 渲染核心 engine-render.js
+  // WhiskyBoss Engine — 渲染核心 engine-render.js
   // 相機、Canvas 渲染器、程序化精靈、地圖、視差、光照、後製、文字、小地圖、天氣
   // 純邏輯（像素資料、自動拼貼、相機數學、陰影多邊形）可在 Node vm 無頭執行；
   // 所有 DOM / Canvas 操作皆以 typeof document 守衛。

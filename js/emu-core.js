@@ -1,4 +1,4 @@
-// Kavalan 主機 KC-8 — 核心常數與共用工具
+// WhiskyBoss 主機 KC-8 — 核心常數與共用工具
 // 自製 8 位元復古主機：64KB 位址空間、256x240 畫面、2bpp 圖磚、
 // 64 精靈、4 聲道音效晶片、可抽換卡帶（.kcart）。
 // 本檔是所有 emu-* 模組的共同契約：記憶體映射、IO 暫存器、
@@ -23,7 +23,7 @@
    * ============================================================ */
 
   emu.VERSION = '1.0.0';
-  emu.CONSOLE_NAME = 'Kavalan 主機 KC-8';
+  emu.CONSOLE_NAME = 'WhiskyBoss 主機 KC-8';
 
   /* ---------------- 畫面與圖磚 ---------------- */
   emu.SCREEN_W = 256;
@@ -281,7 +281,7 @@
     var out = {
       magic: emu.CART_MAGIC,
       title: cart.title || '未命名卡帶',
-      author: cart.author || 'Kavalan',
+      author: cart.author || 'WhiskyBoss',
       desc: cart.desc || '',
       version: cart.version || 1,
       entry: cart.entry != null ? cart.entry : emu.MEM.ROM_START,
@@ -318,7 +318,7 @@
     var sum = emu.checksum(new Uint8Array(all));
     return {
       title: obj.title || '未命名卡帶',
-      author: obj.author || 'Kavalan',
+      author: obj.author || 'WhiskyBoss',
       desc: obj.desc || '',
       version: obj.version || 1,
       entry: obj.entry != null ? obj.entry : emu.MEM.ROM_START,
@@ -337,7 +337,7 @@
     meta = meta || {};
     return {
       title: meta.title || '未命名卡帶',
-      author: meta.author || 'Kavalan',
+      author: meta.author || 'WhiskyBoss',
       desc: meta.desc || '',
       version: meta.version || 1,
       entry: asm.entry,

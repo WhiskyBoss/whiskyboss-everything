@@ -1,4 +1,4 @@
-// Kavalan 主機 KC-8 — 內建遊戲卡帶（emu-games.js）
+// WhiskyBoss 主機 KC-8 — 內建遊戲卡帶（emu-games.js）
 //
 // 本檔提供六款可直接遊玩的 KC-8 遊戲，全部以 KC-8 組合語言
 // 原始碼字串形式存在，執行期由 emu.assemble 組譯成卡帶：
@@ -9907,7 +9907,7 @@ ${tileDataAsm(PONG_TILES)}
       title: title,
       desc: desc,
       controls: controls,
-      author: 'Kavalan',
+      author: 'WhiskyBoss',
       source: COMMON_ASM + asm
     };
   }
@@ -9986,7 +9986,7 @@ ${tileDataAsm(PONG_TILES)}
     }
     return emu.cartFromAssembly(asm, {
       title: game.title,
-      author: game.author || 'Kavalan',
+      author: game.author || 'WhiskyBoss',
       desc: game.desc || ''
     });
   };

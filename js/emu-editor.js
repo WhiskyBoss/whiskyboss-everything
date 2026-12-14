@@ -1,4 +1,4 @@
-// Kavalan 主機 KC-8 — 精靈／圖磚編輯器 + 關卡編輯器
+// WhiskyBoss 主機 KC-8 — 精靈／圖磚編輯器 + 關卡編輯器
 // 模型層（TileSet / SpriteSheet / Level / Project）完全不依賴 DOM，
 // 可在 Node vm 中載入 emu-core.js 後直接測試；UI 層 mountEditor()
 // 只在瀏覽器環境啟用。所有記憶體位址、色盤、圖磚編解碼都引用
@@ -3628,7 +3628,7 @@ asm.pattern = project.tileset.toPatternBytes();
 }
 var meta = {
 title: buildOpts.title || project.title,
-author: buildOpts.author || project.author || 'Kavalan',
+author: buildOpts.author || project.author || 'WhiskyBoss',
 desc: buildOpts.desc || project.desc || '',
 version: buildOpts.version || project.version || 1,
 palette: project.tileset.paletteRam()
@@ -3667,7 +3667,7 @@ return project;
 Editor.createDemoProject = function () {
 var project = Editor.createProject({
 title: 'KC-8 示範專案',
-author: 'Kavalan',
+author: 'WhiskyBoss',
 desc: '圖磚、動畫與關卡編輯器示範'
 });
 Editor.paintPresetTiles(project.tileset);

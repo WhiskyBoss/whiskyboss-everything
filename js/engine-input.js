@@ -1,4 +1,4 @@
-// Kavalan Everything — 遊戲引擎輸入系統
+// WhiskyBoss Everything — 遊戲引擎輸入系統
 // 鍵盤 / 滑鼠 / 觸控 / 手把、動作映射、輸入緩衝、連段、手勢、虛擬搖桿、錄製重播。
 // 純邏輯（動作狀態、手勢辨識、連段、搖桿數學）不依賴 DOM，可在 Node vm 中測試；
 // 所有 DOM 監聽皆經 attach() 守衛，無 document 時自動略過。

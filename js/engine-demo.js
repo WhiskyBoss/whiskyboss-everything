@@ -1,4 +1,4 @@
-/* Kavalan Everything — engine-demo.js
+/* WhiskyBoss Everything — engine-demo.js
    引擎展示 playground app: 物理沙盒 / 粒子 / 光影 / 地圖尋路 / 群體行為 / 動畫.
    Uses KOS.engine.* modules when present, with self-contained fallbacks so
    the demo never crashes regardless of script load order. zh-TW UI. */

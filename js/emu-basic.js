@@ -1,4 +1,4 @@
-// Kavalan 主機 KC-8 — BASIC 直譯器（emu.BASIC）
+// WhiskyBoss 主機 KC-8 — BASIC 直譯器（emu.BASIC）
 // 經典行號 BASIC + 現代結構化控制流程，樹走訪（tree-walking）求值。
 // 畫面 256x240 像素（PLOT/LINE/RECT/CIRCLE）、圖磚座標 32x30
 // （TEXT/TILE/LOCATE）、64 精靈、4 聲道。所有硬體副作用都經由
@@ -3859,7 +3859,7 @@
         '10 REM 你好 KC-8',
         '20 CLS',
         '30 COLOR 0x30, 0x0F',
-        '40 PRINT "HELLO, KAVALAN KC-8!"',
+        '40 PRINT "HELLO, WHISKYBOSS KC-8!"',
         '50 FOR I = 1 TO 5',
         '60   PRINT "COUNT "; I; "  SQUARE "; I * I',
         '70 NEXT I',

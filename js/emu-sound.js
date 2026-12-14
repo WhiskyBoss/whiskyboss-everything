@@ -1,4 +1,4 @@
-// Kavalan 主機 KC-8 — 音效晶片（APU）與音樂追蹤器（Tracker）
+// WhiskyBoss 主機 KC-8 — 音效晶片（APU）與音樂追蹤器（Tracker）
 // ============================================================
 // 4 聲道：方波 x2（duty 12.5/25/50/75%）、三角波（32 步階）、
 // 噪音（15-bit LFSR，長/短模式）。包絡、長度計數器、掃頻、
@@ -1582,7 +1582,7 @@
     return {
       magic: 'KCSONG1',
       title: opts.title || '未命名歌曲',
-      author: opts.author || 'Kavalan',
+      author: opts.author || 'WhiskyBoss',
       bpm: clampInt(opts.bpm || 140, 40, 255),
       rowsPerPattern: rows,
       rowsPerBeat: clampInt(opts.rowsPerBeat || 4, 1, 16),
@@ -1865,7 +1865,7 @@
     var base = sanitizeLabel(label || s.title, 'song');
     var lines = [];
     lines.push('; ============================================================');
-    lines.push('; ' + s.title + ' — ' + s.author + '（Kavalan KC-8 Tracker 匯出）');
+    lines.push('; ' + s.title + ' — ' + s.author + '（WhiskyBoss KC-8 Tracker 匯出）');
     lines.push('; BPM ' + s.bpm + '，每拍 ' + s.rowsPerBeat + ' 列，段落 ' +
       s.patterns.length + ' 個，播放順序 ' + s.order.length + ' 段');
     lines.push('; 資料格式：');
@@ -1939,7 +1939,7 @@
       patterns.push({ name: '段落 ' + (p + 1), rows: rows });
     }
     return normalizeSong({
-      title: meta.title || '匯入歌曲', author: meta.author || 'Kavalan',
+      title: meta.title || '匯入歌曲', author: meta.author || 'WhiskyBoss',
       bpm: bpm, rowsPerBeat: rowsPerBeat, rowsPerPattern: patterns[0].rows.length,
       patterns: patterns, order: order, loopOrder: loopOrder
     });
@@ -2691,7 +2691,7 @@
   }
   function buildSongFromPlan(plan) {
     var song = createSong({
-      title: plan.title, author: plan.author || 'Kavalan',
+      title: plan.title, author: plan.author || 'WhiskyBoss',
       bpm: plan.bpm, rowsPerPattern: plan.rows,
       patterns: plan.patterns.length, order: plan.order,
       loop: plan.loop, loopOrder: plan.loopOrder || 0
@@ -2724,7 +2724,7 @@
 
   function buildTitleTheme() {
     return buildSongFromPlan({
-      title: 'Kavalan 主題曲', bpm: 132, rows: 64,
+      title: 'WhiskyBoss 主題曲', bpm: 132, rows: 64,
       order: [0, 1, 2, 3, 1, 2, 3], loop: true, loopOrder: 1,
       drum: 'k.h.s.h.k.h.s.hh', bass: 'bounce',
       patterns: [

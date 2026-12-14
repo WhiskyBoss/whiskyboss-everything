@@ -30,7 +30,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   function $(id) { return document.getElementById(id); }
   function warn(msg, err) {
     if (typeof console !== 'undefined' && console.warn) {
-      console.warn('[Kavalan OS desktop] ' + msg, err || '');
+      console.warn('[WhiskyBoss OS desktop] ' + msg, err || '');
     }
   }
   function h(tag, className, text) {
@@ -338,7 +338,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     showDialog({
       title: app.icon + ' ' + app.name,
       body: '分類：' + app.category + '\n識別碼：' + app.id +
-        '\n\n此應用程式為 Kavalan OS 內建 App，可同時開啟多個視窗（除非該 App 設定為單一實例）。',
+        '\n\n此應用程式為 WhiskyBoss OS 內建 App，可同時開啟多個視窗（除非該 App 設定為單一實例）。',
       buttons: [
         { label: '關閉' },
         { label: '開啟', primary: true, action: function () { openApp(app.id); } }
@@ -444,7 +444,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       },
       { separator: true },
       { label: '顯示設定', icon: '⚙️', action: function () { openApp('settings'); } },
-      { label: '關於 Kavalan OS', icon: '🥃', action: function () { openApp('about'); } },
+      { label: '關於 WhiskyBoss OS', icon: '🥃', action: function () { openApp('about'); } },
       { separator: true },
       {
         label: '重新啟動', icon: '⏻',
@@ -868,7 +868,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   }
   function welcomeNotify() {
     var before = lastNotifyHandledAt;
-    var title = '歡迎使用 Kavalan OS';
+    var title = '歡迎使用 WhiskyBoss OS';
     var body = username() + '，桌面已就緒。點兩下圖示開啟 App，或按 Super 鍵開啟開始選單。';
     if (typeof KOS.notify === 'function') {
       try {
@@ -888,9 +888,9 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     if (document.querySelector('.kos-shutdown')) return;
     var overlay = h('div', 'kos-shutdown');
     overlay.setAttribute('role', 'alertdialog');
-    overlay.setAttribute('aria-label', 'Kavalan OS 已關機（示意）');
+    overlay.setAttribute('aria-label', 'WhiskyBoss OS 已關機（示意）');
     overlay.appendChild(h('div', 'kos-shutdown-logo', '🥃'));
-    overlay.appendChild(h('h2', '', 'Kavalan OS 已關機'));
+    overlay.appendChild(h('h2', '', 'WhiskyBoss OS 已關機'));
     overlay.appendChild(h('p', '',
       '這是示意畫面：瀏覽器分頁並未真的關閉，您的檔案仍安全保存在本機。' +
       '按下「開機」即可回到桌面，視窗與檔案都會保留。'));
@@ -898,7 +898,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     btn.type = 'button';
     btn.addEventListener('click', function () {
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-      showToast('歡迎回來', 'Kavalan OS 已重新開機（示意）。', '🥃');
+      showToast('歡迎回來', 'WhiskyBoss OS 已重新開機（示意）。', '🥃');
     });
     overlay.appendChild(btn);
     document.body.appendChild(overlay);
@@ -908,7 +908,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     confirmDialog(
       '恢復原廠設定？',
       '這將清除虛擬檔案系統中的所有檔案，並重設桌布、主色、使用者名稱等設定，' +
-      '然後重新啟動 Kavalan OS。此操作無法復原。',
+      '然後重新啟動 WhiskyBoss OS。此操作無法復原。',
       '清除並重新啟動',
       function () {
         try {

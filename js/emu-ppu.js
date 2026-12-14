@@ -1,4 +1,4 @@
-// Kavalan 主機 KC-8 — PPU（圖形處理器）
+// WhiskyBoss 主機 KC-8 — PPU（圖形處理器）
 // 256x240、8x8 2bpp 圖磚、32x32 可捲動圖磚地圖、64 精靈、
 // 8 組 4 色色盤、掃描線特效（raster effects）、sprite0 hit / overflow。
 // 記憶體映射與 IO 定義見 emu-core.js，本檔不自行更改任何數值。
@@ -2843,7 +2843,7 @@
     }
 
     // 標題與副標題
-    drawTextCentered(mem, 2, 'KAVALAN KC-8', 0);
+    drawTextCentered(mem, 2, 'WHISKYBOSS KC-8', 0);
     drawTextCentered(mem, 4, '8-BIT RETRO CONSOLE', 1);
     drawTextCentered(mem, 8, 'INSERT CARTRIDGE', 3);
     drawTextCentered(mem, 9, 'OR PRESS START', 2);

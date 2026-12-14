@@ -1,4 +1,4 @@
-// Kavalan Studio 取樣器：程序化音色生成 + 取樣編輯 / 播放引擎
+// WhiskyBoss Studio 取樣器：程序化音色生成 + 取樣編輯 / 播放引擎
 // 所有 render* / 編輯函式皆為純函式（Float32Array 進出），載入時不建立 AudioContext。
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 KOS.daw = KOS.daw || {};
