@@ -1,5 +1,5 @@
 // ============================================================
-// Kavalan Everything — AI 實驗室：棋盤遊戲 AI 與求解器
+// WhiskyBoss Everything — AI 實驗室：棋盤遊戲 AI 與求解器
 // 純邏輯模組（無 DOM），可在瀏覽器與 Node vm 中載入。
 // 內容：通用搜尋（minimax / alpha-beta / negamax / 疊代加深 /
 // 置換表 Zobrist / 著法排序 / 靜態搜尋 / 主變例）、MCTS (UCT)、

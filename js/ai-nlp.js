@@ -1,4 +1,4 @@
-/* Kavalan Everything — AI 實驗室：自然語言處理玩具（中英雙語）
+/* WhiskyBoss Everything — AI 實驗室：自然語言處理玩具（中英雙語）
  * 純邏輯、無 DOM、零外部相依。包含分詞、BPE、TF-IDF/BM25 搜尋、
  * 情感分析、Naive Bayes、Markov 生成、聊天機器人、詞向量（PPMI+SVD
  * 與 skip-gram 教學版）、摘要、關鍵字、LDA 主題模型（示意/教學）、
@@ -1696,7 +1696,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   var INTENTS = [
     { name: 'greeting', label: '打招呼',
       patterns: [/^(你好|您好|哈囉|嗨|早安|午安|晚安)/, /^(hello|hi|hey)\b/i, /你好嗎/, /最近好嗎/],
-      responses: ['你好！我是 Kavalan NLP 小助手，可以聊天、查天氣概念、講笑話、聊威士忌。',
+      responses: ['你好！我是 WhiskyBoss NLP 小助手，可以聊天、查天氣概念、講笑話、聊威士忌。',
         '哈囉！今天想聊什麼？輸入「幫助」看我會什麼。', '你好呀！很高興見到你。'] },
     { name: 'goodbye', label: '道別',
       patterns: [/再見|掰掰|拜拜|goodbye|bye/i],
@@ -1729,7 +1729,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         '我本身是規則式聊天機器人（意圖匹配），不是大型語言模型，但可以示範 NLP 基本概念。'] },
     { name: 'name', label: '自我介紹',
       patterns: [/你叫什麼|你的名字|你是誰|your name|who are you/i],
-      responses: ['我是 Kavalan NLP 小助手，Kavalan Everything AI 實驗室的一部分。'] },
+      responses: ['我是 WhiskyBoss NLP 小助手，WhiskyBoss Everything AI 實驗室的一部分。'] },
     { name: 'time', label: '時間',
       patterns: [/幾點|時間|time|日期|今天幾號/i],
       responses: ['我無法讀取你的裝置時鐘（純邏輯示意），請看工作列時鐘。需要我幫忙計算日期嗎？'] },

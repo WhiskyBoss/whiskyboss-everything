@@ -1,6 +1,6 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 /*
- * Kavalan OS — 檔案總管 (Files), built on KOS.fs.
+ * WhiskyBoss OS — 檔案總管 (Files), built on KOS.fs.
  * Multi-instance safe: all per-window state lives in the open() closure;
  * only the clipboard (KOS._clipboard) is shared, on purpose, so
  * copy/cut/paste works between windows. No dependencies, no modules.
@@ -21,7 +21,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     png: '🖼️', jpg: '🖼️', jpeg: '🖼️', gif: '🖼️', webp: '🖼️', svg: '🖼️', mp3: '🎵', wav: '🎵', ogg: '🎵', mp4: '🎬', mov: '🎬', pdf: '📕',
     zip: '📦', tar: '📦', gz: '📦', html: '🌐', js: '💻', css: '🎨'
   };
-  const EXT_LABELS = { kv: 'Kavalan 程式', sheet: '試算表', city: '城市檔案', txt: '文字檔案',
+  const EXT_LABELS = { kv: 'WhiskyBoss 程式', sheet: '試算表', city: '城市檔案', txt: '文字檔案',
     md: 'Markdown 文件', json: 'JSON 檔案', png: 'PNG 圖片', jpg: 'JPEG 圖片', jpeg: 'JPEG 圖片', gif: 'GIF 圖片', webp: 'WebP 圖片', svg: 'SVG 圖片',
     mp3: 'MP3 音訊', wav: 'WAV 音訊', ogg: 'OGG 音訊', mp4: 'MP4 影片', mov: 'MOV 影片', pdf: 'PDF 文件', zip: 'ZIP 壓縮檔', html: '網頁',
     js: 'JavaScript', css: 'CSS 樣式表'

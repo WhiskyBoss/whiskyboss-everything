@@ -1,4 +1,4 @@
-/* Kavalan Browser — browser.css
+/* WhiskyBoss Browser — browser.css
    瀏覽器外殼（kb- 前綴）與開發者工具（kb-dt- 前綴）樣式。
    沿用 os.css 的主題變數（--accent / --text / --surface 等），
    變數缺席時有深色後備值；淺色模式以 prefers-color-scheme 覆寫。 */

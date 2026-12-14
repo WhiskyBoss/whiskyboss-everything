@@ -1,45 +1,45 @@
-# Kavalan Everything — 第 1002 個網站
+# WhiskyBoss Everything — 第 1002 個網站
 
-**Live: https://whiskyboss.github.io/kavalan-everything/**
+**Live: https://whiskyboss.github.io/whiskyboss-everything/**
 
 The 300,000-line challenge that landed at **633,774 lines** (HTML + CSS + JS,
 612,073 non-blank, zero dependencies, no build step). A complete platform
-built on Kavalan OS (#1001): 73 apps, one shared virtual filesystem,
+built on WhiskyBoss OS (#1001): 73 apps, one shared virtual filesystem,
 everything interoperates.
 
 ## What's inside
 
-- **Kavalan OS core** — boot, window manager, desktop/taskbar/start menu,
+- **WhiskyBoss OS core** — boot, window manager, desktop/taskbar/start menu,
   notifications, persistent VFS, terminal (60 commands), file manager,
   editor, paint, calculator, music, minesweeper, sysmon, settings
 - **OS 2.0** — user accounts/permissions, package manager, theme engine,
   widgets, control panel, clipboard manager, backup/restore, and 30+ apps
   (calendar, mail, notes, kanban, pomodoro, maps, weather, stocks, e-books…)
-- **Kavalan Browser** — a browser inside the browser: HTML/CSS parsers,
+- **WhiskyBoss Browser** — a browser inside the browser: HTML/CSS parsers,
   cascade, layout, paint, a JavaScript interpreter, devtools, and a fake
   kavalan:// web it renders itself
-- **Game engine + Kavalan RPG** — ECS/physics/particles/pathfinding engine,
+- **Game engine + WhiskyBoss RPG** — ECS/physics/particles/pathfinding engine,
   full action RPG: classes, skill trees, crafting, quests, dialogue,
   procedural dungeons, bosses
 - **Voxelcraft** — Minecraft-like: 129 blocks, 804 recipes, 45 mobs,
   redstone with pistons, biomes/villages/strongholds, WebGL meshing
-- **Kavalan 文明** — grand-strategy 4X: hex map, cities, tech/civics,
+- **WhiskyBoss 文明** — grand-strategy 4X: hex map, cities, tech/civics,
   diplomacy AI, religion, wonders, eras, victory conditions
-- **Kavalan Studio (DAW)** — timeline, piano roll, synths, drum machine,
+- **WhiskyBoss Studio (DAW)** — timeline, piano roll, synths, drum machine,
   sampler, effects, mixer, automation, WAV/MIDI export
 - **Data suite** — SQL engine from scratch, git-like VCS with merge/diff,
   word processor + presentations
-- **Kavalan 主機 KC-8** — retro console: custom CPU (85 mnemonics),
+- **WhiskyBoss 主機 KC-8** — retro console: custom CPU (85 mnemonics),
   assembler/disassembler, PPU, sound chip, BASIC, sprite editor, 6 games
   written in its own assembly
 - **AI 實驗室** — neural nets/CNN/RNN, genetic algorithms, RL, classic ML,
   NLP, computer vision, minimax/MCTS game AI
-- **Kavalan Lang 2.0** — modules, package registry, regex engine, parsers,
+- **WhiskyBoss Lang 2.0** — modules, package registry, regex engine, parsers,
   crypto from scratch, Lisp dialect, formatter/linter, transpiler
 - **Pro apps** — video editor, 3D modeler, CAD constraint sketcher,
   GIS map editor, circuit simulator (nodal analysis + oscilloscope)
-- Plus the #1001 originals: Kavalan Lang IDE + debugger, Kavalan Sheet
-  (149 functions), Kavalan City simulator
+- Plus the #1001 originals: WhiskyBoss Lang IDE + debugger, WhiskyBoss Sheet
+  (149 functions), WhiskyBoss City simulator
 
 Files persist in localStorage via the shared VFS: write code in the IDE,
 run it in the terminal, export a city budget to the spreadsheet, commit it

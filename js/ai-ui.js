@@ -1,4 +1,4 @@
-/* Kavalan Everything — ai-ui.js
+/* WhiskyBoss Everything — ai-ui.js
    AI 實驗室 (app id: ai-lab): tabbed playground UI over the pure-logic
    sibling modules KOS.ai.NN / CNN / RNN / GA / RL / ML / NLP / CV / Games.
    Every sibling access is feature-detected and wrapped in try/catch; when a
@@ -4571,7 +4571,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     var root = h('div', 'ailab-root', null, body);
     var side = h('div', 'ailab-side', null, root);
     h('div', 'ailab-side-head', '🤖 AI 實驗室', side);
-    h('div', 'ailab-side-sub', 'Kavalan Everything\n互動式 AI 實驗台', side)
+    h('div', 'ailab-side-sub', 'WhiskyBoss Everything\n互動式 AI 實驗台', side)
       .style.whiteSpace = 'pre-line';
     var main = h('div', 'ailab-main', null, root);
     var toastEl = h('div', 'ailab-toast', '', body);

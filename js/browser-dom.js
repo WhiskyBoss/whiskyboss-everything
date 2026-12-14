@@ -1,4 +1,4 @@
-/* Kavalan Everything — browser-dom.js
+/* WhiskyBoss Everything — browser-dom.js
  * 迷你瀏覽器引擎的 DOM 層（KOS.browser.dom）。
  *
  * 節點是 plain object：nodeType / nodeName / tagName（大寫）/ localName /

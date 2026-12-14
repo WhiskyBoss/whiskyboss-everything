@@ -1,5 +1,5 @@
 /* ============================================================
-   Kavalan Everything — AI 實驗室：強化學習 (ai-rl)
+   WhiskyBoss Everything — AI 實驗室：強化學習 (ai-rl)
    純邏輯、零外部相依、無 DOM，可在 Node vm 以 stub KOS 載入。
    涵蓋：GridWorld / CartPole / MountainCar / Pendulum /
    Blackjack / Taxi / 多臂老虎機 / Snake-lite 等環境；

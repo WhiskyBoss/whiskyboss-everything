@@ -1,4 +1,4 @@
-/* Kavalan OS — apps-small.js
+/* WhiskyBoss OS — apps-small.js
    Eight built-in applications: editor, paint, calculator, music,
    minesweeper, sysmon, settings, about.
    Plain script, no modules, no external dependencies.
@@ -1043,7 +1043,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         var obj;
         try { obj = JSON.parse(raw); } catch (e) { obj = null; }
         if (!obj || obj.app !== 'kavalan-paint' || !obj.data) {
-          notify('格式不符', '這不是 Kavalan 小畫家的 .json 繪圖檔。', '⚠️');
+          notify('格式不符', '這不是 WhiskyBoss 小畫家的 .json 繪圖檔。', '⚠️');
           return;
         }
         var img = new Image();
@@ -1560,7 +1560,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
      (melody repeats over the same 4-chord progression). */
   var MUSIC_TRACKS = [
     {
-      title: '海港夜曲', artist: 'Kavalan 晶片樂團', bpm: 92, root: 57,
+      title: '海港夜曲', artist: 'WhiskyBoss 晶片樂團', bpm: 92, root: 57,
       wave: 'triangle', bassWave: 'sine', chords: [0, -4, 5, -2],
       minor: true,
       melody: '12 . 10 12 15 . 12 10 8 . 10 12 . . 7 . ' +
@@ -2707,7 +2707,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       renderStorage();
       btn('重新整理', storeRow, renderStorage);
 
-      var aboutRow = row(sysBox, '關於 Kavalan OS',
+      var aboutRow = row(sysBox, '關於 WhiskyBoss OS',
         '版本 ' + (KOS.version || '—') + '・第 1001 個網站');
       btn('開啟關於', aboutRow, function () {
         if (KOS.openApp) KOS.openApp('about');
@@ -2750,11 +2750,11 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   });
 
   /* ================================================================== */
-  /* 8. 關於 Kavalan OS                                                  */
+  /* 8. 關於 WhiskyBoss OS                                                  */
   /* ================================================================== */
   KOS.registerApp({
     id: 'about',
-    name: '關於 Kavalan OS',
+    name: '關於 WhiskyBoss OS',
     icon: 'ℹ️',
     category: '系統',
     width: 560,
@@ -2767,7 +2767,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
       h('div', 'font-size:64px;line-height:1;', '🥃', scroll);
       h('h2', 'margin:10px 0 2px;font-size:28px;letter-spacing:.5px;',
-        'Kavalan OS', scroll);
+        'WhiskyBoss OS', scroll);
       h('div', 'font-size:14px;opacity:.75;',
         '在瀏覽器裡運行的作業系統・第 1001 個網站', scroll);
 
@@ -2792,8 +2792,8 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       var feat = h('div', 'text-align:left;margin:6px 0 4px;', null, scroll);
       h('h3', 'font-size:15px;margin:0 0 8px;', '✨ 內建功能', feat);
       var features = [
-        ['🖥️ Kavalan OS', '視窗管理、虛擬檔案系統、開始功能表與工作列'],
-        ['💻 Kavalan Lang', '自製程式語言與直譯器，可在 OS 內寫程式'],
+        ['🖥️ WhiskyBoss OS', '視窗管理、虛擬檔案系統、開始功能表與工作列'],
+        ['💻 WhiskyBoss Lang', '自製程式語言與直譯器，可在 OS 內寫程式'],
         ['📊 試算表', '公式計算、圖表與多工作表'],
         ['🏙️ 城市模擬', '在 OS 裡建造與經營一座小城市'],
         ['📝 日常應用', '文字編輯器、小畫家、小算盤、音樂播放器、踩地雷'],
@@ -2810,7 +2810,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       var bigApps = h('div',
         'display:flex;gap:8px;justify-content:center;flex-wrap:wrap;' +
         'margin:14px 0 4px;', null, scroll);
-      [['💻 開啟 Kavalan Lang', 'lang'],
+      [['💻 開啟 WhiskyBoss Lang', 'lang'],
        ['📊 開啟試算表', 'sheet'],
        ['🏙️ 開啟城市模擬', 'city']].forEach(function (pair) {
         var b = btn(pair[0], bigApps, function () {

@@ -1,5 +1,5 @@
 /*
- * Kavalan Everything — 迷你瀏覽器 CSS 引擎 (browser-css.js)
+ * WhiskyBoss Everything — 迷你瀏覽器 CSS 引擎 (browser-css.js)
  *
  * 單一純 script、無模組、無外部相依 (ES2019)。掛在 KOS.browser.css 之下，
  * 供 HTML/DOM、版面 (layout)、繪製 (paint) 與開發者工具共用：

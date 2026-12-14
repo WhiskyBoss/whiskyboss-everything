@@ -1,5 +1,5 @@
 /*
- * Kavalan Everything — AI 實驗室：電腦視覺（KOS.ai.CV）
+ * WhiskyBoss Everything — AI 實驗室：電腦視覺（KOS.ai.CV）
  * ------------------------------------------------------------
  * 純邏輯、零 DOM 相依的影像處理核心，可在瀏覽器與 Node vm 中執行。
  *
@@ -3775,7 +3775,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   }
 
   function makeTextImage(text, opts) {
-    return renderText(text == null ? 'KAVALAN 1002' : text, opts || { scale: 4 });
+    return renderText(text == null ? 'WHISKYBOSS 1002' : text, opts || { scale: 4 });
   }
 
   function makeBimodalImage(w, h, opts) {

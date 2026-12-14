@@ -1,4 +1,4 @@
-/* Kavalan Everything — browser-html.js
+/* WhiskyBoss Everything — browser-html.js
  * 迷你瀏覽器引擎的 HTML 層：tokenizer（詞法分析）＋ tree construction
  * （建樹、錯誤回復）＋ serializer（序列化）＋字元參照（entities）。
  *

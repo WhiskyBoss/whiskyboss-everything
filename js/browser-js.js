@@ -1,4 +1,4 @@
-/* Kavalan Everything — browser-js.js
+/* WhiskyBoss Everything — browser-js.js
  * 迷你瀏覽器的 JavaScript 引擎：詞法分析（lexer）、語法分析（parser，
  * 產出 ESTree 風格 AST）、tree-walking 直譯器（evaluator），以及頁面
  * script 需要的內建物件庫（Object/Array/String/Math/JSON/Date/RegExp/
@@ -9378,10 +9378,10 @@ globalThis.KOS = globalThis.KOS || {};
     }
 
     defineGlobalValue(globalObj, 'navigator', extras.navigator || {
-      userAgent: 'Kavalan Mini Browser （示意）',
+      userAgent: 'WhiskyBoss Mini Browser （示意）',
       language: 'zh-TW',
       languages: ['zh-TW', 'en'],
-      platform: 'Kavalan OS',
+      platform: 'WhiskyBoss OS',
       onLine: true,
       hardwareConcurrency: 4,
       clipboard: undefined

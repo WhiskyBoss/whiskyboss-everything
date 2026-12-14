@@ -1,5 +1,5 @@
 /*
- * Kavalan Everything — AI 實驗室：循環神經網路（RNN / GRU / LSTM）
+ * WhiskyBoss Everything — AI 實驗室：循環神經網路（RNN / GRU / LSTM）
  * ---------------------------------------------------------------
  * 本檔案為純邏輯核心，不碰 DOM，可在瀏覽器與 Node vm 中直接載入。
  * 內容包含：
@@ -1312,7 +1312,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       ]
     },
     whisky: {
-      name: 'Kavalan 威士忌品飲筆記',
+      name: 'WhiskyBoss 威士忌品飲筆記',
       description: '原創品飲筆記風格句子（示意文字）。未滿十八歲禁止飲酒。',
       lines: [
         'the nose opens with dried mango and honey',

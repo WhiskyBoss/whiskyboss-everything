@@ -1,4 +1,4 @@
-/* Kavalan Everything — browser-devtools.js
+/* WhiskyBoss Everything — browser-devtools.js
  * 迷你瀏覽器 DevTools：元素樹／樣式級聯／盒模型、主控台 REPL、網路、
  * 效能（示意推導）、無障礙與 SEO 稽核、原始碼檢視、inspect 輔助。
  * 純 script、無模組無相依、ES2019；純模型可在 Node vm headless 執行，

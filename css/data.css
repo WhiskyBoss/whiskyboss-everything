@@ -1,4 +1,4 @@
-/* Kavalan Everything — data 模組共用樣式（SQL / VCS / 文件等 data-* 應用）
+/* WhiskyBoss Everything — data 模組共用樣式（SQL / VCS / 文件等 data-* 應用）
    所有 class 一律 data- 前綴，避免與 os.css 及其他模組衝突。
    其他 data UI 可直接沿用：data-btn / data-btn-primary / data-btn-danger /
    data-input / data-select / data-textarea / data-toolbar / data-panel /
