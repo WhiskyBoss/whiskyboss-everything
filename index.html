@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Kavalan Everything — 第 1002 個網站。在瀏覽器中運行的作業系統，內建 Kavalan 程式語言與 IDE、試算表、城市模擬與虛擬檔案系統。">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Kavalan Everything — 第 1002 個網站">
+  <meta property="og:description" content="63 萬行的瀏覽器全家桶：作業系統 + 瀏覽器引擎 + RPG + Voxelcraft + 文明 + DAW + AI 實驗室，全部互通。">
+  <meta property="og:type" content="website">
+  <title>Kavalan Everything — 第 1002 個網站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%83%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/os.css">
+  <link rel="stylesheet" href="css/browser.css">
+  <link rel="stylesheet" href="css/civ.css">
+  <link rel="stylesheet" href="css/data.css">
+  <link rel="stylesheet" href="css/daw.css">
+  <link rel="stylesheet" href="css/emu.css">
+  <link rel="stylesheet" href="css/engine.css">
+  <link rel="stylesheet" href="css/lang2.css">
+  <link rel="stylesheet" href="css/os2.css">
+  <link rel="stylesheet" href="css/pro.css">
+  <link rel="stylesheet" href="css/rpg.css">
+  <link rel="stylesheet" href="css/voxel.css">
+</head>
+<body data-wallpaper="aurora">
+  <!-- 開機畫面：desktop.js 負責進度動畫，約 900ms 後切換至桌面 -->
+  <div id="kos-boot" role="status" aria-live="polite" aria-label="Kavalan OS 開機中">
+    <div class="kos-boot-inner">
+      <div class="kos-boot-logo" aria-hidden="true">🥃</div>
+      <h1 class="kos-boot-title">Kavalan <span>OS</span></h1>
+      <p class="kos-boot-subtitle">第 1002 個網站 · Site #1002 · 633,764 行</p>
+      <div class="kos-boot-track" aria-hidden="true">
+        <div id="kos-boot-bar"></div>
+      </div>
+      <p id="kos-boot-status">載入核心…</p>
+      <p class="kos-boot-fallback">
+        若畫面停留在此超過數秒，可能是 JavaScript 尚未啟用，
+        或瀏覽器不支援本系統所需的現代 JavaScript 語法。
+        建議使用最新版 Chrome、Edge、Firefox 或 Safari 重新整理頁面。
+      </p>
+      <p class="kos-boot-disclaimer">
+        本站為非營利教育與資訊用途的瀏覽器模擬作品，並非真實作業系統；
+        所有檔案僅儲存在您的瀏覽器本機（localStorage），不會上傳至任何伺服器。
+        模擬數據均為示意，不構成任何專業建議。未滿十八歲禁止飲酒。
+      </p>
+    </div>
+  </div>
+
+  <!-- 桌面：開機完成前隱藏，由 desktop.js 顯示並填入內容 -->
+  <main id="kos-desktop" hidden aria-label="Kavalan OS 桌面">
+    <div id="kos-icons" role="listbox" aria-label="桌面圖示"></div>
+    <div id="kos-windows" aria-label="視窗區域"></div>
+
+    <section id="kos-startmenu" hidden aria-label="開始選單">
+      <header class="kos-start-header">
+        <div class="kos-start-avatar" id="kos-start-avatar" aria-hidden="true">🥃</div>
+        <div class="kos-start-user">
+          <strong id="kos-start-username">user</strong>
+          <span>Kavalan OS 使用者</span>
+        </div>
+      </header>
+      <div class="kos-start-search-wrap">
+        <span class="kos-start-search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="kos-start-search"
+          class="kos-start-search"
+          type="search"
+          placeholder="搜尋應用程式…"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="搜尋應用程式">
+      </div>
+      <div id="kos-start-grid" class="kos-start-grid" role="listbox" aria-label="應用程式清單"></div>
+      <footer class="kos-start-footer">
+        <button type="button" class="kos-start-power" id="kos-power-restart">
+          <span aria-hidden="true">↻</span> 重新啟動
+        </button>
+        <button type="button" class="kos-start-power" id="kos-power-shutdown">
+          <span aria-hidden="true">⏻</span> 關機
+        </button>
+        <button type="button" class="kos-start-power kos-start-power-danger" id="kos-power-reset">
+          <span aria-hidden="true">⚠</span> 恢復原廠設定
+        </button>
+      </footer>
+    </section>
+
+    <section id="kos-notify-panel" hidden aria-label="通知中心">
+      <header class="kos-notify-header">
+        <h2>通知中心</h2>
+        <button type="button" id="kos-notify-clear" class="kos-notify-clear">清除全部</button>
+      </header>
+      <div id="kos-notify-list" class="kos-notify-list"></div>
+      <p id="kos-notify-empty" class="kos-empty">目前沒有通知</p>
+    </section>
+
+    <footer id="kos-taskbar" aria-label="工作列">
+      <button type="button" id="kos-start-btn" class="kos-start-btn" aria-haspopup="true" aria-expanded="false" title="開始（Super 鍵）">
+        <span class="kos-start-btn-logo" aria-hidden="true">🥃</span>
+        <span class="kos-start-btn-text">開始</span>
+      </button>
+      <nav id="kos-task-pins" class="kos-task-pins" aria-label="釘選的應用程式"></nav>
+      <div class="kos-task-sep" aria-hidden="true"></div>
+      <div id="kos-task-windows" class="kos-task-windows" aria-label="執行中的視窗"></div>
+      <div class="kos-tray">
+        <button type="button" id="kos-bell" class="kos-bell" title="通知中心" aria-label="通知中心" aria-expanded="false">
+          <span aria-hidden="true">🔔</span>
+          <span id="kos-bell-badge" class="kos-bell-badge" hidden>0</span>
+        </button>
+        <button type="button" id="kos-clock" class="kos-clock" title="目前時間">
+          <span id="kos-clock-time">--:--</span>
+          <span id="kos-clock-date"></span>
+        </button>
+        <button type="button" id="kos-show-desktop" class="kos-show-desktop" title="顯示桌面" aria-label="顯示桌面"></button>
+      </div>
+    </footer>
+  </main>
+
+  <noscript>
+    <div class="kos-noscript">
+      <div class="kos-noscript-box">
+        <div class="kos-noscript-logo" aria-hidden="true">🥃</div>
+        <h1>Kavalan OS 需要 JavaScript</h1>
+        <p>
+          本系統（包含視窗管理、虛擬檔案系統、Kavalan 程式語言、
+          試算表與城市模擬）完全在您的瀏覽器中以 JavaScript 執行。
+          請啟用 JavaScript 後重新整理頁面。
+        </p>
+        <p class="kos-noscript-small">
+          本站為非營利教育用途；未滿十八歲禁止飲酒。
+        </p>
+      </div>
+    </div>
+  </noscript>
+
+  <!-- 載入順序依 SPEC.md 契約，請勿任意更動 -->
+  <script src="js/kernel.js"></script>
+  <script src="js/vfs.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/wm.js"></script>
+  <script src="js/desktop.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/apps-files.js"></script>
+  <script src="js/apps-small.js"></script>
+  <script src="js/lang-lexer.js"></script>
+  <script src="js/lang-parser.js"></script>
+  <script src="js/lang-compiler.js"></script>
+  <script src="js/lang-vm.js"></script>
+  <script src="js/lang-stdlib.js"></script>
+  <script src="js/lang-ide.js"></script>
+  <script src="js/sheet-engine.js"></script>
+  <script src="js/sheet-functions.js"></script>
+  <script src="js/sheet-charts.js"></script>
+  <script src="js/sheet-ui.js"></script>
+  <script src="js/city-sim.js"></script>
+  <script src="js/city-render.js"></script>
+  <script src="js/city-ui.js"></script>
+  <script src="js/ai-cnn.js"></script>
+  <script src="js/ai-cv.js"></script>
+  <script src="js/ai-ga.js"></script>
+  <script src="js/ai-games.js"></script>
+  <script src="js/ai-ml.js"></script>
+  <script src="js/ai-nlp.js"></script>
+  <script src="js/ai-nn.js"></script>
+  <script src="js/ai-rl.js"></script>
+  <script src="js/ai-rnn.js"></script>
+  <script src="js/ai-ui.js"></script>
+  <script src="js/browser-css.js"></script>
+  <script src="js/browser-devtools.js"></script>
+  <script src="js/browser-dom.js"></script>
+  <script src="js/browser-html.js"></script>
+  <script src="js/browser-js.js"></script>
+  <script src="js/browser-layout.js"></script>
+  <script src="js/browser-pages.js"></script>
+  <script src="js/browser-paint.js"></script>
+  <script src="js/browser-runtime.js"></script>
+  <script src="js/browser-ui.js"></script>
+  <script src="js/civ-core.js"></script>
+  <script src="js/civ-ai.js"></script>
+  <script src="js/civ-city.js"></script>
+  <script src="js/civ-data.js"></script>
+  <script src="js/civ-diplomacy.js"></script>
+  <script src="js/civ-map.js"></script>
+  <script src="js/civ-religion.js"></script>
+  <script src="js/civ-render.js"></script>
+  <script src="js/civ-tech.js"></script>
+  <script src="js/civ-units.js"></script>
+  <script src="js/civ-ui.js"></script>
+  <script src="js/data-office-core.js"></script>
+  <script src="js/data-vcs-core.js"></script>
+  <script src="js/data-docs.js"></script>
+  <script src="js/data-slides.js"></script>
+  <script src="js/data-sql-engine.js"></script>
+  <script src="js/data-sql-functions.js"></script>
+  <script src="js/data-sql-lexer.js"></script>
+  <script src="js/data-sql-parser.js"></script>
+  <script src="js/data-vcs-diff.js"></script>
+  <script src="js/data-sql-ui.js"></script>
+  <script src="js/data-vcs-ui.js"></script>
+  <script src="js/daw-core.js"></script>
+  <script src="js/daw-drums.js"></script>
+  <script src="js/daw-effects.js"></script>
+  <script src="js/daw-export.js"></script>
+  <script src="js/daw-mixer.js"></script>
+  <script src="js/daw-pianoroll.js"></script>
+  <script src="js/daw-presets.js"></script>
+  <script src="js/daw-sampler.js"></script>
+  <script src="js/daw-sequencer.js"></script>
+  <script src="js/daw-synth.js"></script>
+  <script src="js/daw-theory.js"></script>
+  <script src="js/daw-timeline.js"></script>
+  <script src="js/daw-ui.js"></script>
+  <script src="js/emu-core.js"></script>
+  <script src="js/emu-cpu.js"></script>
+  <script src="js/emu-asm.js"></script>
+  <script src="js/emu-ppu.js"></script>
+  <script src="js/emu-sound.js"></script>
+  <script src="js/emu-games.js"></script>
+  <script src="js/emu-basic.js"></script>
+  <script src="js/emu-editor.js"></script>
+  <script src="js/emu-ui.js"></script>
+  <script src="js/engine-core.js"></script>
+  <script src="js/engine-ai.js"></script>
+  <script src="js/engine-anim.js"></script>
+  <script src="js/engine-audio.js"></script>
+  <script src="js/engine-demo.js"></script>
+  <script src="js/engine-input.js"></script>
+  <script src="js/engine-math.js"></script>
+  <script src="js/engine-particles.js"></script>
+  <script src="js/engine-physics.js"></script>
+  <script src="js/engine-render.js"></script>
+  <script src="js/engine-ui.js"></script>
+  <script src="js/lang2-crypto.js"></script>
+  <script src="js/lang2-examples.js"></script>
+  <script src="js/lang2-lisp.js"></script>
+  <script src="js/lang2-packages.js"></script>
+  <script src="js/lang2-parsers.js"></script>
+  <script src="js/lang2-regex.js"></script>
+  <script src="js/lang2-stdlib.js"></script>
+  <script src="js/lang2-tools.js"></script>
+  <script src="js/lang2-ui.js"></script>
+  <script src="js/os2-core.js"></script>
+  <script src="js/os2-apps-a.js"></script>
+  <script src="js/os2-apps-b.js"></script>
+  <script src="js/os2-apps-c.js"></script>
+  <script src="js/os2-apps-d.js"></script>
+  <script src="js/os2-control.js"></script>
+  <script src="js/os2-packages.js"></script>
+  <script src="js/os2-themes.js"></script>
+  <script src="js/os2-users.js"></script>
+  <script src="js/os2-widgets.js"></script>
+  <script src="js/pro-shared.js"></script>
+  <script src="js/pro-video.js"></script>
+  <script src="js/pro-modeler.js"></script>
+  <script src="js/pro-cad.js"></script>
+  <script src="js/pro-gis.js"></script>
+  <script src="js/pro-circuit.js"></script>
+  <script src="js/pro-video-ui.js"></script>
+  <script src="js/pro-modeler-ui.js"></script>
+  <script src="js/pro-cad-ui.js"></script>
+  <script src="js/pro-gis-ui.js"></script>
+  <script src="js/pro-circuit-ui.js"></script>
+  <script src="js/rpg-core.js"></script>
+  <script src="js/rpg-audio.js"></script>
+  <script src="js/rpg-combat.js"></script>
+  <script src="js/rpg-craft.js"></script>
+  <script src="js/rpg-dungeon.js"></script>
+  <script src="js/rpg-enemies.js"></script>
+  <script src="js/rpg-items.js"></script>
+  <script src="js/rpg-party.js"></script>
+  <script src="js/rpg-quests.js"></script>
+  <script src="js/rpg-render.js"></script>
+  <script src="js/rpg-world.js"></script>
+  <script src="js/rpg-ui.js"></script>
+  <script src="js/voxel-blocks.js"></script>
+  <script src="js/voxel-gen.js"></script>
+  <script src="js/voxel-world.js"></script>
+  <script src="js/voxel-physics.js"></script>
+  <script src="js/voxel-craft.js"></script>
+  <script src="js/voxel-redstone.js"></script>
+  <script src="js/voxel-mobs.js"></script>
+  <script src="js/voxel-player.js"></script>
+  <script src="js/voxel-render.js"></script>
+  <script src="js/voxel-ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.KOS && KOS.boot) KOS.boot();
+    });
+  </script>
+</body>
+</html>

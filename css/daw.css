@@ -1,0 +1,1209 @@
+/* Kavalan Studio — DAW 深色工作室主題（僅 .daw-* 作用域） */
+.daw-root {
+  --daw-bg: #0d1117;
+  --daw-bg2: #121822;
+  --daw-panel: #171f2c;
+  --daw-panel2: #1d2738;
+  --daw-panel3: #232f45;
+  --daw-line: rgba(255, 255, 255, .11);
+  --daw-line2: rgba(255, 255, 255, .2);
+  --daw-text: #e8eef4;
+  --daw-dim: #a7b4c2;
+  --daw-faint: #71808f;
+  --daw-accent: #14b8a6;
+  --daw-accent2: #f59e0b;
+  --daw-danger: #f87171;
+  --daw-ok: #34d399;
+  --daw-warn: #fbbf24;
+  --daw-blue: #60a5fa;
+  --daw-violet: #a78bfa;
+  --daw-pink: #f472b6;
+  --daw-radius: 8px;
+  --daw-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--daw-bg2), var(--daw-bg));
+  color: var(--daw-text);
+  font-size: 13px;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.daw-root *,
+.daw-root *::before,
+.daw-root *::after { box-sizing: border-box; }
+.daw-root button { font-family: inherit; color: inherit; }
+.daw-root input,
+.daw-root select,
+.daw-root textarea { font-family: inherit; color: var(--daw-text); }
+.daw-root ::-webkit-scrollbar { width: 10px; height: 10px; }
+.daw-root ::-webkit-scrollbar-track { background: rgba(255, 255, 255, .03); }
+.daw-root ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .18);
+  border-radius: 5px;
+  border: 2px solid var(--daw-bg);
+}
+.daw-root ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .3); }
+.daw-root ::-webkit-scrollbar-corner { background: transparent; }
+
+/* ---------- 選單列 ---------- */
+.daw-menubar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  background: rgba(0, 0, 0, .35);
+  border-bottom: 1px solid var(--daw-line);
+  flex-wrap: wrap;
+}
+.daw-logo {
+  font-weight: 800;
+  letter-spacing: .4px;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.daw-logo .daw-logo-accent { color: var(--daw-accent); }
+.daw-menu-wrap { position: relative; }
+.daw-menu-btn {
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.daw-menu-btn:hover { background: rgba(255, 255, 255, .09); }
+.daw-menu-btn.daw-open { background: rgba(255, 255, 255, .14); }
+.daw-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 230px;
+  padding: 5px;
+  background: var(--daw-panel2);
+  border: 1px solid var(--daw-line2);
+  border-radius: 10px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .6);
+  z-index: 60;
+}
+.daw-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.daw-menu-item:hover:not(:disabled) { background: var(--daw-accent); color: #04211c; }
+.daw-menu-item:disabled { opacity: .38; cursor: default; }
+.daw-menu-item .daw-menu-key {
+  margin-left: auto;
+  padding-left: 18px;
+  font-size: 11px;
+  opacity: .65;
+  font-family: var(--daw-mono);
+}
+.daw-menu-sep { height: 1px; margin: 5px 4px; background: var(--daw-line); }
+.daw-project-name {
+  min-width: 130px;
+  max-width: 240px;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .05);
+  font-weight: 700;
+  font-size: 13px;
+}
+.daw-project-name:hover,
+.daw-project-name:focus { border-color: var(--daw-line2); background: rgba(255, 255, 255, .09); }
+.daw-dirty-dot { color: var(--daw-warn); font-size: 11px; min-width: 12px; }
+.daw-menubar-spacer { flex: 1 1 auto; }
+.daw-filepath {
+  font-size: 11px;
+  color: var(--daw-faint);
+  font-family: var(--daw-mono);
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 通用控制項 ---------- */
+.daw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--daw-line2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .06);
+  cursor: pointer;
+  font-size: 12.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background .12s, border-color .12s, transform .05s;
+}
+.daw-btn:hover:not(:disabled) { background: rgba(255, 255, 255, .13); }
+.daw-btn:active:not(:disabled) { transform: translateY(1px); }
+.daw-btn:disabled { opacity: .38; cursor: default; }
+.daw-btn.daw-on {
+  background: var(--daw-accent);
+  border-color: var(--daw-accent);
+  color: #04211c;
+  font-weight: 700;
+}
+.daw-btn.daw-on-amber {
+  background: var(--daw-accent2);
+  border-color: var(--daw-accent2);
+  color: #2a1800;
+  font-weight: 700;
+}
+.daw-btn.daw-primary {
+  background: var(--daw-accent);
+  border-color: var(--daw-accent);
+  color: #04211c;
+  font-weight: 700;
+}
+.daw-btn.daw-danger { color: var(--daw-danger); border-color: rgba(248, 113, 113, .5); }
+.daw-btn.daw-danger:hover:not(:disabled) { background: rgba(220, 38, 38, .25); }
+.daw-btn.daw-small { padding: 3px 7px; font-size: 11.5px; border-radius: 5px; }
+.daw-btn.daw-icon { padding: 5px 7px; min-width: 30px; }
+.daw-input,
+.daw-select {
+  padding: 5px 8px;
+  border: 1px solid var(--daw-line2);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, .32);
+  font-size: 12.5px;
+  min-width: 0;
+}
+.daw-input:focus,
+.daw-select:focus { border-color: var(--daw-accent); outline: none; }
+.daw-select option { background: var(--daw-panel2); color: var(--daw-text); }
+.daw-input[type="number"] { font-family: var(--daw-mono); }
+.daw-label { font-size: 11.5px; color: var(--daw-dim); white-space: nowrap; }
+.daw-sep-v { width: 1px; align-self: stretch; margin: 3px 3px; background: var(--daw-line2); flex: 0 0 auto; }
+.daw-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 9px;
+  border-bottom: 1px solid var(--daw-line);
+  background: rgba(255, 255, 255, .025);
+  flex: 0 0 auto;
+}
+.daw-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .18);
+  cursor: pointer;
+  vertical-align: middle;
+}
+.daw-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--daw-accent);
+  border: 2px solid #0b2e2a;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, .55);
+  cursor: grab;
+}
+.daw-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--daw-accent);
+  border: 2px solid #0b2e2a;
+  cursor: grab;
+}
+.daw-range.daw-range-amber::-webkit-slider-thumb { background: var(--daw-accent2); }
+.daw-range.daw-range-amber::-moz-range-thumb { background: var(--daw-accent2); }
+.daw-checkbox { accent-color: var(--daw-accent); width: 15px; height: 15px; cursor: pointer; }
+.daw-kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid var(--daw-line2);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .07);
+  font-family: var(--daw-mono);
+  font-size: 10.5px;
+}
+.daw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, .18);
+  color: #5eead4;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.daw-badge.daw-badge-dim { background: rgba(255, 255, 255, .09); color: var(--daw-dim); }
+
+/* ---------- 傳輸列 ---------- */
+.daw-transport {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  flex: 0 0 auto;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(0, 0, 0, .22));
+  border-bottom: 1px solid var(--daw-line2);
+}
+.daw-transport-btn {
+  width: 40px;
+  height: 34px;
+  padding: 0;
+  font-size: 15px;
+  border-radius: 8px;
+}
+.daw-transport-btn.daw-playing {
+  background: var(--daw-ok);
+  border-color: var(--daw-ok);
+  color: #052e1d;
+  box-shadow: 0 0 14px rgba(52, 211, 153, .5);
+}
+.daw-transport-btn.daw-rec-armed {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+  animation: daw-pulse 1.1s ease-in-out infinite;
+}
+@keyframes daw-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(220, 38, 38, 0); }
+  50% { box-shadow: 0 0 16px rgba(220, 38, 38, .75); }
+}
+.daw-lcd {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 13px;
+  border: 1px solid rgba(20, 184, 166, .4);
+  border-radius: 8px;
+  background: #04120f;
+  box-shadow: inset 0 0 18px rgba(20, 184, 166, .14);
+  font-family: var(--daw-mono);
+  white-space: nowrap;
+}
+.daw-lcd-pos { font-size: 20px; font-weight: 700; color: #5eead4; letter-spacing: 1px; }
+.daw-lcd-sec { font-size: 12px; color: rgba(94, 234, 212, .72); }
+.daw-lcd-label { font-size: 9.5px; color: rgba(94, 234, 212, .55); letter-spacing: 1.5px; }
+.daw-bpm-box { display: flex; align-items: center; gap: 6px; }
+.daw-bpm-input {
+  width: 66px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 800;
+  font-family: var(--daw-mono);
+  padding: 4px 2px;
+  color: var(--daw-accent2);
+  border-color: rgba(245, 158, 11, .45);
+  background: #171106;
+}
+.daw-bpm-slider { width: 110px; }
+.daw-tap-btn { min-width: 54px; font-weight: 700; }
+.daw-tap-btn.daw-tap-flash { background: var(--daw-accent2); color: #2a1800; }
+.daw-sig-select { width: 74px; font-family: var(--daw-mono); text-align: center; }
+.daw-swing-box { display: flex; align-items: center; gap: 5px; }
+.daw-swing-slider { width: 72px; }
+.daw-swing-val { font-family: var(--daw-mono); font-size: 11.5px; min-width: 36px; color: var(--daw-dim); }
+.daw-master-vol { display: flex; align-items: center; gap: 6px; }
+.daw-master-slider { width: 92px; }
+.daw-master-val { font-family: var(--daw-mono); font-size: 11.5px; min-width: 52px; color: var(--daw-dim); }
+.daw-countin-badge {
+  font-family: var(--daw-mono);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--daw-warn);
+  min-width: 22px;
+  text-align: center;
+}
+
+/* ---------- 分頁 ---------- */
+.daw-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  flex: 0 0 auto;
+  padding: 5px 9px 0;
+  background: rgba(0, 0, 0, .28);
+  border-bottom: 1px solid var(--daw-line2);
+  overflow-x: auto;
+}
+.daw-tab {
+  padding: 7px 16px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  background: transparent;
+  color: var(--daw-dim);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  position: relative;
+  top: 1px;
+}
+.daw-tab:hover { color: var(--daw-text); background: rgba(255, 255, 255, .05); }
+.daw-tab.daw-active {
+  color: var(--daw-text);
+  background: var(--daw-panel);
+  border-color: var(--daw-line2);
+  box-shadow: inset 0 2px 0 var(--daw-accent);
+}
+.daw-tabs-spacer { flex: 1 1 auto; }
+.daw-tabs-tools { display: flex; align-items: center; gap: 5px; padding-bottom: 4px; }
+
+/* ---------- 主區域 ---------- */
+.daw-main { flex: 1 1 auto; min-height: 0; display: flex; position: relative; }
+.daw-view {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--daw-panel);
+}
+.daw-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 44px 20px;
+  color: var(--daw-dim);
+  text-align: center;
+}
+.daw-empty-icon { font-size: 44px; opacity: .75; }
+.daw-section-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: var(--daw-dim);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.daw-hint { font-size: 11.5px; color: var(--daw-faint); line-height: 1.55; }
+
+/* ---------- 編曲時間軸 ---------- */
+.daw-arrange { display: flex; flex: 1 1 auto; min-height: 0; }
+.daw-track-headers {
+  flex: 0 0 208px;
+  width: 208px;
+  overflow: hidden;
+  background: var(--daw-bg2);
+  border-right: 1px solid var(--daw-line2);
+  display: flex;
+  flex-direction: column;
+}
+.daw-headers-corner {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-bottom: 1px solid var(--daw-line2);
+  background: rgba(0, 0, 0, .3);
+}
+.daw-headers-scroll { flex: 1 1 auto; overflow: hidden; position: relative; }
+.daw-track-header {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 5px 8px 5px 11px;
+  border-bottom: 1px solid var(--daw-line);
+  background: linear-gradient(90deg, rgba(255, 255, 255, .035), transparent);
+  cursor: pointer;
+  overflow: hidden;
+}
+.daw-track-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--daw-track-color, var(--daw-accent));
+}
+.daw-track-header.daw-selected { background: rgba(20, 184, 166, .13); }
+.daw-track-header.daw-muted-track { opacity: .55; }
+.daw-track-head-row { display: flex; align-items: center; gap: 4px; }
+.daw-track-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.daw-track-name-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2px 5px;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.daw-track-type-icon { font-size: 13px; flex: 0 0 auto; }
+.daw-msa-btn {
+  width: 21px;
+  height: 19px;
+  padding: 0;
+  border: 1px solid var(--daw-line2);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .06);
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  flex: 0 0 auto;
+  line-height: 1;
+}
+.daw-msa-btn:hover { background: rgba(255, 255, 255, .16); }
+.daw-msa-btn.daw-mute-on { background: var(--daw-warn); border-color: var(--daw-warn); color: #2a1c00; }
+.daw-msa-btn.daw-solo-on { background: var(--daw-ok); border-color: var(--daw-ok); color: #052e1d; }
+.daw-msa-btn.daw-arm-on { background: #dc2626; border-color: #dc2626; color: #fff; }
+.daw-track-head-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+.daw-track-inst {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2px 4px;
+  font-size: 11px;
+}
+.daw-mini-slider { width: 58px; flex: 0 0 auto; }
+.daw-mini-pan { width: 40px; flex: 0 0 auto; }
+.daw-mini-val {
+  font-family: var(--daw-mono);
+  font-size: 10px;
+  color: var(--daw-faint);
+  min-width: 30px;
+  text-align: right;
+}
+.daw-timeline-wrap { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.daw-timeline-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; position: relative; background: #0a0e15; }
+.daw-timeline-canvas { display: block; cursor: crosshair; }
+.daw-timeline-canvas.daw-dragging { cursor: grabbing; }
+.daw-zoom-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 4px 9px;
+  border-top: 1px solid var(--daw-line);
+  background: rgba(0, 0, 0, .25);
+  flex-wrap: wrap;
+}
+.daw-zoom-slider { width: 110px; }
+.daw-clip-info {
+  font-family: var(--daw-mono);
+  font-size: 11px;
+  color: var(--daw-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: 80px;
+}
+
+/* ---------- 鋼琴捲簾 ---------- */
+.daw-roll-wrap { display: flex; flex: 1 1 auto; min-height: 0; }
+.daw-roll-keys {
+  flex: 0 0 64px;
+  width: 64px;
+  overflow: hidden;
+  position: relative;
+  background: #0a0e15;
+  border-right: 1px solid var(--daw-line2);
+  cursor: pointer;
+}
+.daw-roll-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.daw-roll-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; position: relative; background: #0a0e15; }
+.daw-roll-canvas { display: block; cursor: crosshair; }
+.daw-velocity-wrap {
+  flex: 0 0 74px;
+  height: 74px;
+  display: flex;
+  border-top: 1px solid var(--daw-line2);
+  background: #0a0e15;
+}
+.daw-velocity-label {
+  flex: 0 0 64px;
+  width: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  color: var(--daw-faint);
+  border-right: 1px solid var(--daw-line2);
+  writing-mode: vertical-rl;
+  letter-spacing: 2px;
+}
+.daw-velocity-scroll { flex: 1 1 auto; overflow: hidden; position: relative; }
+.daw-velocity-canvas { display: block; cursor: ns-resize; }
+.daw-tool-btn.daw-active-tool {
+  background: var(--daw-violet);
+  border-color: var(--daw-violet);
+  color: #1c1038;
+  font-weight: 700;
+}
+
+/* ---------- 步進音序 ---------- */
+.daw-steps-wrap { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 10px 12px; }
+.daw-step-grid { display: flex; flex-direction: column; gap: 4px; min-width: max-content; }
+.daw-step-row { display: flex; align-items: center; gap: 4px; }
+.daw-step-voice {
+  flex: 0 0 128px;
+  width: 128px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border: 1px solid var(--daw-line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .04);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+.daw-step-voice:hover { background: rgba(255, 255, 255, .1); }
+.daw-step-voice .daw-step-voice-icon { font-size: 14px; }
+.daw-step-voice .daw-step-voice-name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.daw-step-cell {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--daw-line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .045);
+  cursor: pointer;
+  position: relative;
+  transition: background .08s, transform .05s;
+}
+.daw-step-cell:hover { background: rgba(255, 255, 255, .13); }
+.daw-step-cell.daw-beat-start { border-color: var(--daw-line2); background: rgba(255, 255, 255, .085); }
+.daw-step-cell.daw-step-on {
+  background: var(--daw-step-color, var(--daw-accent));
+  border-color: transparent;
+  box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .28), 0 0 8px rgba(20, 184, 166, .35);
+}
+.daw-step-cell.daw-step-playing { outline: 2px solid #fff; outline-offset: -2px; }
+.daw-step-cell .daw-step-vel {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, .45);
+  overflow: hidden;
+}
+.daw-step-cell .daw-step-vel > i { display: block; height: 100%; background: #fff; }
+.daw-step-ruler { display: flex; gap: 4px; margin-left: 132px; margin-bottom: 2px; }
+.daw-step-ruler span {
+  flex: 0 0 34px;
+  width: 34px;
+  text-align: center;
+  font-family: var(--daw-mono);
+  font-size: 10px;
+  color: var(--daw-faint);
+}
+.daw-step-ruler span.daw-beat-num { color: var(--daw-dim); font-weight: 700; }
+
+/* ---------- 混音器 ---------- */
+.daw-mixer-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px;
+  background:
+    radial-gradient(700px 300px at 50% -10%, rgba(20, 184, 166, .09), transparent 60%),
+    var(--daw-panel);
+}
+.daw-strip {
+  flex: 0 0 118px;
+  width: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border: 1px solid var(--daw-line);
+  border-top: 3px solid var(--daw-track-color, var(--daw-accent));
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--daw-panel2), var(--daw-bg2));
+  min-height: 0;
+}
+.daw-strip.daw-strip-selected { border-color: var(--daw-accent); box-shadow: 0 0 0 1px var(--daw-accent); }
+.daw-strip.daw-strip-master {
+  border-top-color: var(--daw-accent2);
+  background: linear-gradient(180deg, #2a2113, #171106);
+}
+.daw-strip.daw-strip-bus { border-top-color: var(--daw-violet); }
+.daw-strip-name {
+  width: 100%;
+  text-align: center;
+  font-weight: 700;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.daw-strip-inst {
+  width: 100%;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--daw-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.daw-fader-zone {
+  flex: 1 1 auto;
+  min-height: 110px;
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+}
+.daw-fader-track {
+  position: relative;
+  width: 34px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, .45);
+  border: 1px solid var(--daw-line);
+  cursor: ns-resize;
+  touch-action: none;
+}
+.daw-fader-track::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .16);
+}
+.daw-fader-fill {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 4px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--daw-accent);
+  pointer-events: none;
+}
+.daw-fader-thumb {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  height: 20px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #f3f6fa, #9fb0c3);
+  border: 1px solid rgba(0, 0, 0, .5);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .55);
+  pointer-events: none;
+}
+.daw-fader-thumb::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: #dc2626;
+  border-radius: 1px;
+}
+.daw-meter {
+  position: relative;
+  width: 13px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, .5);
+  border: 1px solid var(--daw-line);
+  overflow: hidden;
+}
+.daw-meter-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(0deg, #16a34a 0%, #22c55e 55%, #eab308 78%, #dc2626 96%);
+  transition: height .05s linear;
+}
+.daw-meter-peak {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #fff;
+}
+.daw-strip-db { font-family: var(--daw-mono); font-size: 11px; color: var(--daw-dim); }
+.daw-strip-row { display: flex; align-items: center; gap: 4px; justify-content: center; }
+.daw-send-row { display: flex; align-items: center; gap: 4px; width: 100%; }
+.daw-send-row .daw-label { flex: 0 0 34px; font-size: 10px; }
+.daw-send-slider { flex: 1 1 auto; min-width: 0; }
+
+/* ---------- 旋鈕 ---------- */
+.daw-knob-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 58px;
+}
+.daw-knob {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #46586f, #1a2434 70%);
+  border: 1px solid rgba(255, 255, 255, .25);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .25);
+  cursor: ns-resize;
+  touch-action: none;
+  flex: 0 0 auto;
+}
+.daw-knob:hover { border-color: var(--daw-accent); }
+.daw-knob-pointer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.daw-knob-pointer::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 3px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--daw-accent2);
+}
+.daw-knob-label {
+  font-size: 10px;
+  color: var(--daw-dim);
+  text-align: center;
+  line-height: 1.25;
+  max-width: 64px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.daw-knob-val { font-family: var(--daw-mono); font-size: 10px; color: var(--daw-text); }
+.daw-knob.daw-knob-small { width: 32px; height: 32px; }
+.daw-knob.daw-knob-small .daw-knob-pointer::before { height: 9px; }
+
+/* ---------- 檢查器 / 樂器 / 效果 ---------- */
+.daw-inspector {
+  flex: 0 0 292px;
+  width: 292px;
+  min-height: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--daw-line2);
+  background: var(--daw-bg2);
+  padding: 11px 12px;
+}
+.daw-inspector.daw-hidden { display: none; }
+.daw-panel-box {
+  border: 1px solid var(--daw-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .03);
+  padding: 10px 11px;
+  margin-bottom: 11px;
+}
+.daw-param-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 4px;
+  justify-content: flex-start;
+}
+.daw-param-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 5px 0;
+}
+.daw-param-slider-row .daw-label { flex: 0 0 86px; overflow: hidden; text-overflow: ellipsis; }
+.daw-param-slider-row .daw-range { flex: 1 1 auto; min-width: 0; }
+.daw-param-slider-row .daw-param-val {
+  flex: 0 0 58px;
+  text-align: right;
+  font-family: var(--daw-mono);
+  font-size: 11px;
+  color: var(--daw-dim);
+}
+.daw-preset-search { width: 100%; margin-bottom: 7px; }
+.daw-preset-cats { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.daw-chip {
+  padding: 3px 9px;
+  border: 1px solid var(--daw-line2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .05);
+  cursor: pointer;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.daw-chip:hover { background: rgba(255, 255, 255, .13); }
+.daw-chip.daw-chip-on { background: var(--daw-accent); border-color: var(--daw-accent); color: #04211c; font-weight: 700; }
+.daw-preset-list { display: flex; flex-direction: column; gap: 3px; max-height: 230px; overflow-y: auto; }
+.daw-preset-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .04);
+  cursor: pointer;
+  text-align: left;
+  font-size: 12px;
+}
+.daw-preset-item:hover { background: rgba(255, 255, 255, .1); }
+.daw-preset-item.daw-preset-on { border-color: var(--daw-accent); background: rgba(20, 184, 166, .14); }
+.daw-preset-item .daw-preset-name { flex: 1 1 auto; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.daw-preset-item .daw-preset-cat { font-size: 10px; color: var(--daw-faint); white-space: nowrap; }
+.daw-fx-item {
+  border: 1px solid var(--daw-line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .035);
+  padding: 7px 8px;
+  margin-bottom: 6px;
+}
+.daw-fx-item.daw-fx-bypassed { opacity: .48; }
+.daw-fx-head { display: flex; align-items: center; gap: 4px; }
+.daw-fx-name { flex: 1 1 auto; font-weight: 700; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.daw-fx-body { margin-top: 6px; }
+.daw-fx-add-row { display: flex; gap: 5px; }
+.daw-fx-add-row .daw-select { flex: 1 1 auto; min-width: 0; }
+
+/* ---------- 自動化 ---------- */
+.daw-auto-canvas { display: block; cursor: crosshair; }
+
+/* ---------- 樂理工具 ---------- */
+.daw-theory-wrap { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 13px 15px; }
+.daw-theory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 13px;
+  align-items: start;
+}
+.daw-card {
+  border: 1px solid var(--daw-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .03);
+  padding: 13px 14px;
+}
+.daw-card h3 { margin: 0 0 9px; font-size: 14px; }
+.daw-form-row { display: flex; align-items: center; gap: 7px; margin: 7px 0; flex-wrap: wrap; }
+.daw-form-row .daw-label { flex: 0 0 72px; }
+.daw-note-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+.daw-note-chip {
+  min-width: 40px;
+  padding: 6px 8px;
+  border: 1px solid var(--daw-line2);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .05);
+  cursor: pointer;
+  font-family: var(--daw-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.daw-note-chip:hover { background: rgba(255, 255, 255, .14); }
+.daw-note-chip.daw-note-root { background: var(--daw-accent2); border-color: var(--daw-accent2); color: #2a1800; }
+.daw-note-chip.daw-note-in { border-color: var(--daw-accent); color: #5eead4; }
+.daw-chord-pads {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 7px;
+  margin-top: 9px;
+}
+.daw-chord-pad {
+  padding: 11px 6px 9px;
+  border: 1px solid var(--daw-line2);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02));
+  cursor: pointer;
+  text-align: center;
+  transition: transform .06s, background .12s;
+}
+.daw-chord-pad:hover { background: rgba(20, 184, 166, .2); }
+.daw-chord-pad:active,
+.daw-chord-pad.daw-pad-hit { transform: scale(.96); background: var(--daw-accent); color: #04211c; }
+.daw-chord-pad .daw-pad-name { display: block; font-size: 16px; font-weight: 800; font-family: var(--daw-mono); }
+.daw-chord-pad .daw-pad-sub { display: block; font-size: 10px; opacity: .7; margin-top: 2px; }
+.daw-prog-list { display: flex; flex-direction: column; gap: 6px; margin-top: 9px; }
+.daw-prog-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--daw-line);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .035);
+  flex-wrap: wrap;
+}
+.daw-prog-chords { font-family: var(--daw-mono); font-weight: 700; font-size: 13.5px; flex: 1 1 auto; }
+.daw-prog-name { font-size: 11.5px; color: var(--daw-dim); }
+.daw-circle-wrap { display: flex; justify-content: center; padding: 4px 0; }
+.daw-circle-canvas { cursor: pointer; max-width: 100%; }
+.daw-scale-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.daw-scale-table th,
+.daw-scale-table td {
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--daw-line);
+  text-align: left;
+}
+.daw-scale-table th { color: var(--daw-dim); font-size: 11px; letter-spacing: .6px; }
+.daw-scale-table tr { cursor: pointer; }
+.daw-scale-table tbody tr:hover { background: rgba(255, 255, 255, .06); }
+.daw-scale-table tr.daw-row-on { background: rgba(20, 184, 166, .15); }
+
+/* ---------- 底部：鍵盤 + 視覺化 + 狀態列 ---------- */
+.daw-bottom {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--daw-line2);
+  background: rgba(0, 0, 0, .3);
+}
+.daw-bottom-row { display: flex; align-items: stretch; gap: 0; }
+.daw-viz-box {
+  flex: 0 0 252px;
+  width: 252px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px;
+  border-right: 1px solid var(--daw-line);
+}
+.daw-viz-canvases { display: flex; gap: 5px; }
+.daw-viz-canvas {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 52px;
+  border: 1px solid var(--daw-line);
+  border-radius: 6px;
+  background: #05080d;
+}
+.daw-viz-labels { display: flex; gap: 5px; font-size: 9.5px; color: var(--daw-faint); letter-spacing: 1px; }
+.daw-viz-labels span { flex: 1 1 auto; text-align: center; }
+.daw-keyboard-box { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; padding: 6px 8px 7px; }
+.daw-keyboard-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+.daw-octave-val { font-family: var(--daw-mono); font-weight: 800; min-width: 44px; text-align: center; }
+.daw-piano {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 58px;
+  display: flex;
+  border: 1px solid var(--daw-line2);
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+  background: #111;
+  touch-action: none;
+}
+.daw-white-key {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  background: linear-gradient(180deg, #fdfdfd, #d9dee6);
+  border-right: 1px solid #9aa5b5;
+  cursor: pointer;
+  padding: 0;
+}
+.daw-white-key:last-child { border-right: 0; }
+.daw-white-key:hover { background: linear-gradient(180deg, #fff, #c9f5ee); }
+.daw-white-key.daw-key-down { background: linear-gradient(180deg, #99f6e4, var(--daw-accent)); }
+.daw-white-key .daw-key-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  text-align: center;
+  font-size: 9px;
+  color: #5b6a7d;
+  font-family: var(--daw-mono);
+  pointer-events: none;
+}
+.daw-black-key {
+  position: absolute;
+  top: 0;
+  height: 60%;
+  background: linear-gradient(180deg, #3a4453, #0b0f16);
+  border: 1px solid #000;
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  cursor: pointer;
+  z-index: 2;
+  padding: 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, .5);
+}
+.daw-black-key:hover { background: linear-gradient(180deg, #4b5a6e, #16202e); }
+.daw-black-key.daw-key-down { background: linear-gradient(180deg, var(--daw-accent), #0d9488); }
+.daw-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 4px 11px;
+  border-top: 1px solid var(--daw-line);
+  font-size: 11.5px;
+  color: var(--daw-dim);
+  background: rgba(0, 0, 0, .35);
+}
+.daw-status-msg { flex: 1 1 auto; min-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.daw-status-item { font-family: var(--daw-mono); font-size: 11px; white-space: nowrap; }
+.daw-status-item b { color: var(--daw-text); }
+
+/* ---------- 對話框 ---------- */
+.daw-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(3, 6, 11, .66);
+  backdrop-filter: blur(3px);
+}
+.daw-dialog {
+  width: min(520px, 100%);
+  max-height: 88%;
+  overflow-y: auto;
+  border: 1px solid var(--daw-line2);
+  border-radius: 14px;
+  background: var(--daw-panel2);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .7);
+  padding: 17px 18px;
+}
+.daw-dialog h3 { margin: 0 0 11px; font-size: 16px; }
+.daw-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+.daw-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid var(--daw-line);
+  border-radius: 9px;
+  padding: 5px;
+  background: rgba(0, 0, 0, .25);
+}
+.daw-file-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12.5px;
+}
+.daw-file-item:hover { background: rgba(255, 255, 255, .08); }
+.daw-file-item.daw-file-on { border-color: var(--daw-accent); background: rgba(20, 184, 166, .14); }
+.daw-file-item .daw-file-name { flex: 1 1 auto; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.daw-file-item .daw-file-meta { font-size: 10.5px; color: var(--daw-faint); font-family: var(--daw-mono); white-space: nowrap; }
+.daw-progress-track {
+  height: 9px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, .1);
+  overflow: hidden;
+  margin: 9px 0;
+}
+.daw-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--daw-accent), var(--daw-accent2));
+  border-radius: 5px;
+  transition: width .15s;
+}
+.daw-shortcut-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.daw-shortcut-table td { padding: 4.5px 7px; border-bottom: 1px solid var(--daw-line); }
+.daw-shortcut-table td:first-child { width: 148px; white-space: nowrap; }
+
+/* ---------- 響應式 ---------- */
+@media (max-width: 980px) {
+  .daw-inspector { flex-basis: 248px; width: 248px; }
+  .daw-track-headers { flex-basis: 168px; width: 168px; }
+  .daw-viz-box { flex-basis: 196px; width: 196px; }
+  .daw-bpm-slider { width: 76px; }
+  .daw-master-slider { width: 64px; }
+}
+@media (max-width: 760px) {
+  .daw-inspector {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 40;
+    box-shadow: -14px 0 38px rgba(0, 0, 0, .55);
+  }
+  .daw-track-headers { flex-basis: 138px; width: 138px; }
+  .daw-viz-box { display: none; }
+  .daw-lcd-pos { font-size: 16px; }
+  .daw-transport-btn { width: 35px; height: 31px; }
+  .daw-filepath { display: none; }
+  .daw-step-cell { width: 27px; height: 30px; }
+  .daw-step-ruler span { flex-basis: 27px; width: 27px; }
+  .daw-step-voice { flex-basis: 102px; width: 102px; }
+  .daw-step-ruler { margin-left: 106px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .daw-root *,
+  .daw-root *::before,
+  .daw-root *::after { animation-duration: .001s !important; transition-duration: .001s !important; }
+}
