@@ -1,7 +1,7 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 
 /*
- * Kavalan Lang 2.0 — 資料格式解析器 (lang2-parsers)
+ * WhiskyBoss Lang 2.0 — 資料格式解析器 (lang2-parsers)
  *
  * 從零實作、零外部相依、headless 安全（不碰 DOM）的格式工具箱：
  *   JSON（完整規格、位置錯誤、重複鍵偵測、reviver）

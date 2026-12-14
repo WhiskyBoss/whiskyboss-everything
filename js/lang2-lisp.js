@@ -1,4 +1,4 @@
-/* Kavalan Lisp — 從零打造的 Lisp 方言直譯器（Kavalan Everything #1002 / lang2 模組）
+/* WhiskyBoss Lisp — 從零打造的 Lisp 方言直譯器（WhiskyBoss Everything #1002 / lang2 模組）
  * 特色：reader（有理數、關鍵字、向量、映射、字元、準引用）、詞彙作用域閉包、
  * 尾呼叫最佳化（trampoline）、defmacro 巨集系統、部分以 Lisp 本身寫成的標準函式庫、
  * REPL session 物件、步數上限與繁體中文錯誤訊息。零外部相依、headless 安全。
@@ -2153,7 +2153,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   }
 
   /* ============================== Lisp 標準函式庫 ==============================
-   * 以下程式碼以 Kavalan Lisp 本身撰寫，在每個 session 建立時載入。
+   * 以下程式碼以 WhiskyBoss Lisp 本身撰寫，在每個 session 建立時載入。
    * 高階函式、排序、關聯串列、函式組合與多數巨集都在這裡定義，
    * 示範語言本身的表達力（也讓使用者能用 macroexpand 看它們如何展開）。 */
   var STDLIB_SOURCE = `
@@ -3071,7 +3071,7 @@ harmonic`
   KOS.lang2 = KOS.lang2 || {};
   KOS.lang2.lisp = {
     version: '1.0.0',
-    name: 'Kavalan Lisp',
+    name: 'WhiskyBoss Lisp',
     createSession: createSession,
     evalString: evalString,
     read: readString,

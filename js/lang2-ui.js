@@ -1,5 +1,5 @@
-/* Kavalan Everything — lang2-ui.js
-   Kavalan Lang 2.0 使用者介面：REPL、套件管理、Regex 遊樂場。
+/* WhiskyBoss Everything — lang2-ui.js
+   WhiskyBoss Lang 2.0 使用者介面：REPL、套件管理、Regex 遊樂場。
    Sibling modules (KOS.lang2.*) are optional: every use is feature-checked
    and falls back to a local implementation or a zh-TW notice.
    Safe to load headlessly (no document): nothing registers, nothing throws. */
@@ -886,7 +886,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     return issues.sort(function (a, b) { return a.line - b.line; });
   }
   function transpileLocal(src) {
-    /* 示意轉譯：逐行對應常見 Kavalan 語法到 JavaScript，非完整編譯器。 */
+    /* 示意轉譯：逐行對應常見 WhiskyBoss 語法到 JavaScript，非完整編譯器。 */
     return String(src).split('\n').map(function (line) {
       var out = line;
       out = out.replace(/^(\s*)fn\s+([A-Za-z_$][\w$]*)\s*\(/, '$1function $2(');
@@ -1497,7 +1497,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     return warnings;
   }
 
-  /* ---- Syntax-ish highlighting for Kavalan / Lisp ---- */
+  /* ---- Syntax-ish highlighting for WhiskyBoss / Lisp ---- */
   var KAV_KEYWORDS = ('let const var fn class if else for while return break continue ' +
     'true false nil null try catch throw new import export from async await of in ' +
     'this super extends switch case default do yield static get set');
@@ -1555,7 +1555,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
   var FALLBACK_EXAMPLES = [
     { title: '你好，Lang 2.0', mode: 'kavalan', desc: 'print 與字串插值',
-      code: 'let name = "Kavalan";\nprint("你好，${name}！");\nprint(6 * 7);' },
+      code: 'let name = "WhiskyBoss";\nprint("你好，${name}！");\nprint(6 * 7);' },
     { title: '費氏數列', mode: 'kavalan', desc: '遞迴函數',
       code: 'fn fib(n) {\n  if (n < 2) { return n; }\n  return fib(n - 1) + fib(n - 2);\n}\nfor (let i = 0; i < 10; i += 1) {\n  print(fib(i));\n}' },
     { title: '陣列處理', mode: 'kavalan', desc: '迴圈與累加',
@@ -1569,7 +1569,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     { title: 'Regex：找數字', mode: 'regex', desc: '/樣式/旗標 :: 測試字串',
       code: '/\\d+/g :: 訂單 123 號，金額 4500 元' },
     { title: '工具：雜湊', mode: 'tools', desc: 'hash 指令',
-      code: 'hash Kavalan' }
+      code: 'hash WhiskyBoss' }
   ];
   function normalizeExamples() {
     var raw = null, l = L2();
@@ -1638,7 +1638,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     return {
       name: row[0], description: row[1], versions: row[2],
       version: row[2][row[2].length - 1], dependencies: row[3],
-      downloads: row[4], tags: row[5], author: 'Kavalan 社群（示意）',
+      downloads: row[4], tags: row[5], author: 'WhiskyBoss 社群（示意）',
       license: 'MIT', size: 4096 + row[0].length * 731
     };
   });
@@ -1719,7 +1719,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     } catch (e) { /* corrupted lockfile treated as empty */ }
     var saved = sGet('lang2:lockfile', null);
     if (saved && typeof saved === 'object') return normalizeLock(saved);
-    return { version: 1, generatedBy: 'Kavalan Lang 2.0（示意 registry）', packages: {} };
+    return { version: 1, generatedBy: 'WhiskyBoss Lang 2.0（示意 registry）', packages: {} };
   }
   function normalizeLock(v) {
     var pkgs = {};
@@ -1748,7 +1748,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     }
     return {
       version: v.version || 1,
-      generatedBy: v.generatedBy || 'Kavalan Lang 2.0（示意 registry）',
+      generatedBy: v.generatedBy || 'WhiskyBoss Lang 2.0（示意 registry）',
       packages: pkgs
     };
   }
@@ -1977,12 +1977,12 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   };
 
   /* ================================================================ */
-  /* App 1: Kavalan Lang 2.0 REPL                                      */
+  /* App 1: WhiskyBoss Lang 2.0 REPL                                      */
   /* ================================================================ */
 
   var MODES = [
-    { id: 'kavalan', label: 'Kavalan', prompt: 'kv›',
-      hint: '輸入 Kavalan 程式碼，Enter 執行（Shift+Enter 換行，↑/↓ 歷史）' },
+    { id: 'kavalan', label: 'WhiskyBoss', prompt: 'kv›',
+      hint: '輸入 WhiskyBoss 程式碼，Enter 執行（Shift+Enter 換行，↑/↓ 歷史）' },
     { id: 'lisp', label: 'Lisp', prompt: 'λ›',
       hint: '輸入 S-表達式，例如 (+ 1 2) 或 (define (sq x) (* x x))' },
     { id: 'regex', label: 'Regex', prompt: 're›',
@@ -1998,7 +1998,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     if (!KOS.lang || typeof KOS.lang.run !== 'function') {
       return {
         ok: false, output: [],
-        error: { message: 'Kavalan Lang 執行環境尚未載入（KOS.lang.run 不存在）' }
+        error: { message: 'WhiskyBoss Lang 執行環境尚未載入（KOS.lang.run 不存在）' }
       };
     }
     var full = sessionDefs.length
@@ -2080,8 +2080,8 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
   function openRepl(args, win) {
     var root = rootOf(win, 'l2-repl');
-    var headRight = header(root, '💻', 'Kavalan Lang 2.0 REPL',
-      'Kavalan / Lisp / Regex / 工具 多模式主控台 · 範例 · 格式化 · 加密 · 資料格式');
+    var headRight = header(root, '💻', 'WhiskyBoss Lang 2.0 REPL',
+      'WhiskyBoss / Lisp / Regex / 工具 多模式主控台 · 範例 · 格式化 · 加密 · 資料格式');
     var status = statusBar(root);
     var mode = (args && args.mode) || 'kavalan';
     var history = sGet('lang2:repl-history', []);
@@ -2151,9 +2151,9 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       return line;
     }
     function welcome() {
-      printLine('sys', 'Kavalan Lang 2.0 REPL — 輸入 :help 查看指令，:mode lisp 切換模式。');
+      printLine('sys', 'WhiskyBoss Lang 2.0 REPL — 輸入 :help 查看指令，:mode lisp 切換模式。');
       if (!KOS.lang || !KOS.lang.run) {
-        printLine('warn', '⚠️ Kavalan 執行環境尚未載入，Kavalan 模式暫不可用；Lisp / Regex / 工具模式仍可使用。');
+        printLine('warn', '⚠️ WhiskyBoss 執行環境尚未載入，WhiskyBoss 模式暫不可用；Lisp / Regex / 工具模式仍可使用。');
       }
       if (!lispSession.sibling) {
         printLine('sys', 'Lisp 使用內建備援直譯器（sibling 模組未載入）。');
@@ -2169,7 +2169,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       input.placeholder = modeInfo(mode).hint;
       updatePreview();
       status.set('模式：' + modeInfo(mode).label);
-      if (win.setTitle) win.setTitle('Kavalan Lang 2.0 REPL — ' + modeInfo(mode).label);
+      if (win.setTitle) win.setTitle('WhiskyBoss Lang 2.0 REPL — ' + modeInfo(mode).label);
     }
     function updatePreview() {
       preview.innerHTML = input.value
@@ -2406,7 +2406,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     var search = textInput(bar, 'l2-grow', '搜尋範例標題或說明…');
     var filter = selectBox(bar, [
       { value: 'all', label: '全部模式' },
-      { value: 'kavalan', label: 'Kavalan' },
+      { value: 'kavalan', label: 'WhiskyBoss' },
       { value: 'lisp', label: 'Lisp' },
       { value: 'regex', label: 'Regex' },
       { value: 'tools', label: '工具' }
@@ -2472,9 +2472,9 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     });
     var split = el('div', 'l2-split', null, pane);
     var left = el('div', 'l2-split-col', null, split);
-    el('div', 'l2-col-label', 'Kavalan 原始碼', left);
+    el('div', 'l2-col-label', 'WhiskyBoss 原始碼', left);
     var src = textArea(left, 'l2-tall',
-      '貼上 Kavalan 程式碼…\nfn greet( name ){print( "hi "+name )}', 14);
+      '貼上 WhiskyBoss 程式碼…\nfn greet( name ){print( "hi "+name )}', 14);
     src.value = 'fn greet( name ){\nprint( "你好，"+name )\nlet xs=[1,2,3]\nreturn xs\n}\n';
     var right = el('div', 'l2-split-col', null, split);
     el('div', 'l2-col-label', '結果', right);
@@ -2538,7 +2538,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     function doTranspile() {
       try {
         var v = toolsCall(['transpile', 'toJS', 'compileToJS'], src.value, transpileLocal);
-        out.textContent = '// Kavalan → JavaScript（示意轉譯，非完整編譯器）\n' +
+        out.textContent = '// WhiskyBoss → JavaScript（示意轉譯，非完整編譯器）\n' +
           (typeof v === 'string' ? v : (v.code || v.output || String(v)));
         report.innerHTML = '';
         status.set('轉譯完成（示意）');
@@ -2552,7 +2552,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     if (!sub('crypto')) moduleNote(pane, '加密模組（KOS.lang2.crypto）');
     el('div', 'l2-col-label', '輸入文字', pane);
     var input = textArea(pane, '', '輸入要雜湊 / 編碼的文字…', 4);
-    input.value = 'Kavalan 威士忌';
+    input.value = 'WhiskyBoss 威士忌';
     var bar = el('div', 'l2-toolbar', null, pane);
     btn('SHA-256', bar, function () { runHash('SHA-256', ['sha256', 'sha256Hex'], sha256Hex); }, '', 'l2-primary');
     btn('MD5', bar, function () { runHash('MD5', ['md5', 'md5Hex'], md5Hex); });
@@ -2643,10 +2643,10 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   }
 
   var FORMAT_SAMPLES = {
-    json: '{\n  "name": "Kavalan",\n  "year": 2026,\n  "tags": ["whisky", "taiwan"],\n  "open": true\n}',
-    csv: 'name,year,score\nKavalan,2026,98\nTaipei,2025,87\nKaohsiung,2024,76',
-    xml: '<site>\n  <name>Kavalan</name>\n  <year>2026</year>\n  <tag>whisky</tag>\n  <tag>taiwan</tag>\n</site>',
-    yaml: 'name: Kavalan\nyear: 2026\nopen: true\ntags:\n  - whisky\n  - taiwan\nowner:\n  city: Taipei\n  level: 3'
+    json: '{\n  "name": "WhiskyBoss",\n  "year": 2026,\n  "tags": ["whisky", "taiwan"],\n  "open": true\n}',
+    csv: 'name,year,score\nWhiskyBoss,2026,98\nTaipei,2025,87\nKaohsiung,2024,76',
+    xml: '<site>\n  <name>WhiskyBoss</name>\n  <year>2026</year>\n  <tag>whisky</tag>\n  <tag>taiwan</tag>\n</site>',
+    yaml: 'name: WhiskyBoss\nyear: 2026\nopen: true\ntags:\n  - whisky\n  - taiwan\nowner:\n  city: Taipei\n  level: 3'
   };
   function buildParsersPane(pane, status) {
     if (!sub('parsers')) moduleNote(pane, '資料格式模組（KOS.lang2.parsers）');
@@ -2745,7 +2745,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   function openPackages(args, win) {
     var root = rootOf(win, 'l2-packages');
     header(root, '📦', '套件管理',
-      'Kavalan Lang 2.0 套件目錄（示意 registry）· 安裝至 VFS · 鎖定檔 · 模組圖 · Semver');
+      'WhiskyBoss Lang 2.0 套件目錄（示意 registry）· 安裝至 VFS · 鎖定檔 · 模組圖 · Semver');
     var catalogData = packageCatalog();
     var catalog = catalogData.list;
     var byName = {};
@@ -3328,7 +3328,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       sample: '範例 A123456789 與 B287654321（皆為虛構示意）',
       note: '僅示意格式，不做檢查碼驗證，請勿輸入真實證號' },
     { name: 'URL', pattern: 'https?://[^\\s/$.?#][^\\s]*', flags: 'gi',
-      sample: '見 https://whiskyboss.github.io/kavalan-everything/ 與 http://example.com/a?b=1',
+      sample: '見 https://whiskyboss.github.io/whiskyboss-everything/ 與 http://example.com/a?b=1',
       note: '示意擷取，尾端標點可能被包含' },
     { name: '日期 YYYY-MM-DD', pattern: '(\\d{4})-(\\d{2})-(\\d{2})', flags: 'g',
       sample: '活動 2026-12-15 至 2026-12-20，報名截止 2026-12-01',
@@ -3343,7 +3343,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       sample: '主色 #9bc53d，背景 #1a1d23，強調 #f80',
       note: '3 或 6 位十六進位色碼' },
     { name: '中文詞彙（示意）', pattern: '[\\u4e00-\\u9fff]{2,}', flags: 'g',
-      sample: 'Kavalan 威士忌來自台灣宜蘭，風味豐富',
+      sample: 'WhiskyBoss 威士忌來自台灣宜蘭，風味豐富',
       note: '連續兩個以上漢字' },
     { name: '金額數字', pattern: '\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?', flags: 'g',
       sample: '售價 1,299 元，特價 999.5 元，總計 12,345,678',
@@ -3695,7 +3695,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   if (typeof document !== 'undefined' && KOS.registerApp) {
     KOS.registerApp({
       id: 'lang2-repl',
-      name: 'Kavalan Lang 2.0 REPL',
+      name: 'WhiskyBoss Lang 2.0 REPL',
       icon: '💻',
       category: '開發工具',
       width: 920,

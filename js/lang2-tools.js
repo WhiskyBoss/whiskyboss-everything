@@ -1,14 +1,14 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 
 /*
- * Kavalan Lang 2.0 — 開發工具 (lang2-tools)
+ * WhiskyBoss Lang 2.0 — 開發工具 (lang2-tools)
  *
  * 提供與 IDE／終端機共用的純邏輯工具，全部 headless-safe：
  *   format(src, opts)          程式碼格式化（冪等，不破壞字串／註解）
  *   lint(src, opts)            靜態檢查，回傳 [{line,col,rule,severity,message}]
  *   analyze(src)               函數／複雜度／型別推論／呼叫圖／識別字相依
  *   generateDocs(src, opts)    由 /// 與 /** *\/ 文件註解產生 Markdown
- *   transpile(src, opts)       Kavalan Lang -> JavaScript
+ *   transpile(src, opts)       WhiskyBoss Lang -> JavaScript
  *   minify(src, opts)          安全移除註解與多餘空白
  *   renameSymbol(src, o, n)    字串／註解安全的識別字改名
  *   extractOutline(src)        IDE 大綱（函數／類別／方法／變數）
@@ -54,7 +54,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
    '=', '+=', '-=', '*=', '/=', '%=', '**=', '<<=', '>>=', '=>'
   ].forEach(function (o) { BINARY_OPS[o] = true; });
 
-  // Kavalan Lang 標準函式庫與常見全域名稱：lint 不視為未宣告，
+  // WhiskyBoss Lang 標準函式庫與常見全域名稱：lint 不視為未宣告，
   // 型別推論與 transpile 會參考對照表。
   var BUILTINS = [
     'print', 'write', 'input', 'len', 'str', 'int', 'float', 'bool',
@@ -3351,7 +3351,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   function generateDocs(src, opts) {
     opts = opts || {};
     var source = toSource(src);
-    var title = opts.title || 'Kavalan Lang API 文件';
+    var title = opts.title || 'WhiskyBoss Lang API 文件';
     var includeUndocumented = opts.includeUndocumented !== false;
     var parsed = parseSource(source);
     var docs = collectDocComments(parsed.tokens);
@@ -3413,7 +3413,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     var out = [];
     out.push('# ' + title);
     out.push('');
-    out.push('> 由 Kavalan Lang 開發工具自動產生（來源共 ' +
+    out.push('> 由 WhiskyBoss Lang 開發工具自動產生（來源共 ' +
       splitLines(source).length + ' 行）。');
     out.push('');
     if (!entries.length) {
@@ -3515,7 +3515,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   }
 
   /* ------------------------------------------------------------------ */
-  /* Transpiler：Kavalan Lang -> JavaScript（AST 程式碼產生器）          */
+  /* Transpiler：WhiskyBoss Lang -> JavaScript（AST 程式碼產生器）          */
   /* ------------------------------------------------------------------ */
 
   var JS_PRECEDENCE = {
@@ -3572,7 +3572,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   Transpiler.prototype.generate = function () {
     var lines = [];
     if (this.opts.header !== false) {
-      lines.push('// 由 Kavalan Lang 轉譯為 JavaScript（lang2-tools transpile）');
+      lines.push('// 由 WhiskyBoss Lang 轉譯為 JavaScript（lang2-tools transpile）');
       lines.push('// 對應關係：fn->function、print->console.log、' +
         'nil->null、and/or/not->&&/||/!、字串插值->樣板字串');
       lines.push("'use strict';");
@@ -4413,7 +4413,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       add(decl.name, decl.kind, '第 ' + decl.line + ' 行宣告');
     });
     BUILTINS.forEach(function (name) {
-      add(name, 'builtin', 'Kavalan Lang 標準函式庫');
+      add(name, 'builtin', 'WhiskyBoss Lang 標準函式庫');
     });
     KEYWORDS.forEach(function (kw) { add(kw, 'keyword', '關鍵字'); });
     SNIPPETS.forEach(function (s) {

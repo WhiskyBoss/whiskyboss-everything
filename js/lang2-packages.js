@@ -1,4 +1,4 @@
-// Kavalan Lang 2.0 — 套件管理與模組系統（lang2-packages）
+// WhiskyBoss Lang 2.0 — 套件管理與模組系統（lang2-packages）
 // Registry 為本機模擬（示意）：所有套件、版本、下載數皆為虛構示意資料，
 // 不會連線到任何真實 registry。安裝會把套件檔案寫入 VFS
 // /home/user/.kavalan/packages/<name>/，並維護 kavalan-lock.json。
@@ -10,7 +10,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
   KOS.lang2 = KOS.lang2 || {};
 
-  var REGISTRY_LABEL = 'Kavalan Registry（本機模擬，示意）';
+  var REGISTRY_LABEL = 'WhiskyBoss Registry（本機模擬，示意）';
   var PACKAGES_ROOT = '/home/user/.kavalan/packages';
   var LOCK_PATH = '/home/user/.kavalan/kavalan-lock.json';
   var LOCKFILE_VERSION = 1;
@@ -706,7 +706,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 * ================================================================ */
 
 var CATALOG_ROWS = [
-['kavalan-core', '1.0.0,1.1.0,1.2.0,2.0.0-beta.1,2.0.0', '', 'Kavalan 標準核心輔助：型別判斷與斷言基礎', 'kavalan-team', 'core,util,基礎', 'export fn isNil(v) { return v == nil;}\nexport fn ensure(cond, msg) { if (!cond) { print("錯誤：" + msg); return false;} return true;}'],
+['kavalan-core', '1.0.0,1.1.0,1.2.0,2.0.0-beta.1,2.0.0', '', 'WhiskyBoss 標準核心輔助：型別判斷與斷言基礎', 'kavalan-team', 'core,util,基礎', 'export fn isNil(v) { return v == nil;}\nexport fn ensure(cond, msg) { if (!cond) { print("錯誤：" + msg); return false;} return true;}'],
 ['string-kit', '1.0.0,1.3.0,2.0.0,2.1.0', 'kavalan-core@^2.0.0', '字串工具：重複、補齊、截斷與大小寫轉換', 'bozo', 'string,字串,text', 'export fn repeat(s, n) { let out = ""; for (let i = 0; i < n; i += 1) { out += s;} return out;}\nexport fn padLeft(s, width, ch) { let out = s; while (len(out) < width) { out = ch + out;} return out;}'],
 ['array-kit', '1.0.0,1.1.0,2.0.0', 'kavalan-core@^2.0.0', '陣列工具：加總、最大值、去重與分組', 'bozo', 'array,陣列,list', 'export fn sum(xs) { let t = 0; for (let x of xs) { t += x;} return t;}\nexport fn maxOf(xs) { let m = xs[0]; for (let x of xs) { if (x > m) { m = x;}} return m;}'],
 ['math-kit', '1.0.0,1.2.0,1.5.0,2.0.0', '', '數學工具：夾值、線性插值與統計摘要', 'mathlab-tw', 'math,數學,統計', 'export fn clamp(x, lo, hi) { if (x < lo) { return lo;} if (x > hi) { return hi;} return x;}\nexport fn lerp(a, b, t) { return a + (b - a) * t;}'],
@@ -2326,7 +2326,7 @@ return pkg? pkg.versions.map(function (v) { return v.version;}): [];
     var varByPath = {};
     graph.order.forEach(function (p, i) { varByPath[p] = moduleVarName(i); });
     var parts = [
-      '// Kavalan bundle — 入口：' + graph.entry,
+      '// WhiskyBoss bundle — 入口：' + graph.entry,
       '// 模組數：' + graph.order.length + '（相依在前，入口最後）',
       '// 由 lang2-packages 產生；registry 套件為示意資料。'
     ];
@@ -2401,7 +2401,7 @@ return pkg? pkg.versions.map(function (v) { return v.version;}): [];
     var manifest = {
       name: name,
       version: opts.version || '0.1.0',
-      description: opts.description || (name + ' — Kavalan 專案（示意鷹架）'),
+      description: opts.description || (name + ' — WhiskyBoss 專案（示意鷹架）'),
       author: opts.author || 'bozo',
       license: 'MIT',
       main: 'src/main.kv',
@@ -2414,7 +2414,7 @@ return pkg? pkg.versions.map(function (v) { return v.version;}): [];
     };
     var mainSource =
       '// ' + name + ' — 主程式\n' +
-      '// 執行方式：在 Kavalan IDE 開啟本檔，或用模組系統 runModule 打包執行。\n' +
+      '// 執行方式：在 WhiskyBoss IDE 開啟本檔，或用模組系統 runModule 打包執行。\n' +
       'import { greet } from "./lib.kv";\n\n' +
       'print(greet("' + name + '"));\n' +
       'print("專案鷹架建立完成，開始寫程式吧！");\n';

@@ -1,4 +1,4 @@
-// lang2-crypto.js — Kavalan Lang 2.0 密碼學 / 編碼 / 壓縮標準函式庫
+// lang2-crypto.js — WhiskyBoss Lang 2.0 密碼學 / 編碼 / 壓縮標準函式庫
 // 全部從零實作（不使用 crypto.subtle 做核心雜湊），零外部相依、headless 安全。
 // ⚠️ 示意／教學用途：本檔為教育與示範而寫，未經密碼學稽核、未做常數時間
 //    （constant-time）防護、隨機數預設亦非密碼學安全，**不可用於生產環境
@@ -2711,7 +2711,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     check('AES-128 FIPS-197', hexEncode(aesEncryptBlock(aesKey, aesPlain)),
       '69c4e0d86a7b0430d8cdb78070b4c55a');
     check('RC4("Key","Plaintext")', hexEncode(rc4('Key', 'Plaintext')), 'bbf316e8d940af0ad3');
-    var sample = 'Kavalan 威士忌 Kavalan 威士忌 Kavalan!';
+    var sample = 'WhiskyBoss 威士忌 WhiskyBoss 威士忌 WhiskyBoss!';
     check('huffman roundtrip', utf8Decode(huffmanDecode(huffmanEncode(sample).data)), sample);
     check('lz77 roundtrip', utf8Decode(lz77Decompress(lz77Compress(sample).data)), sample);
     check('lzw roundtrip', utf8Decode(lzwDecompress(lzwCompress(sample).data)), sample);

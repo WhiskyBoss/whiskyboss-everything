@@ -1,6 +1,6 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
-// Kavalan Lang compiler: AST -> stack-machine bytecode chunk.
-// Pure logic, no DOM. See SPEC.md "Kavalan Lang" and the shared contract:
+// WhiskyBoss Lang compiler: AST -> stack-machine bytecode chunk.
+// Pure logic, no DOM. See SPEC.md "WhiskyBoss Lang" and the shared contract:
 // chunk = {name, arity, code[], constants[], lines[], localNames[], upvalueCount}
 // Slot 0 of every frame is the receiver (`this`) or the function itself;
 // parameters start at slot 1. MAKE_CLOSURE is followed inline by

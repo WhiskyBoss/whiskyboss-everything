@@ -1,4 +1,4 @@
-/* Kavalan Everything — os2-apps-c.js (site #1002)
+/* WhiskyBoss Everything — os2-apps-c.js (site #1002)
    Seven tool apps: unit converter Pro, currency converter (示意匯率),
    dictionary + 成語詞典, translator toy (玩具示意), regex tester,
    a real QR encoder (byte mode, versions 1-10, EC L/M/Q/H,
@@ -1873,7 +1873,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     { name: '十六進位色碼', pattern: '^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$', flags: '',
       desc: '#RGB 或 #RRGGBB', sample: '#2f6fed' },
     { name: '中文', pattern: '^[\\u4e00-\\u9fff]+$', flags: '', desc: '純中文字', sample: '繁體中文' },
-    { name: '英文字母', pattern: '^[A-Za-z]+$', flags: '', desc: '純英文字母', sample: 'Kavalan' },
+    { name: '英文字母', pattern: '^[A-Za-z]+$', flags: '', desc: '純英文字母', sample: 'WhiskyBoss' },
     { name: '帳號（英數底線）', pattern: '^[A-Za-z][A-Za-z0-9_]{3,15}$', flags: '',
       desc: '字母開頭，4-16 字元', sample: 'user_2026' },
     { name: '強密碼', pattern: '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$', flags: '',
@@ -3136,7 +3136,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     return lines.join('\n');
   }
   function paletteToJson(colors, name) {
-    return JSON.stringify({ name: name || 'Kavalan Palette',
+    return JSON.stringify({ name: name || 'WhiskyBoss Palette',
       colors: (colors || []).map(function (c) {
         var info = colorInfo(c);
         var named = nearestNamedColor(c);
@@ -4050,7 +4050,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         fields.security.addEventListener('change', render);
       } else if (mode === 'vcard') {
         fields.name = field(formBox, '姓名', '王小明', '');
-        fields.org = field(formBox, '公司／組織', 'Kavalan', '');
+        fields.org = field(formBox, '公司／組織', 'WhiskyBoss', '');
         fields.phone = field(formBox, '電話', '0912-345-678', '');
         fields.email = field(formBox, 'Email', 'hello@example.com', '');
         fields.url = field(formBox, '網站', 'https://example.com', '');

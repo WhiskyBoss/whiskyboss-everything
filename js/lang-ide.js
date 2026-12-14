@@ -1,6 +1,6 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 /*
- * Kavalan Lang IDE — 編輯器 / 語法高亮 / 自動完成 / 主控台 / 反組譯 / 除錯器。
+ * WhiskyBoss Lang IDE — 編輯器 / 語法高亮 / 自動完成 / 主控台 / 反組譯 / 除錯器。
  * 只依賴共享契約：KOS.registerApp、KOS.fs、KOS.lang、KOS.notify（皆於使用時
  * feature-check，缺席時降級而非崩潰）。所有 UI 狀態都在 open() 的 closure 內，
  * 因此可同時開啟多個 IDE 視窗互不干擾。Node 載入（無 DOM）不會碰 document。
@@ -54,7 +54,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   ];
 
   var WELCOME = [
-    '// 歡迎使用 Kavalan Lang IDE！',
+    '// 歡迎使用 WhiskyBoss Lang IDE！',
     '// 按 F5（或工具列「執行」）執行程式；點行號可設定中斷點再「除錯執行」。',
     '// Ctrl+Space 自動完成，Ctrl+S 儲存，Ctrl+O 開啟檔案。',
     '',
@@ -619,7 +619,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     els.editor.setAttribute('spellcheck', 'false');
     els.editor.setAttribute('autocomplete', 'off');
     els.editor.setAttribute('autocapitalize', 'off');
-    els.editor.setAttribute('aria-label', 'Kavalan 程式碼編輯器');
+    els.editor.setAttribute('aria-label', 'WhiskyBoss 程式碼編輯器');
 
     els.splitter = h('div', 'kvide-splitter', null, main);
     els.splitter.title = '拖曳調整編輯器與面板比例';
@@ -646,7 +646,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     els.statusCursor = h('span', '', '', els.statusbar);
     var statusRight = h('span', 'kvide-status-right', null, els.statusbar);
     els.statusVM = h('span', '', '', statusRight);
-    els.statusLang = h('span', '', 'Kavalan Lang · UTF-8', statusRight);
+    els.statusLang = h('span', '', 'WhiskyBoss Lang · UTF-8', statusRight);
 
     win.body.appendChild(root);
 
@@ -846,7 +846,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     function updateWindowTitle() {
       var t = activeTab();
       try {
-        win.setTitle('Kavalan Lang IDE' + (t ? ' — ' + t.name + (t.dirty ? ' ●' : '') : ''));
+        win.setTitle('WhiskyBoss Lang IDE' + (t ? ' — ' + t.name + (t.dirty ? ' ●' : '') : ''));
       } catch (e) { /* ignore */ }
     }
 
@@ -1963,7 +1963,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       if (!t) return null;
       syncTabFromEditor();
       if (!KOS.lang || typeof KOS.lang.compile !== 'function') {
-        consoleLine('Kavalan Lang 編譯器（KOS.lang）尚未就緒，無法編譯。', 'error');
+        consoleLine('WhiskyBoss Lang 編譯器（KOS.lang）尚未就緒，無法編譯。', 'error');
         showPanel('console');
         return null;
       }
@@ -2055,7 +2055,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       var chunk = compileCurrent();
       if (!chunk) return;
       if (!KOS.lang || typeof KOS.lang.createVM !== 'function') {
-        consoleLine('Kavalan VM（KOS.lang.createVM）尚未就緒，無法執行。', 'error');
+        consoleLine('WhiskyBoss VM（KOS.lang.createVM）尚未就緒，無法執行。', 'error');
         showPanel('console');
         return;
       }
@@ -2607,9 +2607,9 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     showPanel('console');
     applySplit();
     renderDebugger();
-    consoleLine('Kavalan Lang IDE 就緒。按 F5 執行，Ctrl+Space 自動完成，點行號設定中斷點。', 'info');
+    consoleLine('WhiskyBoss Lang IDE 就緒。按 F5 執行，Ctrl+Space 自動完成，點行號設定中斷點。', 'info');
     if (!KOS.lang) {
-      consoleLine('提醒：Kavalan Lang 執行環境（KOS.lang）尚未載入，編輯功能可用，執行/高亮將在載入後啟用。', 'warn');
+      consoleLine('提醒：WhiskyBoss Lang 執行環境（KOS.lang）尚未載入，編輯功能可用，執行/高亮將在載入後啟用。', 'warn');
     }
     var opened = null;
     if (args.path) opened = openPath(String(args.path));
@@ -2648,7 +2648,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   if (typeof KOS.registerApp === 'function') {
     KOS.registerApp({
       id: 'lang-ide',
-      name: 'Kavalan Lang IDE',
+      name: 'WhiskyBoss Lang IDE',
       icon: '⌨️',
       category: '開發',
       width: 980,

@@ -1,4 +1,4 @@
-/* Kavalan Everything — os2-apps-d.js
+/* WhiskyBoss Everything — os2-apps-d.js
    Ten OS 2.0 apps: photos, video, podcast, maps, weather, stocks,
    news, ebook, vault, whiteboard. Simulated data is labelled 示意.
    Plain script, no modules, no external dependencies.
@@ -4064,7 +4064,7 @@ render();
           'line-height:1.8;white-space:pre-wrap;' + CARD, null, content);
         var lines = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<rss version="2.0"><channel>',
-          '  <title>Kavalan 示意新聞</title>',
+          '  <title>WhiskyBoss 示意新聞</title>',
           '  <description>虛構示意新聞摘要</description>'];
         list.slice(0, 20).forEach(function (a) {
           lines.push('  <item>');
@@ -4252,7 +4252,7 @@ render();
       status.textContent = '共 ' + books.length + ' 本原創短篇 · 點封面開始閱讀';
     }
     function exportNotes() {
-      var lines = ['Kavalan 電子書筆記匯出', ''];
+      var lines = ['WhiskyBoss 電子書筆記匯出', ''];
       lines.push('== 書籤 ==');
       bookmarks.forEach(function (bm) {
         lines.push('- ' + bm.bookTitle + ' 第 ' + (bm.page + 1) + ' 頁');

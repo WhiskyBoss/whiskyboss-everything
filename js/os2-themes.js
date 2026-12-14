@@ -1,4 +1,4 @@
-/* Kavalan Everything — os2-themes.js
+/* WhiskyBoss Everything — os2-themes.js
    OS 2.0 主題引擎 + 程序化桌布產生器。
    14 個內建主題、自訂主題 CRUD、色彩數學（hex/rgb/hsl/hsv、對比度、
    色彩和諧配色）、12 種種子隨機桌布、外觀偏好（字型/密度/圓角/模糊）、
@@ -1046,7 +1046,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     vars['--os2-icon-size'] = p.iconSize + 'px';
     vars['--os2-blur'] = p.blur ? '14px' : '0px';
     vars['--os2-mode'] = t.mode;
-    /* Bridge onto the base Kavalan OS variables so existing chrome
+    /* Bridge onto the base WhiskyBoss OS variables so existing chrome
        (windows, taskbar, start menu) follows the theme too. */
     vars['--accent'] = c.accent;
     vars['--accent-strong'] = darken(c.accent, 0.12);

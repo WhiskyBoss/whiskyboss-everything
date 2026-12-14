@@ -1,7 +1,7 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 
 /*
- * Kavalan Lang 標準函式庫 + 範例程式 + KOS.lang 公開 API 組裝。
+ * WhiskyBoss Lang 標準函式庫 + 範例程式 + KOS.lang 公開 API 組裝。
  *
  * 純邏輯檔案：Node 可直接載入，不碰 DOM、無外部相依。
  * lexer / parser / compiler / vm 由其他模組提供，本檔一律在「呼叫時」
@@ -177,7 +177,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
   /* ---------------- 錯誤與參數驗證 ---------------- */
 
-  /* ctx.error 依約定會丟出可被 try/catch 捕捉的 Kavalan 錯誤；
+  /* ctx.error 依約定會丟出可被 try/catch 捕捉的 WhiskyBoss 錯誤；
      若它不存在或沒有丟出，退回丟 JS Error，至少不會靜默失敗。 */
   function fail(ctx, msg) {
     if (ctx && typeof ctx.error === 'function') ctx.error(msg);
@@ -280,15 +280,15 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     return ctx.callValue(callee, args);
   }
 
-  /* ---------------- JS <-> Kavalan 值轉換 ---------------- */
+  /* ---------------- JS <-> WhiskyBoss 值轉換 ---------------- */
 
   var HEAP_TYPES = {
     array: 1, map: 1, instance: 1, class: 1,
     closure: 1, native: 1, bound: 1
   };
 
-  /* JS 值 -> Kavalan 值。vmOrCtx 可傳 vm、ctx 或省略（省略則不註冊 GC）。
-     已是 Kavalan heap 物件者原樣回傳；循環參照與函數會丟 Error。 */
+  /* JS 值 -> WhiskyBoss 值。vmOrCtx 可傳 vm、ctx 或省略（省略則不註冊 GC）。
+     已是 WhiskyBoss heap 物件者原樣回傳；循環參照與函數會丟 Error。 */
   function toKavalan(js, vmOrCtx) {
     var vm = resolveVM(vmOrCtx, null);
     function conv(v, seen, depth) {
@@ -296,7 +296,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       var t = typeof v;
       if (t === 'number' || t === 'string' || t === 'boolean') return v;
       if (t !== 'object') {
-        throw new Error('無法將 ' + t + ' 轉換為 Kavalan 值');
+        throw new Error('無法將 ' + t + ' 轉換為 WhiskyBoss 值');
       }
       if (v.__type && HEAP_TYPES[v.__type]) return v;
       if (v instanceof Date) return v.toISOString();
@@ -321,7 +321,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     return conv(js, new Set(), 0);
   }
 
-  /* Kavalan 值 -> JS 值。instance 轉成其欄位物件；
+  /* WhiskyBoss 值 -> JS 值。instance 轉成其欄位物件；
      函數 / 類別 / 循環參照會丟 Error（訊息為 zh-TW）。 */
   function fromKavalan(v) {
     function conv(val, seen, depth) {
@@ -1098,7 +1098,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
     /* ----- JSON ----- */
 
-    def('json_parse', 1, 'json_parse(字串)：解析 JSON 成 Kavalan 值',
+    def('json_parse', 1, 'json_parse(字串)：解析 JSON 成 WhiskyBoss 值',
       function (ctx, args) {
         needArgs(ctx, args, 1, 1, 'json_parse(字串)');
         var s = needString(ctx, args[0], 'json_parse 的參數');
@@ -1285,7 +1285,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   var examples = [
     example('你好世界', 'print、write、字串插值與 format', [
       '// 範例 1：你好，世界！',
-      'let name = "Kavalan";',
+      'let name = "WhiskyBoss";',
       'let year = 2026;',
       'print("你好，${name}！");',
       'print("今年是 ${year} 年，這是第 1001 個網站的程式語言。");',
@@ -1552,10 +1552,10 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     ]),
 
     example('檔案讀寫', 'read_file / write_file 橋接 VFS（無 VFS 也能跑）', [
-      '// 範例 10：檔案讀寫（橋接到 Kavalan OS 虛擬檔案系統）',
+      '// 範例 10：檔案讀寫（橋接到 WhiskyBoss OS 虛擬檔案系統）',
       'let path = "/home/user/Documents/kavalan-demo.txt";',
       'try {',
-      '  write_file(path, "你好，Kavalan OS！\\n這是 Kavalan Lang 寫入的檔案。\\n");',
+      '  write_file(path, "你好，WhiskyBoss OS！\\n這是 WhiskyBoss Lang 寫入的檔案。\\n");',
       '  print("已寫入 " + path);',
       '  print("檔案存在嗎？" + str(file_exists(path)));',
       '  let content = read_file(path);',
@@ -1691,7 +1691,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   function langCreateVM(opts) {
     var vmModule = KOS.langVM;
     if (!vmModule || typeof vmModule.createVM !== 'function') {
-      throw new Error('Kavalan 虛擬機尚未載入');
+      throw new Error('WhiskyBoss 虛擬機尚未載入');
     }
     var vm = vmModule.createVM(opts || {});
     /* 約定上 createVM 會自動 install 標準函式庫；若沒有，這裡補上。 */

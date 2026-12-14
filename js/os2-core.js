@@ -1,4 +1,4 @@
-/* Kavalan Everything — os2-core.js
+/* WhiskyBoss Everything — os2-core.js
    Shared foundation for all os2 modules: defensive wrappers, DOM helpers,
    date/number/color/text/data utilities, validation, 示意 crypto, a settings
    schema helper and the os2 app registry. Exposes KOS.os2.core plus
@@ -745,7 +745,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
      opts: {icon, ms, kind:'info'|'ok'|'warn'|'error'} */
   function toast(parent, message, opts) {
     opts = opts || {};
-    if (!hasDom) { notifySafe('Kavalan', message, opts.icon); return null; }
+    if (!hasDom) { notifySafe('WhiskyBoss', message, opts.icon); return null; }
     var host = parent || document.body;
     var stack = null;
     var children = host.children || [];
@@ -1936,7 +1936,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   }
 
   var COLOR_PRESETS = [
-    { name: 'Kavalan 藍', hex: '#2f6fed' }, { name: '威士忌琥珀', hex: '#c47b2a' },
+    { name: 'WhiskyBoss 藍', hex: '#2f6fed' }, { name: '威士忌琥珀', hex: '#c47b2a' },
     { name: '抹茶綠', hex: '#5d8a4a' }, { name: '櫻花粉', hex: '#e58bb1' },
     { name: '葡萄紫', hex: '#7c4dbd' }, { name: '珊瑚紅', hex: '#e4572e' },
     { name: '海洋青', hex: '#1791a8' }, { name: '石墨灰', hex: '#5a6270' },

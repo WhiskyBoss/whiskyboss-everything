@@ -1,5 +1,5 @@
 /*!
- * Kavalan Everything — Site #1002
+ * WhiskyBoss Everything — Site #1002
  * Copyright (c) 2026 WhiskyBoss. All Rights Reserved.
  * Unauthorized copying, modification, or redistribution is prohibited.
  * See LICENSE. Build fingerprint: KAVALAN-EVERYTHING-1002-0B1BAA61F0564A84

@@ -1,5 +1,5 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
-// Kavalan Lang virtual machine: explicit stack machine with call frames,
+// WhiskyBoss Lang virtual machine: explicit stack machine with call frames,
 // upvalues, a heap registry with mark-sweep GC, builtin methods, and
 // debugger hooks (breakpoints / step / step-over / locals inspection).
 // Pure logic, no DOM. Requires lang-compiler.js to be loaded first for
@@ -113,7 +113,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     return a === b;
   }
 
-  // Catchable Kavalan-level throw: carries the thrown value plus a message
+  // Catchable WhiskyBoss-level throw: carries the thrown value plus a message
   // and source line for the uncaught-error report.
   function kvThrow(value, message, line) {
     return {
@@ -518,7 +518,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   function createVM(opts) {
     opts = opts || {};
     if (!KOS.langCompiler || !KOS.langCompiler.OPCODES) {
-      throw new Error('Kavalan VM 需要先載入 lang-compiler.js（找不到 KOS.langCompiler.OPCODES）');
+      throw new Error('WhiskyBoss VM 需要先載入 lang-compiler.js（找不到 KOS.langCompiler.OPCODES）');
     }
     var OP = KOS.langCompiler.OPCODES;
 
@@ -1180,7 +1180,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     }
 
     // --------------------------------------------------------- execute loop
-    // Explicit state machine over the frames array: Kavalan calls never
+    // Explicit state machine over the frames array: WhiskyBoss calls never
     // recurse on the JS stack (except through native callbacks, which
     // re-enter via callValue). Options:
     //   mode: 'run' | 'step' | 'stepOver'

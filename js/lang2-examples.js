@@ -1,4 +1,4 @@
-// Kavalan Everything — Kavalan Lang 範例程式庫（lang2-examples）
+// WhiskyBoss Everything — WhiskyBoss Lang 範例程式庫（lang2-examples）
 // 60 個可直接執行的範例程式：演算法 / 資料結構 / 數學 / 字串 / 遊戲 / 系統 / 函數式。
 // 每支程式皆為自包含、確定性輸出（不用 random/clock，隨機需求以種子 LCG 代替），
 // 可用 KOS.lang.run(source) 執行，或經 examplesLib.runExample(id) / installToVFS() 使用。
@@ -10,7 +10,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   KOS.lang2 = KOS.lang2 || {};
 
   // 範例物件格式：{id, title, category, difficulty, description, source}
-  // difficulty：入門 / 進階 / 挑戰。source 為完整 Kavalan Lang 程式碼字串。
+  // difficulty：入門 / 進階 / 挑戰。source 為完整 WhiskyBoss Lang 程式碼字串。
   var EXAMPLES = [
 
     // ============================================================
@@ -552,7 +552,7 @@ fn lcs(a, b) {
 }
 let pairs = [
   ["ABCBDAB", "BDCABA"],
-  ["KAVALAN", "KAVALAN"],
+  ["WHISKYBOSS", "WHISKYBOSS"],
   ["AGGTAB", "GXTXAYB"],
   ["程式語言", "程式設計"]
 ];
@@ -615,8 +615,8 @@ fn editScript(a, b) {
 let r = editScript("kitten", "sitting");
 print("kitten -> sitting，距離 " + str(r.distance));
 for (let op of r.ops) { print("  " + op); }
-let r2 = editScript("Kavalan", "KavalanOS");
-print("Kavalan -> KavalanOS，距離 " + str(r2.distance));
+let r2 = editScript("WhiskyBoss", "WhiskyBossOS");
+print("WhiskyBoss -> WhiskyBossOS，距離 " + str(r2.distance));
 for (let op of r2.ops) { print("  " + op); }`
     },
     {
@@ -2011,7 +2011,7 @@ let tests = [
   "hello",
   "Was it a car or a cat I saw",
   "12321",
-  "Kavalan"
+  "WhiskyBoss"
 ];
 for (let t of tests) {
   print("「" + t + "」是回文：" + str(isPalindrome(t)));
@@ -2164,7 +2164,7 @@ fn caesar(text, shift) {
   }
   return out;
 }
-let message = "Hello, Kavalan World!";
+let message = "Hello, WhiskyBoss World!";
 let encrypted = caesar(message, 3);
 print("原文：" + message);
 print("加密（位移 3）：" + encrypted);
@@ -2977,7 +2977,7 @@ class MiniShell {
     this.cwd = "/home/user";
     // 檔案系統：路徑 -> 內容（目錄以結尾 / 標記）
     this.files = {
-      "/home/user/readme.txt": "歡迎來到 Kavalan OS！",
+      "/home/user/readme.txt": "歡迎來到 WhiskyBoss OS！",
       "/home/user/notes.txt": "記得買威士忌（未滿十八歲禁止飲酒）",
       "/home/user/docs/": "",
       "/home/user/docs/plan.txt": "第一步：征服世界"
@@ -3313,7 +3313,7 @@ class TodoApp {
   }
 }
 let app = new TodoApp();
-app.add("寫 Kavalan Lang 範例", "high");
+app.add("寫 WhiskyBoss Lang 範例", "high");
 app.add("買咖啡豆", "low");
 app.add("回覆 email", "medium");
 app.add("運動 30 分鐘", "medium");

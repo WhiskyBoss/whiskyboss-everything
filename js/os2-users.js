@@ -1,4 +1,4 @@
-/* Kavalan Everything — os2-users.js (site #1002, OS 2.0 team)
+/* WhiskyBoss Everything — os2-users.js (site #1002, OS 2.0 team)
    User accounts, login, lock screen, groups, ACL permissions, audit log.
    Pure logic lives on KOS.os2.users and loads headlessly in Node (vm stub);
    app registration is guarded behind a document check at the bottom.
@@ -1034,7 +1034,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   }
   function exportAuditText(filter) {
     var rows = queryAudit(filter || { limit: 5000 }).slice().reverse();
-    var lines = ['Kavalan Everything — 稽核紀錄匯出（示意，僅本機）',
+    var lines = ['WhiskyBoss Everything — 稽核紀錄匯出（示意，僅本機）',
                  '匯出時間：' + fmtDateTime(nowMs()),
                  '共 ' + rows.length + ' 筆', ''];
     rows.forEach(function (e) {
@@ -1236,7 +1236,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     recordHistory(name, true, 'password', '');
     recordAudit('login.success', name, u.displayName + ' 登入成功');
     emit('os2:login', { username: name, user: publicUser(u), session: clone(sess) });
-    if (!opts.silent) notify('歡迎回來，' + u.displayName, '已登入 Kavalan Everything', u.avatar);
+    if (!opts.silent) notify('歡迎回來，' + u.displayName, '已登入 WhiskyBoss Everything', u.avatar);
     var pwStatus = passwordStatus(name);
     return {
       ok: true, session: clone(sess), user: publicUser(u),
@@ -1302,7 +1302,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     if (name) {
       recordAudit('logout', name, '登出');
       emit('os2:logout', { username: name });
-      if (!opts.silent) notify('已登出', name + ' 已登出 Kavalan Everything', '👋');
+      if (!opts.silent) notify('已登出', name + ' 已登出 WhiskyBoss Everything', '👋');
     }
     settingSet('username', settingGet('username', 'user'));
     return { ok: true, username: name };

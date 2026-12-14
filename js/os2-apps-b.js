@@ -1,4 +1,4 @@
-/* Kavalan Everything — os2-apps-b.js
+/* WhiskyBoss Everything — os2-apps-b.js
    待辦與看板 / 番茄鐘 / 習慣追蹤 / 日記。
    Plain script, zero dependencies, zh-TW UI.
    Pure logic lives on KOS.os2.appsB and loads headlessly (vm stub KOS={});

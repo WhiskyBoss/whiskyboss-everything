@@ -1,4 +1,4 @@
-/* Kavalan Everything — os2-control.js
+/* WhiskyBoss Everything — os2-control.js
    Control panel + system utilities: preferences (display / sound /
    network示意 / accessibility / privacy / power), keyboard shortcuts,
    notification center, clipboard manager, screenshot tool, task
@@ -677,8 +677,8 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
   var NET_KEY = 'os2:network';
   var SEEDED_NETWORKS = [
-    { ssid: 'Kavalan-Home-5G', signal: 92, security: 'WPA3', band: '5 GHz', channel: 44 },
-    { ssid: 'Kavalan-Home-2.4G', signal: 85, security: 'WPA2', band: '2.4 GHz', channel: 6 },
+    { ssid: 'WhiskyBoss-Home-5G', signal: 92, security: 'WPA3', band: '5 GHz', channel: 44 },
+    { ssid: 'WhiskyBoss-Home-2.4G', signal: 85, security: 'WPA2', band: '2.4 GHz', channel: 6 },
     { ssid: 'Taipei-Free-WiFi', signal: 64, security: '開放', band: '2.4 GHz', channel: 1 },
     { ssid: 'WhiskyLab-Guest', signal: 71, security: 'WPA2', band: '5 GHz', channel: 149 },
     { ssid: 'NTUB-Campus', signal: 58, security: 'WPA2-Enterprise', band: '5 GHz', channel: 36 },
@@ -703,9 +703,9 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       wifiOn: true,
       airplaneMode: false,
       status: 'connected',
-      currentSsid: 'Kavalan-Home-5G',
+      currentSsid: 'WhiskyBoss-Home-5G',
       pendingSsid: null,
-      known: { 'Kavalan-Home-5G': { autoConnect: true, lastConnected: 0 } },
+      known: { 'WhiskyBoss-Home-5G': { autoConnect: true, lastConnected: 0 } },
       usage: { down: 0, up: 0, sessionDown: 0, sessionUp: 0, resets: 0 },
       ip: '192.168.1.42',
       lastError: null,
@@ -1268,7 +1268,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       'display:flex;flex-direction:column;align-items:center;justify-content:center;' +
       'gap:10px;cursor:pointer;font-size:15px;', null, document.body);
     h('div', 'font-size:54px;', '💤', sleepOverlay);
-    h('div', '', 'Kavalan OS 睡眠中（示意）', sleepOverlay);
+    h('div', '', 'WhiskyBoss OS 睡眠中（示意）', sleepOverlay);
     h('div', MUTED, '點按任意處或按任意鍵喚醒', sleepOverlay);
     function wake() {
       if (sleepOverlay) { sleepOverlay.remove(); sleepOverlay = null; }
@@ -1840,7 +1840,7 @@ return!!ok;
 
 /* Snippets library. */
 var DEFAULT_SNIPPETS = [
-{ title: '電子郵件簽名', text: '敬祝 安好\nBozo\nKavalan Everything', tags: ['信件']},
+{ title: '電子郵件簽名', text: '敬祝 安好\nBozo\nWhiskyBoss Everything', tags: ['信件']},
 { title: '會議紀錄範本', text: '\n日期：\n與會者：\n決議：\n待辦：', tags: ['工作']},
 { title: 'Markdown 表格', text: '| 項目 | 說明 |\n| --- | --- |\n| | |', tags: ['markdown']},
 { title: 'Git 提交訊息', text: 'feat: \n\n- ', tags: ['git', '程式']}
@@ -1963,7 +1963,7 @@ opts.mode: 'fullscreen';
 var colors = wallpaperColors(opts.wallpaper || currentWallpaper());
 var commands = [];
 commands.push({ type: 'gradient', x: 0, y: 0, w: width, h: height, colors: colors});
-commands.push({ type: 'text', text: 'Kavalan Everything', x: 28, y: 44,
+commands.push({ type: 'text', text: 'WhiskyBoss Everything', x: 28, y: 44,
 size: 26, color: 'rgba(255,255,255,.92)', bold: true});
 commands.push({ type: 'text', text: '桌面快照（示意繪製）', x: 28, y: 70,
 size: 14, color: 'rgba(255,255,255,.72)'});
@@ -2003,7 +2003,7 @@ fill: 'rgba(47,111,237,.14)', stroke: '#2f6fed', dashed: true});
 var taskbarH = 48;
 commands.push({ type: 'rect', x: 0, y: height - taskbarH, w: width, h: taskbarH,
 fill: 'rgba(10,12,18,.88)'});
-commands.push({ type: 'text', text: '🟢 Kavalan', x: 16, y: height - 18,
+commands.push({ type: 'text', text: '🟢 WhiskyBoss', x: 16, y: height - 18,
 size: 15, color: '#fff', bold: true});
 (windows || []).slice(0, 10).forEach(function (win, i) {
 commands.push({ type: 'rect', x: 130 + i * 118, y: height - taskbarH + 8,
@@ -2273,10 +2273,10 @@ return { ok: true, path: path, bytes: byteLen(JSON.stringify(payload))};
         startedAt: win.startedAt || now - (base.seed % 3600) * 1000
       };
     });
-    var kernelBase = processBase('kernel', 'Kavalan Kernel');
+    var kernelBase = processBase('kernel', 'WhiskyBoss Kernel');
     var kernelMetrics = evolveMetrics(kernelBase, tick);
     procs.push({
-      pid: 1, appId: 'kernel', title: 'Kavalan 核心（示意）', icon: '🖥️',
+      pid: 1, appId: 'kernel', title: 'WhiskyBoss 核心（示意）', icon: '🖥️',
       cpu: Math.round(kernelMetrics.cpu * 0.4 * 10) / 10,
       mem: 186, disk: 1.2, net: 0.4, threads: 24,
       status: '系統', minimized: false, win: null, startedAt: now - 86400000
@@ -3216,7 +3216,7 @@ return { ok: true, path: path, bytes: byteLen(JSON.stringify(payload))};
       var preview = h('div', CARD + 'margin-top:14px;', null, content);
       h('div', 'font-weight:700;margin-bottom:6px;', '即時預覽', preview);
       h('div', 'line-height:1.7;',
-        'Kavalan Everything 控制台 — 這段文字會即時反映字體縮放、' +
+        'WhiskyBoss Everything 控制台 — 這段文字會即時反映字體縮放、' +
         '高對比與色盲濾鏡設定。The quick brown fox jumps over the lazy dog 0123456789。',
         preview);
       var swatches = h('div', 'display:flex;gap:6px;margin-top:10px;', null, preview);
@@ -4587,7 +4587,7 @@ return { ok: true, path: path, bytes: byteLen(JSON.stringify(payload))};
     }
     function renderStartup() {
       sectionTitle(body, '開機啟動',
-        '勾選的應用程式會在下次載入 Kavalan Everything 時自動開啟。');
+        '勾選的應用程式會在下次載入 WhiskyBoss Everything 時自動開啟。');
       var startup = getStartupApps();
       var apps = KOS.apps ? Object.keys(KOS.apps).map(function (id) {
         return KOS.apps[id];

@@ -1,4 +1,4 @@
-/* Kavalan Everything — os2-apps-a.js
+/* WhiskyBoss Everything — os2-apps-a.js
    Productivity suite A: calendar, contacts, mail (local demo), notes Pro.
    Plain script, no modules, no external dependencies, zh-TW UI.
    Pure logic is exposed as KOS.os2.appsA.{calendar,contacts,mail,notes}
@@ -567,7 +567,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       pad2(now.getUTCDate()) + 'T' + pad2(now.getUTCHours()) +
       pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + 'Z';
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0',
-      'PRODID:-//Kavalan Everything//os2-calendar//ZH-TW', 'CALSCALE:GREGORIAN'];
+      'PRODID:-//WhiskyBoss Everything//os2-calendar//ZH-TW', 'CALSCALE:GREGORIAN'];
     (events || []).forEach(function (raw) {
       var ev = normalizeEvent(raw);
       lines.push('BEGIN:VEVENT');
@@ -2529,8 +2529,8 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         m.cc ? 'Cc: ' + m.cc : null,
         'Subject: ' + m.subject.replace(/\n/g, ' '),
         'Date: ' + d.toUTCString(),
-        'X-Kavalan-Folder: ' + m.folder,
-        m.labels.length ? 'X-Kavalan-Labels: ' + m.labels.join(', ') : null,
+        'X-WhiskyBoss-Folder: ' + m.folder,
+        m.labels.length ? 'X-WhiskyBoss-Labels: ' + m.labels.join(', ') : null,
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=utf-8'
       ].filter(Boolean).join('\n');
@@ -2668,7 +2668,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   function openMail(args, win) {
     var messages = loadMail();
     var rules = loadMailRules();
-    var signature = sGet(MAIL_SIG_KEY, '—\n祝好\n（Kavalan Mail 本機示意）');
+    var signature = sGet(MAIL_SIG_KEY, '—\n祝好\n（WhiskyBoss Mail 本機示意）');
     var state = { folder: 'inbox', query: '', selectedId: null,
       threadView: false, composing: null };
     win.body.style.position = 'relative';
@@ -3616,7 +3616,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         '> 引用區塊長這樣。\n\n' +
         '| 功能 | 說明 |\n|---|---|\n| 版本歷史 | 每篇保留 20 份快照 |\n' +
         '| 匯出 | 存成 .md 到 Documents |\n\n' +
-        '```js\nconst hello = "Kavalan";\n```\n',
+        '```js\nconst hello = "WhiskyBoss";\n```\n',
       created: now - 3 * D, updated: now - 2 * 3600000
     });
     var trip = normalizeNote({

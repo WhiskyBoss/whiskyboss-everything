@@ -1,4 +1,4 @@
-// Kavalan Everything — lang2 正規表示式引擎（從零實作）
+// WhiskyBoss Everything — lang2 正規表示式引擎（從零實作）
 // 解析器（pattern -> AST）+ 回溯式配對器 + Thompson NFA 匯出。
 // 配對核心完全手寫，不使用宿主語言內建的正規表示式物件；
 // 無 DOM 相依，可在瀏覽器與 Node 無頭環境載入。

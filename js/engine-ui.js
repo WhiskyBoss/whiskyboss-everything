@@ -1,4 +1,4 @@
-/* Kavalan Everything — engine-ui.js
+/* WhiskyBoss Everything — engine-ui.js
    Canvas-drawn game UI for KOS.engine: widgets, HUD, dialogue, inventory.
    Logic cores are pure/headless-testable; every draw() guards its ctx.
    zh-TW labels. No external dependencies. */

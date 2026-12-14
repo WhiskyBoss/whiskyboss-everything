@@ -1,7 +1,7 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 
 /*
- * Kavalan Lang — 語法分析器 (parser)
+ * WhiskyBoss Lang — 語法分析器 (parser)
  *
  * 遞迴下降 parser，把 lang-lexer.js 的 token 串流轉成 AST。
  * 運算子優先序（低→高）：

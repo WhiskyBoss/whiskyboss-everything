@@ -1,7 +1,7 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 
 /*
- * Kavalan Lang 標準函式庫 2.0（JS 側函式庫）— js/lang2-stdlib.js
+ * WhiskyBoss Lang 標準函式庫 2.0（JS 側函式庫）— js/lang2-stdlib.js
  *
  * 純邏輯、headless 安全：不碰 DOM、無外部相依，Node 可直接載入。
  * 掛載點：KOS.lang2.stdlib（同時提供分組命名空間與扁平別名）。
@@ -3239,7 +3239,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
    * http — HTTP client「模擬（示意）」
    *
    * ⚠️ 示意：這是完全在本機記憶體運作的假 HTTP 層，不發出任何
-   * 真實網路請求。用途：教學、原型、離線測試 Kavalan Lang 程式
+   * 真實網路請求。用途：教學、原型、離線測試 WhiskyBoss Lang 程式
    * 的 client 邏輯（路由、middleware、攔截器、錯誤處理）。
    *
    *   var server = createFakeServer({ latency: 10 });

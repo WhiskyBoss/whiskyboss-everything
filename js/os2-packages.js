@@ -1,4 +1,4 @@
-/* Kavalan Everything — os2-packages.js
+/* WhiskyBoss Everything — os2-packages.js
    Package manager + app store: catalog, semver, dependency resolver,
    install/uninstall/update transactions, VFS payloads, dynamic launchers.
    Plain script, no modules, no external dependencies.
@@ -460,19 +460,19 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       version: version, sizeKB: sizeKB, author: author, rating: rating,
       downloads: downloads, deps: deps || [], conflicts: conflicts || [],
       tags: tags || [], appId: appId || null, featured: !!featured,
-      description: description, license: kind === 'library' ? 'MIT' : 'Kavalan Store（示意）',
+      description: description, license: kind === 'library' ? 'MIT' : 'WhiskyBoss Store（示意）',
       updatedDays: 2 + (hashString(id) % 60)
     };
   }
 
   var CATALOG = [
     /* 系統 / 函式庫 */
-    pkg('kav-runtime', 'Kavalan 核心執行環境', '🧩', '系統', 'library', '3.2.1', 1840, 'Kavalan Core', 4.8, 98200, [], [], ['核心', 'runtime', '必備'], null, true, '所有 os2 應用共用的執行環境：事件迴圈、儲存抽象與錯誤回報。'),
-    pkg('kav-ui-kit', 'Kavalan UI 元件庫', '🎛️', '系統', 'library', '2.7.0', 920, 'Kavalan Core', 4.7, 76400, ['kav-runtime'], [], ['UI', '元件', '主題'], null, false, '按鈕、清單、對話框與圖表外框等共用介面元件，支援深淺色主題。'),
-    pkg('kav-audio-engine', 'Kavalan 音訊引擎', '🔊', '系統', 'library', '1.9.4', 640, 'Kavalan Core', 4.6, 52100, ['kav-runtime'], [], ['音訊', 'WebAudio', '合成器'], null, false, 'WebAudio 合成、混音與效果器核心，供音樂與遊戲類應用使用。'),
-    pkg('kav-chart-lib', 'Kavalan 圖表函式庫', '📊', '系統', 'library', '2.1.3', 480, 'DataWorks', 4.5, 41800, ['kav-ui-kit'], [], ['圖表', '視覺化', 'canvas'], null, false, '折線、長條、圓餅與散佈圖的 canvas 繪製函式庫，含座標軸與圖例。'),
-    pkg('kav-sync-core', 'Kavalan 同步核心', '🔄', '系統', 'library', '1.4.2', 390, 'Kavalan Core', 4.4, 33700, ['kav-runtime'], [], ['同步', '備份', '衝突解決'], null, false, '本機資料的版本化同步與衝突解決邏輯（示意，不連外網）。'),
-    pkg('os2-backup', '備份精靈', '💾', '系統', 'app', '1.6.0', 720, 'Kavalan Core', 4.7, 28900, ['kav-sync-core', 'kav-ui-kit'], [], ['備份', '還原', '排程'], 'os2-backup', true, '把虛擬檔案系統打包成快照，支援排程、差異備份與一鍵還原。'),
+    pkg('kav-runtime', 'WhiskyBoss 核心執行環境', '🧩', '系統', 'library', '3.2.1', 1840, 'WhiskyBoss Core', 4.8, 98200, [], [], ['核心', 'runtime', '必備'], null, true, '所有 os2 應用共用的執行環境：事件迴圈、儲存抽象與錯誤回報。'),
+    pkg('kav-ui-kit', 'WhiskyBoss UI 元件庫', '🎛️', '系統', 'library', '2.7.0', 920, 'WhiskyBoss Core', 4.7, 76400, ['kav-runtime'], [], ['UI', '元件', '主題'], null, false, '按鈕、清單、對話框與圖表外框等共用介面元件，支援深淺色主題。'),
+    pkg('kav-audio-engine', 'WhiskyBoss 音訊引擎', '🔊', '系統', 'library', '1.9.4', 640, 'WhiskyBoss Core', 4.6, 52100, ['kav-runtime'], [], ['音訊', 'WebAudio', '合成器'], null, false, 'WebAudio 合成、混音與效果器核心，供音樂與遊戲類應用使用。'),
+    pkg('kav-chart-lib', 'WhiskyBoss 圖表函式庫', '📊', '系統', 'library', '2.1.3', 480, 'DataWorks', 4.5, 41800, ['kav-ui-kit'], [], ['圖表', '視覺化', 'canvas'], null, false, '折線、長條、圓餅與散佈圖的 canvas 繪製函式庫，含座標軸與圖例。'),
+    pkg('kav-sync-core', 'WhiskyBoss 同步核心', '🔄', '系統', 'library', '1.4.2', 390, 'WhiskyBoss Core', 4.4, 33700, ['kav-runtime'], [], ['同步', '備份', '衝突解決'], null, false, '本機資料的版本化同步與衝突解決邏輯（示意，不連外網）。'),
+    pkg('os2-backup', '備份精靈', '💾', '系統', 'app', '1.6.0', 720, 'WhiskyBoss Core', 4.7, 28900, ['kav-sync-core', 'kav-ui-kit'], [], ['備份', '還原', '排程'], 'os2-backup', true, '把虛擬檔案系統打包成快照，支援排程、差異備份與一鍵還原。'),
     pkg('theme-aurora', '極光主題包', '🌌', '系統', 'theme', '2.0.1', 260, 'Nord Studio', 4.8, 61200, ['kav-ui-kit'], ['theme-neon'], ['主題', '桌布', '深色'], null, true, '北極光漸層桌布與深色介面配色，含 6 組色票與視窗邊框樣式。'),
     pkg('theme-neon', '霓虹主題包', '🪩', '系統', 'theme', '1.8.0', 240, 'RetroLab', 4.5, 39800, ['kav-ui-kit'], ['theme-aurora'], ['主題', '桌布', '復古'], null, false, '80 年代霓虹燈管風格主題，高對比配色與格線桌布。與極光主題互斥。'),
     /* 生產力 */
@@ -692,7 +692,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     '希望能再多一點自訂選項，整體不錯。', '每天都在用，已經是必備工具。',
     '第一次開啟有點慢，之後就很順。', '說明文件寫得很清楚，上手容易。',
     '和同類軟體比起來輕量很多。', '小缺點是設定藏得有點深，但功能很強。',
-    '更新頻率穩定，作者很用心。', '在 Kavalan OS 上跑起來非常流暢。'
+    '更新頻率穩定，作者很用心。', '在 WhiskyBoss OS 上跑起來非常流暢。'
   ];
   function reviewsFor(idOrPkg, count) {
     var p = typeof idOrPkg === 'string' ? getPackage(idOrPkg) : idOrPkg;
@@ -1129,7 +1129,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       entry.notes.forEach(function (n) { lines.push('- ' + n); });
       lines.push('');
     });
-    lines.push('---', '由 Kavalan 應用程式商店安裝（示意套件）。');
+    lines.push('---', '由 WhiskyBoss 應用程式商店安裝（示意套件）。');
     return lines.join('\n') + '\n';
   }
   var WALLPAPER_SCENES = ['晨霧山巒', '湖畔倒影', '城市霓虹', '海岸日落', '星空銀河', '幾何律動', '森林光影', '沙漠曲線', '雪原極光', '雨後街道'];
@@ -1152,9 +1152,9 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   function fontPayload(p) {
     var families = {
       'font-noto-extra': ['Noto Sans TC', 'Noto Serif TC'],
-      'font-display': ['Kavalan Display', 'Kavalan Poster'],
-      'font-kai': ['DFKai-SB', 'Kavalan Kai']
-    }[p.id] || ['Kavalan Sans'];
+      'font-display': ['WhiskyBoss Display', 'WhiskyBoss Poster'],
+      'font-kai': ['DFKai-SB', 'WhiskyBoss Kai']
+    }[p.id] || ['WhiskyBoss Sans'];
     return {
       type: 'font-pack', package: p.id,
       fonts: families.map(function (name, i) {
@@ -1273,7 +1273,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         content: JSON.stringify({
           type: 'app-entry', package: p.id, appId: p.appId,
           name: p.name, icon: p.icon, version: version || p.version,
-          entry: '由 Kavalan OS 應用程式註冊表啟動（示意）'
+          entry: '由 WhiskyBoss OS 應用程式註冊表啟動（示意）'
         }, null, 2) + '\n' });
       files.push({ path: dir + '/help.md',
         content: '# ' + p.name + ' 使用說明\n\n' + p.description +
@@ -1769,7 +1769,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     var data = {
       format: 'kavalan-packages/1',
       exportedAt: new Date(opts.now || Date.now()).toISOString(),
-      os: 'Kavalan Everything',
+      os: 'WhiskyBoss Everything',
       packages: list.map(function (e) {
         return { id: e.id, version: e.version, auto: e.auto };
       })
@@ -1861,7 +1861,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       alreadyInstalled: result.plan.alreadyInstalled, removed: removed };
   }
   function lockfileText() {
-    var lines = ['# Kavalan packages lockfile（示意）',
+    var lines = ['# WhiskyBoss packages lockfile（示意）',
       '# generated: ' + new Date().toISOString(), ''];
     installedList().forEach(function (e) {
       lines.push(e.id + '@' + e.version + '  # ' + e.name + ', ' +

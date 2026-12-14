@@ -1,7 +1,7 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 
 /*
- * Kavalan Lang — 詞彙分析器 (lexer)
+ * WhiskyBoss Lang — 詞彙分析器 (lexer)
  *
  * 把 .kv 原始碼切成 token 串流，供 lang-parser.js 使用。
  * 支援：數字（十進位／小數／指數／0x／0b／0o／底線分隔）、
