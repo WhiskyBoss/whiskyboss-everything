@@ -4,7 +4,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   var RPG = KOS.rpg = KOS.rpg || {};
 
   /* ============================================================
-     Kavalan Everything — RPG 程序化地城 (rpg-dungeon)
+     WhiskyBoss Everything — RPG 程序化地城 (rpg-dungeon)
      純邏輯、零外部相依、可在 Node vm 以 stub KOS 載入。
      涵蓋：四種地城產生器（BSP／房間+MST／細胞自動機洞窟／
      遞迴回溯迷宮）、連通性修復、A* 尋路、視線與遞迴陰影

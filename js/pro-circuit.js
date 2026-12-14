@@ -1,4 +1,4 @@
-/* Kavalan Everything — pro-circuit.js
+/* WhiskyBoss Everything — pro-circuit.js
  * 電路模擬核心（純邏輯，無 DOM 相依，可在 Node vm 中執行）。
  *
  * 模型說明（示意教學模型，非 SPICE 等級）：
@@ -4062,7 +4062,7 @@
   /* SPICE 風格網表匯出（lite，示意）：節點以 net 編號表示，0 為地 */
   function exportNetlist(circuit) {
     var built = buildNets(circuit);
-    var lines = ['* ' + circuit.name + '（Kavalan Everything 電路模擬匯出，示意）'];
+    var lines = ['* ' + circuit.name + '（WhiskyBoss Everything 電路模擬匯出，示意）'];
     circuit.components.forEach(function (comp) {
       var def = COMPONENT_TYPES[comp.type];
       if (!def) return;

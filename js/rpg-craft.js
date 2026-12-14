@@ -1,4 +1,4 @@
-// Kavalan Everything — RPG 製作與生活技能系統 (site #1002)
+// WhiskyBoss Everything — RPG 製作與生活技能系統 (site #1002)
 // 專業(鍛造/煉金/附魔/烹飪/採集)、配方、品質、附魔、分解、採集、釣魚、
 // 食物增益、材料規劃、製作訂單與資料驗證。純邏輯模組:可在 Node vm 中以
 // KOS stub 載入,不依賴 DOM。兄弟模組 (rpg-items 等) 一律在呼叫時解析,

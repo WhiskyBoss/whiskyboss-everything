@@ -4,7 +4,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   var RPG = KOS.rpg = KOS.rpg || {};
 
   /* ============================================================
-     Kavalan Everything — RPG 核心 (rpg-core)
+     WhiskyBoss Everything — RPG 核心 (rpg-core)
      純邏輯、零外部相依；載入時不碰 DOM / localStorage，
      可在 Node vm 以 stub KOS 載入。跨檔相依（例如物品系統的
      RPG.itemStats）一律在呼叫時才解析，載入順序不受限。

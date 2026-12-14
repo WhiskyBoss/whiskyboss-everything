@@ -4,7 +4,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   var RPG = KOS.rpg = KOS.rpg || {};
 
   /* ============================================================
-     Kavalan Everything — RPG 敵人系統 (rpg-enemies)
+     WhiskyBoss Everything — RPG 敵人系統 (rpg-enemies)
      純邏輯、零外部相依、可在 Node vm 以 stub KOS 載入。
      涵蓋：敵人模板與家族、敵人技能、首領階段、菁英詞綴、
      等級縮放曲線、生成與隊伍編成、AI 決策與移動轉向、

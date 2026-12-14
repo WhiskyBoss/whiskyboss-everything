@@ -4,7 +4,7 @@ KOS.pro = KOS.pro || {};
   'use strict';
 
   /* ============================================================
-     Kavalan Everything — Pro 3D 建模核心 (pro-modeler)
+     WhiskyBoss Everything — Pro 3D 建模核心 (pro-modeler)
      純邏輯、零外部相依、無 DOM，可在 Node vm 以 {console} 載入。
      UI 由其他檔案負責；本檔只提供幾何 / 材質 / 場景 / 檔案格式。
 
@@ -4653,7 +4653,7 @@ KOS.pro = KOS.pro || {};
         })
       : [meshOrScene];
     var lines = [
-      '# Kavalan Everything Pro Modeler',
+      '# WhiskyBoss Everything Pro Modeler',
       '# 物件數：' + meshes.length
     ];
     if (opts.materialFile) lines.push('mtllib ' + opts.materialFile);
@@ -4703,7 +4703,7 @@ KOS.pro = KOS.pro || {};
   function exportMTL(meshOrScene) {
     var meshes = isScene(meshOrScene) ? meshOrScene.objects : [meshOrScene];
     var seen = {};
-    var lines = ['# Kavalan Everything Pro Modeler 材質'];
+    var lines = ['# WhiskyBoss Everything Pro Modeler 材質'];
     meshes.forEach(function (mesh) {
       mesh.faces.forEach(function (face, faceIndex) {
         var material = resolveFaceMaterial(mesh, faceIndex);
@@ -4950,7 +4950,7 @@ KOS.pro = KOS.pro || {};
     var lines = [
       'ply',
       'format ascii 1.0',
-      'comment Kavalan Everything Pro Modeler',
+      'comment WhiskyBoss Everything Pro Modeler',
       'element vertex ' + verts.length,
       'property float x',
       'property float y',

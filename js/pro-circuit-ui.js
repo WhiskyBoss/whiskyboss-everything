@@ -1,4 +1,4 @@
-/* Kavalan Everything — pro-circuit-ui.js（site #1002）
+/* WhiskyBoss Everything — pro-circuit-ui.js（site #1002）
    電路模擬編輯器 UI：原理圖畫布（元件符號、接線、網表電壓著色）、
    元件面板、DC 工作點、暫態示波器、真值表、預設電路、ERC 檢查、
    SPICE 風格網表匯出、VFS 存讀與 JSON 下載/匯入。
@@ -2529,7 +2529,7 @@ KOS.pro = KOS.pro || {};
   function exportNetlist(model, catMap) {
     var netInfo = buildNets(model, catMap);
     var lines = [];
-    lines.push('* ' + (model.name || 'Kavalan 電路') + '（Kavalan Everything 匯出）');
+    lines.push('* ' + (model.name || 'WhiskyBoss 電路') + '（WhiskyBoss Everything 匯出）');
     lines.push('* 教學示意，非專業設計依據。BJT/555 為簡化模型示意。');
     model.components.forEach(function (comp) {
       var def = catMap[comp.type];

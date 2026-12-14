@@ -1,4 +1,4 @@
-/* Kavalan Everything — pro-cad-ui.js
+/* WhiskyBoss Everything — pro-cad-ui.js
    CAD 草圖 (site #1002, pro team): Canvas 2D parametric sketcher UI.
    Core geometry/solver lives in KOS.pro.cad (loaded before this file);
    this file is the interactive editor: tools, selection, constraints,
@@ -1147,7 +1147,7 @@ KOS.pro = KOS.pro || {};
     var out = '<?xml version="1.0" encoding="UTF-8"?>\n';
     out += '<svg xmlns="http://www.w3.org/2000/svg" width="' + fmt(w, 1) +
       '" height="' + fmt(hgt, 1) + '" viewBox="0 0 ' + fmt(w, 1) + ' ' + fmt(hgt, 1) + '">\n';
-    out += '<title>Kavalan CAD 草圖（教學示意）</title>\n';
+    out += '<title>WhiskyBoss CAD 草圖（教學示意）</title>\n';
     out += '<rect width="100%" height="100%" fill="#ffffff"/>\n';
     entsOf(sk).forEach(function (e) {
       if (!entVisible(sk, e)) return;

@@ -3,7 +3,7 @@ KOS.pro = KOS.pro || {};
 (function () {
   'use strict';
 
-  /* Kavalan Pro 共用函式庫（pro-shared）
+  /* WhiskyBoss Pro 共用函式庫（pro-shared）
      供影音剪輯、3D 建模、CAD 草圖、GIS 地圖與電路模擬共用。
      純邏輯、零外部相依，可在 Node vm 以僅含 console 的沙箱載入；
      所有瀏覽器操作都封裝在函式內並先檢查 document 是否存在。

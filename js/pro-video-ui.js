@@ -1,6 +1,6 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 KOS.pro = KOS.pro || {};
-/* Kavalan Everything #1002 — 影片剪輯 (pro-video) UI.
+/* WhiskyBoss Everything #1002 — 影片剪輯 (pro-video) UI.
    Consumes KOS.pro.video (core, loaded before this file) defensively:
    every core call is existence-checked, wrapped in try/catch, and validated;
    when the core is missing or a call does not take effect, a local fallback
@@ -223,7 +223,7 @@ KOS.pro = KOS.pro || {};
       style: { fontSize: 54, color: '#fdf6e3', background: 'transparent', align: 'center', bold: false, outline: true, position: 'center' }
     },
     {
-      id: 'credits', name: '片尾字幕', text: '導演　Kavalan\n攝影　Kavalan\n剪輯　Kavalan', duration: 6,
+      id: 'credits', name: '片尾字幕', text: '導演　WhiskyBoss\n攝影　WhiskyBoss\n剪輯　WhiskyBoss', duration: 6,
       style: { fontSize: 40, color: '#e8ecf4', background: 'transparent', align: 'center', bold: false, outline: false, position: 'center' }
     },
     {
@@ -1786,7 +1786,7 @@ KOS.pro = KOS.pro || {};
     }
 
     function localDemoProject() {
-      var p = makeProject({ name: '示範專案：Kavalan 之旅', width: 1280, height: 720, fps: 30 });
+      var p = makeProject({ name: '示範專案：WhiskyBoss 之旅', width: 1280, height: 720, fps: 30 });
       var textTrack = p.tracks[0];
       var v2 = p.tracks[1];
       var v1 = p.tracks[2];
@@ -1830,7 +1830,7 @@ KOS.pro = KOS.pro || {};
       ];
       add(textTrack, {
         sourceId: 'text', name: '主標題', start: 0.6, duration: 3.8,
-        text: 'Kavalan 之旅',
+        text: 'WhiskyBoss 之旅',
         textStyle: Object.assign(defaultTextStyle(), {
           fontSize: 96, position: 'center', background: 'transparent'
         }),

@@ -1,4 +1,4 @@
-/* Kavalan Everything — os2-widgets.js
+/* WhiskyBoss Everything — os2-widgets.js
    Desktop widgets: registry, persisted instances, drag/resize overlay,
    fifteen widget types, layout presets, and a manager app.
    Weather / system / battery figures are 示意 (simulated, deterministic).

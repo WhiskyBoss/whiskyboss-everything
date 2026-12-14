@@ -1,4 +1,4 @@
-// Kavalan Everything — RPG 音訊系統 (site #1002)
+// WhiskyBoss Everything — RPG 音訊系統 (site #1002)
 // 樂理、種子作曲 (Markov 旋律/低音/琶音/鼓組)、WebAudio 播放引擎、合成音效。
 // 純邏輯部分可在 Node vm 無 AudioContext 載入;音訊圖只在第一次使用者手勢
 // 呼叫 (resume/startMusic/playSfx) 時才惰性建立,全程 try/catch 防護。

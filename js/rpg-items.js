@@ -1,4 +1,4 @@
-// Kavalan Everything — RPG 物品系統 (site #1002)
+// WhiskyBoss Everything — RPG 物品系統 (site #1002)
 // 物品資料庫、詞綴、套裝、掉落、背包、裝備、強化、鑲嵌、修理、分解。
 // 純邏輯模組:可在 Node vm 中以 KOS stub 載入,不依賴 DOM。
 // 兄弟模組 (rpg-core 等) 一律在呼叫時解析,載入順序不拘。

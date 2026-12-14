@@ -1,4 +1,4 @@
-// Kavalan Everything — RPG 隊伍/夥伴/成就/存檔系統 (site #1002)
+// WhiskyBoss Everything — RPG 隊伍/夥伴/成就/存檔系統 (site #1002)
 // 夥伴招募、隊伍編成與陣型、經驗分配、好感度與禮物、成就、
 // 設定與難度、新手教學、存檔序列化/校驗/遷移/槽位、周目繼承、稱號與排行榜。
 // 純邏輯模組:可在 Node vm 中以 KOS stub 載入,不依賴 DOM。
@@ -3100,7 +3100,7 @@ return { ok: false, error: 'invalid-format', message: '找不到存檔資料 (JS
 }
 // 檔頭存在時驗證標記,避免誤匯入其他 JSON
 if (jsonStart > 0 && trimmed.indexOf(EXPORT_HEADER) < 0) {
-return { ok: false, error: 'invalid-format', message: '這不是 Kavalan Everything 的存檔檔。'};
+return { ok: false, error: 'invalid-format', message: '這不是 WhiskyBoss Everything 的存檔檔。'};
 }
 var result = RPG.deserializeGame(trimmed.slice(jsonStart));
 if (!result.ok) return result;

@@ -4,7 +4,7 @@ KOS.pro = KOS.pro || {};
   'use strict';
 
   /* ============================================================
-     Kavalan Everything — GIS 地理資訊核心 (pro-gis)
+     WhiskyBoss Everything — GIS 地理資訊核心 (pro-gis)
      純邏輯、零外部相依、可在 Node vm 以 {console} 載入。
      座標一律 WGS84 經緯度（度）：[lon, lat] 或 {lon, lat}。
      距離單位公里、面積平方公里、方位角以正北為 0 度順時針。
@@ -2698,7 +2698,7 @@ KOS.pro = KOS.pro || {};
     });
     return '<?xml version="1.0" encoding="UTF-8"?>\n' +
       '<kml xmlns="http://www.opengis.net/kml/2.2"><Document>' +
-      '<name>' + escXml(fc.name || 'Kavalan GIS') + '</name>' +
+      '<name>' + escXml(fc.name || 'WhiskyBoss GIS') + '</name>' +
       placemarks.join('\n') + '</Document></kml>';
   }
 

@@ -1,4 +1,4 @@
-/* Kavalan Everything — pro-modeler-ui.js
+/* WhiskyBoss Everything — pro-modeler-ui.js
    「3D 建模」應用程式：軟體渲染視埠（畫家演算法 + 平面著色）、
    軌道相機、物件清單、變換／材質／光源面板、編輯操作
    （擠出／細分／倒角示意／平滑／鏡射／陣列／焊接／翻面）、
@@ -1708,7 +1708,7 @@ KOS.pro = KOS.pro || {};
   }
 
   function localObjExport(scene) {
-    var lines = ['# Kavalan Everything 3D 建模匯出（教學示意）'];
+    var lines = ['# WhiskyBoss Everything 3D 建模匯出（教學示意）'];
     var offset = 1;
     sceneObjects(scene).forEach(function (obj) {
       var mesh = objectMesh(obj);

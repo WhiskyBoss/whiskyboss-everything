@@ -4,7 +4,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   var RPG = KOS.rpg = KOS.rpg || {};
 
   /* ============================================================
-     Kavalan Everything — RPG 即時戰鬥引擎 (rpg-combat)
+     WhiskyBoss Everything — RPG 即時戰鬥引擎 (rpg-combat)
      純邏輯、零外部相依、可在 Node vm 以 stub KOS 載入。
      座標單位為「格」(tile)，時間單位為秒。所有隨機皆走
      battle state 的 rng，確保 simulateCombat 同種子可重現。

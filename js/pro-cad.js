@@ -4,7 +4,7 @@ KOS.pro = KOS.pro || {};
   'use strict';
 
   /* ================================================================
-     Kavalan Pro — CAD 草圖核心 (pro-cad)
+     WhiskyBoss Pro — CAD 草圖核心 (pro-cad)
      純邏輯、零外部相依，可在 Node vm 以 { console } 載入；UI 另檔。
      座標系：右手平面座標，y 向上；長度單位預設 mm。
      角度慣例：實體欄位（arc / ellipse / dimension）一律用「度」，
@@ -4425,7 +4425,7 @@ KOS.pro = KOS.pro || {};
     var cutZ = num(opts.cutZ, -1);
     var safeZ = num(opts.safeZ, 5);
     var lines = [
-      '; Kavalan CAD G-code-lite（示意，請依機台確認）',
+      '; WhiskyBoss CAD G-code-lite（示意，請依機台確認）',
       '; 草圖：' + sketch.name,
       'G21 ; mm',
       'G90 ; 絕對座標',

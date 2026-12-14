@@ -1,4 +1,4 @@
-/* Kavalan Everything — pro-video.js
+/* WhiskyBoss Everything — pro-video.js
  * 專業影片剪輯核心邏輯（無 UI）：時間軸模型、關鍵影格、轉場、濾鏡、
  * 程序化影像來源、音訊合成、序列化、WebM 匯出。
  * 純邏輯，可在 Node vm（僅 {console}）載入；DOM 僅在匯出時以 guard 存取。
@@ -1994,7 +1994,7 @@
     id: 'title-card', name: '標題卡', category: '文字',
     defaultDuration: 5,
     params: {
-      title: textParam('主標題', 'Kavalan 影片'),
+      title: textParam('主標題', 'WhiskyBoss 影片'),
       subtitle: textParam('副標題', '專業剪輯示範'),
       background: colorParam('背景色', '#101828'),
       accent: colorParam('強調色', '#f5c518'),
@@ -2055,7 +2055,7 @@
     defaultDuration: 6,
     params: {
       showTone: numParam('顯示 1kHz 提示（1=是）', 1, 0, 1, 1),
-      label: textParam('標籤文字', 'KAVALAN 測試圖')
+      label: textParam('標籤文字', 'WHISKYBOSS 測試圖')
     },
     sampleColor: function (x, y, t, params) {
       resolveParams(this, params);
@@ -3205,7 +3205,7 @@
     }
     if (!data || typeof data !== 'object') throw new Error('專案資料不是物件');
     if (data.app && data.app !== 'kavalan-video') {
-      throw new Error('不是 Kavalan 影片專案（app=' + data.app + '）');
+      throw new Error('不是 WhiskyBoss 影片專案（app=' + data.app + '）');
     }
     if (isNum(data.version) && data.version > PROJECT_VERSION) {
       throw new Error('專案版本 ' + data.version + ' 高於支援版本 ' + PROJECT_VERSION);
@@ -3350,7 +3350,7 @@
    * ================================================================ */
   function demoProject() {
     var project = createProject({
-      name: 'Kavalan 示範影片',
+      name: 'WhiskyBoss 示範影片',
       width: 1920, height: 1080, fps: 30,
       withDefaultTracks: false
     });
@@ -3363,7 +3363,7 @@
 
     var title = addClip(project, v1.id, {
       sourceId: 'title-card', name: '開場標題', start: 0, duration: 4,
-      params: { title: 'Kavalan 影片', subtitle: '專業剪輯 · 程序化來源示範' },
+      params: { title: 'WhiskyBoss 影片', subtitle: '專業剪輯 · 程序化來源示範' },
       transitionOut: { type: 'fade', duration: 0.7 }
     });
     var sunset = addClip(project, v1.id, {
@@ -3424,7 +3424,7 @@
 
     /* 字幕 */
     var subtitles = [
-      [0.4, 3.4, '歡迎來到 Kavalan 影片編輯器'],
+      [0.4, 3.4, '歡迎來到 WhiskyBoss 影片編輯器'],
       [4.6, 5.2, '所有畫面皆為程序化即時生成'],
       [10.6, 4.2, '關鍵影格、轉場與濾鏡自由組合'],
       [15.6, 5.2, '多軌時間軸 · 由底至頂合成'],

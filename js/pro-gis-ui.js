@@ -1,4 +1,4 @@
-/* Kavalan Everything — pro-gis-ui.js
+/* WhiskyBoss Everything — pro-gis-ui.js
    GIS 地圖編輯器 UI（site #1002, pro 模組）。
    向量地圖畫布（平移/縮放/經緯網/比例尺/指北針）、圖層管理、繪圖與頂點
    編輯、屬性表、空間分析（緩衝/交集/空間連接/量測/最近城市/半徑人口
