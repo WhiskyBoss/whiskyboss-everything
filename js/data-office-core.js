@@ -1,6 +1,6 @@
 globalThis.KOS = globalThis.KOS || {};
 /*
- * Kavalan Everything — Office core（文件／簡報模型與轉換函式庫，純邏輯、無 DOM）
+ * WhiskyBoss Everything — Office core（文件／簡報模型與轉換函式庫，純邏輯、無 DOM）
  * 文件格式 kdoc v1、簡報格式 kslides v1。所有公開 API 掛在 KOS.data.office，
  * 可在瀏覽器以一般 <script> 載入，也可在 Node vm 中 headless 測試。
  */
@@ -3404,7 +3404,7 @@ globalThis.KOS = globalThis.KOS || {};
         return createSlides({
           title: '產品發表簡報', theme: 'midnight',
           slides: [
-            S('title', '全新登場：Kavalan Note', '讓筆記自己整理自己',
+            S('title', '全新登場：WhiskyBoss Note', '讓筆記自己整理自己',
               [], '', '開場先停頓三秒，讓觀眾看清楚產品名稱與標語。'),
             S('title-content', '我們遇到的問題', '', [
               '筆記散落在五個不同的 App 裡',

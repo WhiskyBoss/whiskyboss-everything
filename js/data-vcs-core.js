@@ -1,4 +1,4 @@
-/* Kavalan Everything — data-vcs-core.js
+/* WhiskyBoss Everything — data-vcs-core.js
  * 從零實作的 git-like 版本控制核心：內容定址物件庫（blob/tree/commit）、
  * 分支/標籤/HEAD、index 暫存區、工作樹、三方合併、blame、stash、
  * reset/revert/cherry-pick、遠端模擬（push/pull/clone）、gc/fsck、
@@ -13,7 +13,7 @@ globalThis.KOS = globalThis.KOS || {};
   var VERSION = '1.0.0';
   var FORMAT = 'kavalan-vcs';
   var DEFAULT_BRANCH = 'main';
-  var DEFAULT_AUTHOR = { name: 'Kavalan User', email: 'user@kavalan.local' };
+  var DEFAULT_AUTHOR = { name: 'WhiskyBoss User', email: 'user@kavalan.local' };
 
   /* ================================================================
    * 錯誤與通用工具

@@ -1,4 +1,4 @@
-/* Kavalan Everything — data-vcs-diff.js
+/* WhiskyBoss Everything — data-vcs-diff.js
  * 差異與合併函式庫 (diff / merge library) for the git-like VCS.
  * Plain script, zero dependencies, no DOM access: every function here is a
  * pure string/array transformation, so the whole file loads headlessly in

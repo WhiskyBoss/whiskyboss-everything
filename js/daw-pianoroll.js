@@ -1,4 +1,4 @@
-// Kavalan Studio — 鋼琴捲軸編輯引擎（純邏輯，無 DOM；繪製由 daw-ui.js 負責）
+// WhiskyBoss Studio — 鋼琴捲軸編輯引擎（純邏輯，無 DOM；繪製由 daw-ui.js 負責）
 // Note={id,pitch,start,length,velocity}，start/length 以拍（beat）為單位，pitch 為 MIDI 0..127。
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 KOS.daw = KOS.daw || {};

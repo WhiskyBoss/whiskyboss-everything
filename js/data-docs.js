@@ -1,5 +1,5 @@
 globalThis.KOS = globalThis.KOS || {};
-/* Kavalan Everything — 文件編輯器 (data-docs)
+/* WhiskyBoss Everything — 文件編輯器 (data-docs)
 區塊式文字處理器：每個區塊是一個 contenteditable，與文件模型的 runs 雙向同步。
 文件模型與序列化委由 KOS.data.office（createDoc / serializeDoc / deserializeDoc /
 docToHTML / docToMarkdown / docFromMarkdown / docStats / buildTOC / templates / docOps）；
@@ -109,7 +109,7 @@ success: { label: '完成', icon: '✅', bg: '#e0f2f1', border: '#00838f', fg: '
 
 var CODE_LANGS = [
 '純文字', 'JavaScript', 'TypeScript', 'Python', 'Java', 'C', 'C++', 'C#',
-'Go', 'Rust', 'HTML', 'CSS', 'SQL', 'Shell', 'JSON', 'Markdown', 'Kavalan Lang'
+'Go', 'Rust', 'HTML', 'CSS', 'SQL', 'Shell', 'JSON', 'Markdown', 'WhiskyBoss Lang'
 ];
 
 var EMOJI_SET = [
@@ -7209,7 +7209,7 @@ return (doc.blocks || []).map(blockPlainText).filter(function (t) { return t!== 
 
     function aboutDialog() {
       infoDialog('關於文件編輯器',
-        '📝 文件編輯器（Kavalan Everything）\n\n' +
+        '📝 文件編輯器（WhiskyBoss Everything）\n\n' +
         '區塊式文字處理器：標題、段落、清單、表格、圖片、提示框與程式碼區塊，' +
         '支援斜線指令、Markdown 快捷輸入、尋找取代、目錄側欄、頁首頁尾與頁面設定。\n\n' +
         '文件以 .kdoc 格式儲存在虛擬檔案系統 ' + DEFAULT_DIR + '，' +

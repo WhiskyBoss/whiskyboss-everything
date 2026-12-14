@@ -1,4 +1,4 @@
-// Kavalan Studio（DAW）匯出／匯入／離線渲染模組
+// WhiskyBoss Studio（DAW）匯出／匯入／離線渲染模組
 // MIDI（SMF 0/1 讀寫）、WAV（PCM/float 讀寫）、純 DSP 離線渲染、
 // 分軌（stems）、循環區間、ABC / MusicXML-lite / 和弦譜 / 專案報告。
 // 零外部相依；可在瀏覽器與 Node vm（headless）載入。
@@ -914,8 +914,8 @@ KOS.daw = KOS.daw || {};
   }
   function buildConductorEvents(project, ppq, opts) {
     var events = [];
-    events.push(textMeta(0, 0x03, str(project.name, 'Kavalan Studio')));
-    events.push(textMeta(0, 0x01, '由 Kavalan Studio 匯出（Kavalan Everything #1002）'));
+    events.push(textMeta(0, 0x03, str(project.name, 'WhiskyBoss Studio')));
+    events.push(textMeta(0, 0x01, '由 WhiskyBoss Studio 匯出（WhiskyBoss Everything #1002）'));
     var ts = timeSignatureOf(project);
     var denPow = Math.round(Math.log2(ts[1]));
     events.push(metaEvent(0, 0x58, [ts[0], denPow, 24, 8])); // 拍號
@@ -1739,7 +1739,7 @@ KOS.daw = KOS.daw || {};
   function downloadText(text, fileName, mime) {
     return downloadBytes(utf8Encode(text), fileName, mime || mimeForFileName(fileName));
   }
-  // 寫入 Kavalan OS 虛擬檔案系統（KOS.fs 介面可能有數種命名，逐一嘗試）
+  // 寫入 WhiskyBoss OS 虛擬檔案系統（KOS.fs 介面可能有數種命名，逐一嘗試）
   function saveToVFS(path, bytes) {
     var fs = KOS.fs;
     if (!fs) throw new Error('KOS.fs 不存在，無法寫入虛擬檔案系統');
@@ -3099,7 +3099,7 @@ KOS.daw = KOS.daw || {};
         stem.bytes = encodeWAV({
           left: rendered.left, right: rendered.right, sampleRate: rendered.sampleRate,
           bitDepth: opts.bitDepth, format: opts.format, mono: opts.mono,
-          metadata: { title: p.name + ' - ' + track.name, software: 'Kavalan Studio' }
+          metadata: { title: p.name + ' - ' + track.name, software: 'WhiskyBoss Studio' }
         });
       }
       stems.push(stem);
@@ -3141,8 +3141,8 @@ KOS.daw = KOS.daw || {};
       left: rendered.left, right: rendered.right, sampleRate: rendered.sampleRate,
       bitDepth: opts.bitDepth, format: opts.format, mono: opts.mono,
       loop: { start: 0, end: rendered.frames - 1 },
-      metadata: { title: str(project && project.name, 'Kavalan Studio') + '（循環區間）',
-        software: 'Kavalan Studio' }
+      metadata: { title: str(project && project.name, 'WhiskyBoss Studio') + '（循環區間）',
+        software: 'WhiskyBoss Studio' }
     });
   }
   // exportWAV(projectOrBuffer, opts)：給專案就先渲染，給緩衝就直接編碼
@@ -3162,8 +3162,8 @@ KOS.daw = KOS.daw || {};
       left: rendered.left, right: rendered.right, sampleRate: rendered.sampleRate,
       bitDepth: opts.bitDepth, format: opts.format, mono: opts.mono, dither: opts.dither,
       metadata: opts.metadata || {
-        title: str(projectOrBuffer && projectOrBuffer.name, 'Kavalan Studio'),
-        software: 'Kavalan Studio（Kavalan Everything #1002）'
+        title: str(projectOrBuffer && projectOrBuffer.name, 'WhiskyBoss Studio'),
+        software: 'WhiskyBoss Studio（WhiskyBoss Everything #1002）'
       }
     });
   }
@@ -3536,7 +3536,7 @@ var keyName = NOTE_NAMES[key.tonic] + (key.mode === 'minor'? 'min': 'maj');
 var lines = [
 'X:1',
 'T:' + p.name,
-'C:Kavalan Studio',
+'C:WhiskyBoss Studio',
 'M:' + ts[0] + '/' + ts[1],
 'L:1/8',
 'Q:1/4=' + Math.round(p.bpm),
@@ -3622,8 +3622,8 @@ out.push('<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwi
 '"http://www.musicxml.org/dtds/partwise.dtd">');
 out.push('<score-partwise version="3.1">');
 out.push(' <work><work-title>' + xmlEscape(p.name) + '</work-title></work>');
-out.push(' <identification><encoding><software>Kavalan Studio</software>' +
-'<encoding-description>MusicXML-lite 匯出（Kavalan Everything #1002）</encoding-description>' +
+out.push(' <identification><encoding><software>WhiskyBoss Studio</software>' +
+'<encoding-description>MusicXML-lite 匯出（WhiskyBoss Everything #1002）</encoding-description>' +
 '</encoding></identification>');
 out.push(' <part-list>');
 p.tracks.forEach(function (track, ti) {
@@ -4019,7 +4019,7 @@ check('離線渲染有限值', rendered.left.every(function (v) { return isFinit
 check('ABC 含調號列', exportABC(project).indexOf('K:') >= 0);
 check('MusicXML 含 score-partwise', exportMusicXML(project).indexOf('score-partwise') >= 0);
 check('和弦譜含小節', exportChordChart(project).indexOf('小節') >= 0);
-check('Base64 往返', base64ToText(textToBase64('Kavalan 測試')) === 'Kavalan 測試');
+check('Base64 往返', base64ToText(textToBase64('WhiskyBoss 測試')) === 'WhiskyBoss 測試');
 var passed = results.filter(function (r) { return r.ok;}).length;
 return { passed: passed, total: results.length, ok: passed === results.length, results: results};
 }

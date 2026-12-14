@@ -1,4 +1,4 @@
-/* Kavalan Everything — SQL 資料庫管理介面（data-sql）
+/* WhiskyBoss Everything — SQL 資料庫管理介面（data-sql）
    依賴（執行期，由其他 data 模組提供，缺失時顯示友善提示）：
      KOS.data.sql        { createDB, deserialize, query }
      db 實例方法          query / exec / tables / schema / indexes / serialize /
@@ -3720,7 +3720,7 @@ globalThis.KOS = globalThis.KOS || {};
           var out = exportContent(format, S.result.columns, sortedResultRows());
           promptDialog('儲存匯出檔案', '路徑',
             '~/Documents/' + base + '.' + out.ext,
-            '檔案會存進 Kavalan OS 的虛擬檔案系統，可在檔案總管開啟。',
+            '檔案會存進 WhiskyBoss OS 的虛擬檔案系統，可在檔案總管開啟。',
             function (path) {
               try {
                 fsWrite(path, out.text);
@@ -5008,7 +5008,7 @@ globalThis.KOS = globalThis.KOS || {};
       var deps = depsStatus();
       openModal('ℹ️ 關於 SQL 資料庫', function (api) {
         api.body.appendChild(el('p', '',
-          'Kavalan Everything 內建的 SQL 資料庫管理介面：結構瀏覽、' +
+          'WhiskyBoss Everything 內建的 SQL 資料庫管理介面：結構瀏覽、' +
           'ER 關係圖、查詢編輯器（語法高亮 / 自動完成 / 歷史）、' +
           '結果編輯、執行計畫、CSV 匯入匯出，以及虛擬檔案系統存讀。'));
         var list = el('div', 'data-code',

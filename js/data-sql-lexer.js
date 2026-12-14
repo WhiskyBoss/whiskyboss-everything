@@ -4,7 +4,7 @@ globalThis.KOS = globalThis.KOS || {};
   var KOS = globalThis.KOS;
   KOS.data = KOS.data || {};
 
-  /* Kavalan Everything — SQL 詞彙分析器（data 模組）
+  /* WhiskyBoss Everything — SQL 詞彙分析器（data 模組）
    * 純邏輯、零相依，可在瀏覽器與 Node 測試環境直接載入。
    * 主要 API：KOS.data.sqlLexer.tokenize / highlight / format / isKeyword。
    * 錯誤一律收集到 errors 陣列（zh-TW 訊息），不丟例外，讓編輯器

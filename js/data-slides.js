@@ -1,4 +1,4 @@
-/* Kavalan Everything — data-slides.js
+/* WhiskyBoss Everything — data-slides.js
    簡報編輯器 (presentation editor), app id: data-slides.
    Plain script, zero dependencies, inline styles only, zh-TW UI.
    Depends (defensively) on KOS.data.office for deck creation,

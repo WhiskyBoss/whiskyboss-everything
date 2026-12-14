@@ -1,4 +1,4 @@
-/* Kavalan Everything — SQL 遞迴下降解析器 (data-sql-parser.js)
+/* WhiskyBoss Everything — SQL 遞迴下降解析器 (data-sql-parser.js)
  * 零相依、純 script。優先使用 KOS.data.sqlLexer.tokenize，
  * 若詞法分析器尚未載入，內建精簡 fallback tokenizer 讓本檔可獨立測試。
  * AST 契約見 SPEC / 任務說明；額外欄位僅在對應語法出現時才附加，

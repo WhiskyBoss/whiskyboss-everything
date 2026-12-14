@@ -1,4 +1,4 @@
-// Kavalan Studio 鼓機：合成鼓聲部（純 DSP 渲染 + WebAudio 建構器）
+// WhiskyBoss Studio 鼓機：合成鼓聲部（純 DSP 渲染 + WebAudio 建構器）
 // 所有 render* 函式皆為純函式：輸入參數與取樣率，輸出 Float32Array（單聲道）。
 // 載入時不建立 AudioContext，可在 Node vm 中 headless 執行。
 var KOS = globalThis.KOS || (globalThis.KOS = {});
@@ -2680,7 +2680,7 @@ KOS.daw = KOS.daw || {};
       (micros >> 16) & 0xff, (micros >> 8) & 0xff, micros & 0xff);
     // Track name
     var nameBytes = [];
-    var name = clip.name || 'Kavalan Drums';
+    var name = clip.name || 'WhiskyBoss Drums';
     for (var i = 0; i < name.length; i++) {
       var code = name.charCodeAt(i);
       nameBytes.push(code < 128 ? code : 63);

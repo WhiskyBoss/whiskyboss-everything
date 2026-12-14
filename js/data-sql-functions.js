@@ -1,6 +1,6 @@
 globalThis.KOS = globalThis.KOS || {};
 /*
- * Kavalan Everything — SQL function library (data module).
+ * WhiskyBoss Everything — SQL function library (data module).
  *
  * Plain script, zero dependencies, no DOM. Exposes
  *   KOS.data.sqlFunctions = { scalar, aggregate, list }

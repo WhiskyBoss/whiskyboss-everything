@@ -1,4 +1,4 @@
-// Kavalan Studio — 效果器庫（純 DSP + WebAudio 雙路徑，零相依）
+// WhiskyBoss Studio — 效果器庫（純 DSP + WebAudio 雙路徑，零相依）
 // 每個效果：{type,name,PARAMS,defaultParams,createDSP,createNode}
 // DSP 為逐樣本 process(l,r)->[l,r]；WebAudio 路徑在無 ctx 時回傳 null。
 var KOS = globalThis.KOS || (globalThis.KOS = {});

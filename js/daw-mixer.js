@@ -1,4 +1,4 @@
-// Kavalan Studio — 混音器模型、DSP 混音與 WebAudio 圖形建構（零相依）
+// WhiskyBoss Studio — 混音器模型、DSP 混音與 WebAudio 圖形建構（零相依）
 // 軌道模型：{id,name,volume(0-1.5),pan,mute,solo,sends:{busId:amt},effects:[{type,params,bypass}]}
 // 匯流排：[{id,name,volume,pan,effects}]；主輸出：{volume,pan,effects}
 var KOS = globalThis.KOS || (globalThis.KOS = {});

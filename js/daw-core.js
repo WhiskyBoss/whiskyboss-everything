@@ -1,4 +1,4 @@
-/* Kavalan Studio — DAW 專案引擎 (daw-core)
+/* WhiskyBoss Studio — DAW 專案引擎 (daw-core)
  * 純邏輯核心：專案/軌道/片段/音符模型、編輯操作、速度圖、自動化、
  * 復原/重做、序列化、播放排程事件模型。零相依，可在 Node vm headless 執行。
  * 時間單位一律為浮點拍 (beats)；音高為 MIDI note number (0..127)。
@@ -3241,7 +3241,7 @@ KOS.daw = KOS.daw || {};
     }
     if (!isPlainObject(raw)) fail('專案資料無效');
     if (raw.app && raw.app !== PROJECT_APP) {
-      fail('這不是 Kavalan Studio 專案（app=' + raw.app + '）');
+      fail('這不是 WhiskyBoss Studio 專案（app=' + raw.app + '）');
     }
     var project = migrateProject(raw);
     var check = validateProject(project);

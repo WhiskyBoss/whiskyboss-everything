@@ -1,4 +1,4 @@
-// Kavalan Everything #1002 — civ-units.js
+// WhiskyBoss Everything #1002 — civ-units.js
 // 單位系統：生成／移動／戰鬥／晉升／平民行動／海空軍／升級／宗教／偉人／蠻族。
 // 純邏輯、headless（無 DOM），可在 Node vm 中以 stub KOS 載入測試。
 // 與其他 civ 模組以呼叫時參照（call-time refs）溝通：

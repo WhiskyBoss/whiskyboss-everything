@@ -1,4 +1,4 @@
-/* Kavalan Everything — data-vcs-ui.js
+/* WhiskyBoss Everything — data-vcs-ui.js
    版本控制（git-like VCS）圖形介面：工作區編輯、暫存、提交、分支、合併衝突
    處理、歷史圖（SVG lanes）、blame、stash、標籤、模擬遠端、VFS 同步與
    repo JSON 匯出／匯入。
@@ -520,7 +520,7 @@ globalThis.KOS = globalThis.KOS || {};
       stashStack: [],
       remote: null,         /* {name,url,branchesMap,commits} 模擬遠端（示意） */
       pendingMerge: null,   /* {from, base, conflicts:{path:{base,ours,theirs}}} */
-      authorName: 'Kavalan 使用者',
+      authorName: 'WhiskyBoss 使用者',
       authorEmail: 'user@kavalan.local'
     };
 
@@ -2107,7 +2107,7 @@ globalThis.KOS = globalThis.KOS || {};
       commitDetail: null,
       conflicts: null,         /* {from, files:{path:{...resolution}}} */
       author: {
-        name: str(savedSettings.authorName, 'Kavalan 使用者'),
+        name: str(savedSettings.authorName, 'WhiskyBoss 使用者'),
         email: str(savedSettings.authorEmail, 'user@kavalan.local')
       },
       remoteInfo: null,
@@ -3543,7 +3543,7 @@ globalThis.KOS = globalThis.KOS || {};
     /* ---------------- 操作：提交 / 暫存 / 檔案 ---------------- */
 
     function syncAuthorFromInputs() {
-      state.author.name = refs.authorName.value.trim() || 'Kavalan 使用者';
+      state.author.name = refs.authorName.value.trim() || 'WhiskyBoss 使用者';
       state.author.email = refs.authorEmail.value.trim() || 'user@kavalan.local';
       return state.author;
     }
@@ -4368,7 +4368,7 @@ globalThis.KOS = globalThis.KOS || {};
 
     function helpFlow() {
       infoModal('🌿 版本控制 — 使用說明',
-        '<p>這是 Kavalan Everything 的 git-like 版本控制介面。' +
+        '<p>這是 WhiskyBoss Everything 的 git-like 版本控制介面。' +
         '示範儲存庫與模擬遠端皆為<b>示意資料</b>，不會連線到真實伺服器。</p>' +
         '<h4>基本流程</h4><ol>' +
         '<li>在左側檔案樹選擇檔案，於編輯器修改後按 Ctrl+S 儲存到工作區</li>' +

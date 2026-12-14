@@ -1,5 +1,5 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
-/* Kavalan 文明 UI (site #1002, civ module) — full 4X game interface:
+/* WhiskyBoss 文明 UI (site #1002, civ module) — full 4X game interface:
    setup screen, hex map canvas + minimap, unit/city panels, tech & civics
    trees, government/policies, diplomacy & deals, city-states, religion,
    great people, wonders/eras, victory, demographics graphs, advisor,
@@ -2184,7 +2184,7 @@ function renderSetup(st) {
   clear(st.root);
   var wrap = el('div', 'kciv-setup');
   var inner = el('div', 'kciv-setup-inner');
-  add(inner, el('h1', 'kciv-title', '🏰 Kavalan 文明'));
+  add(inner, el('h1', 'kciv-title', '🏰 WhiskyBoss 文明'));
   add(inner, el('p', 'kciv-subtitle',
     '從遠古時代的拓荒者，到星際殖民的領袖 — 建立經得起時間考驗的帝國。'));
   var cols = el('div', 'kciv-setup-cols');
@@ -2350,7 +2350,7 @@ function startNewGame(st, setup) {
   if (!game) { toast(st, '建立遊戲失敗'); return; }
   enterGame(st, game, opts);
   pushNotification(st, '文明誕生', '你的拓荒者已就緒，建立第一座城市吧！', 'info');
-  notify('Kavalan 文明', '新遊戲開始：' + playerName(human(st)));
+  notify('WhiskyBoss 文明', '新遊戲開始：' + playerName(human(st)));
 }
 function enterGame(st, game, opts) {
   st.game = game;
@@ -5420,7 +5420,7 @@ function declareWarAction(st, other, kind) {
     setRelationWar(st, player, other, true);
   }
   pushNotification(st, '戰爭爆發', '你向' + playerName(other) + '宣戰了！', 'war');
-  notify('Kavalan 文明', '戰爭爆發：對' + playerName(other) + '宣戰');
+  notify('WhiskyBoss 文明', '戰爭爆發：對' + playerName(other) + '宣戰');
   refreshAll(st);
   renderPanel(st);
 }
@@ -6079,7 +6079,7 @@ function foundReligionAction(st, draft) {
     if (capital) capital.majorityReligion = draft.name;
   }
   pushNotification(st, '宗教創立', '「' + draft.name + '」在你的文明誕生了！', 'religion');
-  notify('Kavalan 文明', '宗教創立：' + draft.name);
+  notify('WhiskyBoss 文明', '宗教創立：' + draft.name);
   refreshAll(st);
   if (st.panel === 'religion') renderPanel(st);
 }
@@ -7015,7 +7015,7 @@ function renderHelpPanel(st, body) {
     var meta = VICTORY_META[kind];
     add(body, kvRow(meta.icon + ' ' + meta.label, meta.desc));
   });
-  add(body, note('Kavalan 文明為 Kavalan Everything（#1002）的 4X 模組。' +
+  add(body, note('WhiskyBoss 文明為 WhiskyBoss Everything（#1002）的 4X 模組。' +
     '所有數值與歷史人物僅供娛樂模擬（示意）。'));
 }
 registerPanel('help', '？說明', renderHelpPanel);
@@ -7287,7 +7287,7 @@ function endGame(st, winnerId, reason) {
       add(body, row);
     }
   });
-  notify('Kavalan 文明', isVictory ? '🏆 勝利！' : '遊戲結束');
+  notify('WhiskyBoss 文明', isVictory ? '🏆 勝利！' : '遊戲結束');
 }
 function checkGameEnd(st) {
   if (!st.game || !st.game.winner) return false;
@@ -8253,7 +8253,7 @@ civ.ui = {
 if (typeof document !== 'undefined' && KOS.registerApp) {
   KOS.registerApp({
     id: 'civ',
-    name: 'Kavalan 文明',
+    name: 'WhiskyBoss 文明',
     icon: '🏰',
     category: '遊戲',
     width: 1280,
