@@ -1,4 +1,4 @@
-/* Kavalan Everything — browser-paint.js
+/* WhiskyBoss Everything — browser-paint.js
  * 迷你瀏覽器引擎的繪製層（paint）：display list 建構、canvas 執行、
  * 漸層／陰影／邊框／表單控制項／取代元素、命中測試與開發者工具覆蓋層。
  *

@@ -1,4 +1,4 @@
-/* Kavalan Everything #1002 — 文明模組：科技／市政／政府政策／文化觀光／偉人／時代
+/* WhiskyBoss Everything #1002 — 文明模組：科技／市政／政府政策／文化觀光／偉人／時代
  * Headless 純邏輯。資料優先讀 civ.TECHS/CIVICS/GOVERNMENTS/POLICIES/GREAT_PEOPLE
  * （呼叫時即時查詢，其他檔案晚載入亦可）；缺席時用本檔內建精簡樹。
  * 約定：game{turn,players,cities,units,log,settings,greatPeople}

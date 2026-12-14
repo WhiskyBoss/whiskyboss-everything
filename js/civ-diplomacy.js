@@ -1,4 +1,4 @@
-// Kavalan Everything #1002 — civ 外交模組（關係／議程／戰爭和平／交易／城邦／蠻族／世界議會）
+// WhiskyBoss Everything #1002 — civ 外交模組（關係／議程／戰爭和平／交易／城邦／蠻族／世界議會）
 // Headless 純邏輯：不碰 DOM。跨模組資料（civ.CIVS、civ.citiesOf、civ.armyStrength）一律呼叫時查閱並防護。
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 (function () {

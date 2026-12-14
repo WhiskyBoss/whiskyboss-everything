@@ -1,4 +1,4 @@
-// civ-ai.js — Kavalan Everything #1002 文明模組：AI 對手、城邦與蠻族
+// civ-ai.js — WhiskyBoss Everything #1002 文明模組：AI 對手、城邦與蠻族
 // 純邏輯、headless；所有跨模組 API 皆於呼叫時以 typeof 守衛解析，缺失時降級不崩潰。
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 (function () {

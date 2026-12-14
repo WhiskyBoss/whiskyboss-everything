@@ -1,7 +1,7 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 
 /*
- * Kavalan City — simulation core (pure logic, no DOM / localStorage).
+ * WhiskyBoss City — simulation core (pure logic, no DOM / localStorage).
  *
  * Model notes (all values are a teaching model, labelled 示意 in the UI):
  *  - One tick = one month. Year starts at 2026, month 0 = 2026 年 1 月.
@@ -1983,7 +1983,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       throw new Error('城市存檔損毀：內容不是物件。');
     }
     if (data.app !== 'kavalan-city') {
-      throw new Error('這不是 Kavalan City 存檔（app 欄位不符）。');
+      throw new Error('這不是 WhiskyBoss City 存檔（app 欄位不符）。');
     }
     if (data.version !== 1) {
       throw new Error('不支援的城市存檔版本：' + data.version);
@@ -2068,7 +2068,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
   /* ---------------------------------------------------- budget sheet */
 
-  /* Export the current monthly budget as a Kavalan Sheet (.sheet) JSON
+  /* Export the current monthly budget as a WhiskyBoss Sheet (.sheet) JSON
    * string. Line items are numeric raw values; totals are live formulas
    * so the spreadsheet recomputes them. */
   function budgetSheet(city) {

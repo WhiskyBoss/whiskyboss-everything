@@ -1,4 +1,4 @@
-/* Kavalan Everything #1002 — civ-city.js
+/* WhiskyBoss Everything #1002 — civ-city.js
  * 文明模組：城市建立、成長、產出、生產、邊界、攻防、忠誠、貿易、總督、偉人。
  * Headless 純邏輯：不碰 DOM。資料表（BUILDINGS/DISTRICTS/WONDERS/UNITS/TECHS…）
  * 一律在呼叫當下讀取 civ.*，缺席時使用本檔內建的後備資料，讓本檔可獨立測試。
@@ -413,7 +413,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
   };
 
   var FALLBACK_CITY_NAMES = [
-    ' Kavalan', '臺北', '臺中', '臺南', '高雄', '基隆', '新竹', '嘉義', '桃園',
+    ' WhiskyBoss', '臺北', '臺中', '臺南', '高雄', '基隆', '新竹', '嘉義', '桃園',
     '新北', '宜蘭', '花蓮', '臺東', '屏東', '南投', '彰化', '雲林', '苗栗',
     '澎湖', '金門', '馬祖', '淡水', '板橋', '中壢', '豐原', '斗六', '員林',
     '鳳山', '左營', '岡山', '旗山', '美濃', '恆春', '礁溪', '羅東', '蘇澳',

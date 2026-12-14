@@ -1,5 +1,5 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
-/* Kavalan City — 程序化 canvas 渲染器（地形、道路、建築、覆蓋圖層、小地圖）。
+/* WhiskyBoss City — 程序化 canvas 渲染器（地形、道路、建築、覆蓋圖層、小地圖）。
    純繪圖、無圖片素材；所有變化皆由座標雜湊決定，逐幀穩定不閃爍。 */
 (function () {
   'use strict';

@@ -1,4 +1,4 @@
-// Kavalan Everything #1002 — civ 模組資料層（civ-data.js）
+// WhiskyBoss Everything #1002 — civ 模組資料層（civ-data.js）
 // 內容表（時代/地形/資源/科技/市政/單位/建築/區域/奇觀/政體/政策/文明/
 // 城邦/宗教/偉人/晉升/自然奇觀/難度/地圖/勝利）與查詢、成本、產出、驗證邏輯。
 // 純邏輯、無 DOM 依賴，可在 Node vm 以 stub KOS={} 載入；跨模組引用僅在呼叫時經 civ.*。

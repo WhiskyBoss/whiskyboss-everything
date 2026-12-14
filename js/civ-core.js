@@ -1,4 +1,4 @@
-/* Kavalan Everything #1002 — civ 模組核心引擎 (civ-core.js)
+/* WhiskyBoss Everything #1002 — civ 模組核心引擎 (civ-core.js)
  * 4X 大戰略：遊戲建立、回合引擎、經濟、計分、勝利、顧問、人口統計、存讀檔。
  * Headless 可載入（無 DOM）；其他 civ 子模組（data/map/city/units/tech/
  * diplomacy/religion/ai）皆於呼叫時以 typeof 守衛存取，缺席時以內建
@@ -2226,7 +2226,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     /* 相鄰起始文明視為已相遇 */
     civ.updateMeetings(game);
     civ.log(game, 'welcome',
-      '歡迎來到 Kavalan 文明（示意模擬）。你領導' + human.name +
+      '歡迎來到 WhiskyBoss 文明（示意模擬）。你領導' + human.name +
       '（' + human.leaderName + '），於' + civ.formatYear(game.year) +
       '在未知大陸展開拓荒。', human.id);
     civ.log(game, 'welcome',
@@ -5180,7 +5180,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     if (!game) return '（無遊戲資料）';
     var lines = [];
     var human = civ.humanPlayer(game);
-    lines.push('=== Kavalan 文明 — 遊戲摘要（示意模擬） ===');
+    lines.push('=== WhiskyBoss 文明 — 遊戲摘要（示意模擬） ===');
     lines.push('回合：第 ' + game.turn + ' 回合（' + civ.formatYear(game.year) +
       '，' + civ.eraName(game.eraIndex) + '）');
     lines.push('地圖：' + civ.mapSizeDef(game.settings.mapSize).name + ' ' +

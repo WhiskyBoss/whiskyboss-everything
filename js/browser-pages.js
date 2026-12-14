@@ -1,5 +1,5 @@
-/* Kavalan Everything — browser-pages.js
- * 「Kavalan Web」虛構語料庫：迷你瀏覽器引擎的示範網站群。
+/* WhiskyBoss Everything — browser-pages.js
+ * 「WhiskyBoss Web」虛構語料庫：迷你瀏覽器引擎的示範網站群。
  *
  * 設計目標：
  *  - 純 script、無模組、無外部相依，ES2019，可在 Node vm 中 headless 載入。
@@ -393,7 +393,7 @@ globalThis.KOS = globalThis.KOS || {};
   // 語料庫的「現在」：新聞相對時間、天氣預報起點都以此為準，
   // 讓示意資料 deterministic，不隨真實日期漂移。
   var CORPUS_NOW = '2026-12-15 09:30';
-  var SITE_NAME = 'Kavalan Web';
+  var SITE_NAME = 'WhiskyBoss Web';
   var SITE_TAGLINE = '迷你瀏覽器引擎的示範網路 — 全部頁面皆為虛構示意內容';
 
   var NAV = [
@@ -410,12 +410,12 @@ globalThis.KOS = globalThis.KOS || {};
   ];
 
   var SHORTCUTS = [
-    { path: 'news', title: 'Kavalan 新聞', icon: '📰', desc: '示意頭條與專題報導', color: '#b91c1c' },
-    { path: 'wiki', title: 'Kavalan 維基', icon: '📚', desc: '威士忌、台灣、火車…', color: '#1d4ed8' },
-    { path: 'shop', title: 'Kavalan 商店', icon: '🛒', desc: '購物車存在 localStorage', color: '#047857' },
-    { path: 'forum', title: 'Kavalan 論壇', icon: '💬', desc: '回文即時上牆', color: '#7c3aed' },
+    { path: 'news', title: 'WhiskyBoss 新聞', icon: '📰', desc: '示意頭條與專題報導', color: '#b91c1c' },
+    { path: 'wiki', title: 'WhiskyBoss 維基', icon: '📚', desc: '威士忌、台灣、火車…', color: '#1d4ed8' },
+    { path: 'shop', title: 'WhiskyBoss 商店', icon: '🛒', desc: '購物車存在 localStorage', color: '#047857' },
+    { path: 'forum', title: 'WhiskyBoss 論壇', icon: '💬', desc: '回文即時上牆', color: '#7c3aed' },
     { path: 'weather', title: '天氣預報', icon: '🌤️', desc: '七日預報（示意）', color: '#0369a1' },
-    { path: 'mail', title: 'Kavalan 信箱', icon: '✉️', desc: '假收件匣，點開閱讀', color: '#b45309' },
+    { path: 'mail', title: 'WhiskyBoss 信箱', icon: '✉️', desc: '假收件匣，點開閱讀', color: '#b45309' },
     { path: 'games', title: '小遊戲', icon: '🎮', desc: '猜數字、翻牌、反應', color: '#be185d' },
     { path: 'docs', title: '引擎文件', icon: '📖', desc: 'HTML/CSS/JS 支援表', color: '#334155' },
     { path: 'search', title: '站內搜尋', icon: '🔎', desc: '全文索引即時排名', color: '#0f766e' },
@@ -440,7 +440,7 @@ globalThis.KOS = globalThis.KOS || {};
       summary: '一支小團隊把 HTML 解析、CSS 排版與 JavaScript 直譯器全部塞進單一網頁，' +
         '宣稱「瀏覽器裡面再跑一個瀏覽器」不是笑話，而是教學工具。',
       body: [
-        '這套被暱稱為「Kavalan Web」的示範網路，全部頁面都由自製引擎渲染：HTML 先被切成 token、建樹，CSS 經過 cascade 計算後排版，最後由一個 JavaScript 子集直譯器執行頁面腳本。開發者表示，目的不是取代主流瀏覽器，而是讓學生能一步步看見每個階段發生了什麼事。',
+        '這套被暱稱為「WhiskyBoss Web」的示範網路，全部頁面都由自製引擎渲染：HTML 先被切成 token、建樹，CSS 經過 cascade 計算後排版，最後由一個 JavaScript 子集直譯器執行頁面腳本。開發者表示，目的不是取代主流瀏覽器，而是讓學生能一步步看見每個階段發生了什麼事。',
         '與真實瀏覽器不同，這個引擎刻意只支援 block、inline、flex 與 table 版面，以及常用的顏色、間距、邊框與字體屬性。少了 grid 與複雜動畫，排版演算法變得可以在一堂課內講完，學生也能自己動手改一行 CSS，立刻在畫面上看到差異。',
         '值得注意的是，站內所有新聞、商品與天氣皆為虛構示意資料，網址使用 kavalan:// 協定，與真實網際網路完全隔離。團隊強調，這種「假網路」反而適合教學：沒有廣告、沒有追蹤、沒有不可預測的外部請求，每一次載入都 deterministic。',
         '下一步計畫包括更完整的表單驗證、開發者工具的 DOM 樹檢視，以及讓頁面腳本能透過 fetch 讀取站內的 JSON 資源。團隊笑說，等到有人在這個瀏覽器裡再寫一個瀏覽器，他們就正式退休。'
@@ -679,7 +679,7 @@ globalThis.KOS = globalThis.KOS || {};
         '經編譯或直譯後在機器上執行。',
       infobox: [
         ['組成', '語法、語意、型別系統'], ['執行方式', '編譯、直譯、即時編譯'],
-        ['範例', 'JavaScript、Python、C、Kavalan Lang（示意）']
+        ['範例', 'JavaScript、Python、C、WhiskyBoss Lang（示意）']
       ],
       sections: [
         { h: '概念', paras: [
@@ -703,7 +703,7 @@ globalThis.KOS = globalThis.KOS || {};
         '使用者介面等抽象，讓應用程式不必直接面對硬體細節。',
       infobox: [
         ['核心職責', '排程、記憶體、檔案、裝置'], ['介面', '圖形介面、命令列'],
-        ['範例', 'Linux、Windows、macOS、Kavalan OS（示意）']
+        ['範例', 'Linux、Windows、macOS、WhiskyBoss OS（示意）']
       ],
       sections: [
         { h: '核心功能', paras: [
@@ -712,7 +712,7 @@ globalThis.KOS = globalThis.KOS || {};
         ] },
         { h: '使用者介面', paras: [
           '圖形介面以視窗、圖示與指標降低學習門檻；命令列以文字管線組合小工具，自動化能力強。成熟的系統通常兩者兼備。',
-          '在瀏覽器裡模擬的作業系統（例如本專案的 Kavalan OS）用 localStorage 保存虛擬檔案，用 DOM 畫視窗，是理解系統概念的玩具模型。'
+          '在瀏覽器裡模擬的作業系統（例如本專案的 WhiskyBoss OS）用 localStorage 保存虛擬檔案，用 DOM 畫視窗，是理解系統概念的玩具模型。'
         ] },
         { h: '歷史', paras: [
           '從批次處理、分時系統到個人電腦與行動裝置，作業系統的演進史就是計算普及史。每一次介面革命，都讓更多人能使用電腦。'
@@ -840,7 +840,7 @@ globalThis.KOS = globalThis.KOS || {};
   var SHOP_CATEGORIES = ['文具', '生活', '電子', '書籍', '戶外'];
 
   var PRODUCTS = [
-    { id: 1, name: 'Kavalan 筆記本 A5', icon: '📓', category: '文具', price: 180, oldPrice: 240,
+    { id: 1, name: 'WhiskyBoss 筆記本 A5', icon: '📓', category: '文具', price: 180, oldPrice: 240,
       rating: 4.8, reviews: 132, stock: 42, tags: ['筆記', '紙'],
       desc: '一百六十頁點陣內頁，攤平好寫，封面是霧面深藍。適合會議紀錄與草圖。',
       specs: [['尺寸', 'A5'], ['頁數', '160'], ['內頁', '點陣']] },
@@ -958,7 +958,7 @@ globalThis.KOS = globalThis.KOS || {};
         { author: '阿哲', date: '2026-12-15 08:02', text: 'JS 直譯器的閉包與 this 綁定最燒腦，寫完才懂為什麼大家說 JS 怪。' },
         { author: '小葵', date: '2026-12-15 08:40', text: '感謝分享！看來每段都有人覺得最難，這正是做教學引擎的價值。' }
       ] },
-    { id: 2, board: 'tech', title: 'Kavalan Lang 寫遞迴會爆堆疊嗎？', author: '阿哲', date: '2026-12-13 15:44',
+    { id: 2, board: 'tech', title: 'WhiskyBoss Lang 寫遞迴會爆堆疊嗎？', author: '阿哲', date: '2026-12-13 15:44',
       views: 391, pinned: false, posts: [
         { author: '阿哲', date: '2026-12-13 15:44', text: '試了 fib(25) 沒事，fib(30) 開始慢。這是直譯器的正常現象嗎？' },
         { author: '小葵', date: '2026-12-13 16:02', text: '正常。位元組碼 VM 沒有 JIT，遞迴深度有上限，寫迭代版會快很多。' },
@@ -1015,12 +1015,12 @@ globalThis.KOS = globalThis.KOS || {};
    * ================================================================ */
 
   var MAILS = [
-    { id: 1, from: 'Kavalan Web 團隊', addr: 'team@kavalan', date: '2026-12-15 08:00',
-      subject: '歡迎來到 Kavalan Web！', folder: 'inbox', unread: true, starred: true,
-      body: ['你好，歡迎使用 Kavalan Web 示範網路。',
+    { id: 1, from: 'WhiskyBoss Web 團隊', addr: 'team@kavalan', date: '2026-12-15 08:00',
+      subject: '歡迎來到 WhiskyBoss Web！', folder: 'inbox', unread: true, starred: true,
+      body: ['你好，歡迎使用 WhiskyBoss Web 示範網路。',
         '這裡的新聞、商店、天氣與信件全部是虛構示意資料，網址以 kavalan:// 開頭，與真實網際網路隔離。你可以放心點擊每個連結，試試搜尋、購物車、論壇回文與小遊戲。',
         '若想了解引擎支援哪些 HTML/CSS/JS，請前往 kavalan://docs。祝探索愉快！'] },
-    { id: 2, from: 'Kavalan 商店', addr: 'shop@kavalan', date: '2026-12-14 19:32',
+    { id: 2, from: 'WhiskyBoss 商店', addr: 'shop@kavalan', date: '2026-12-14 19:32',
       subject: '你的購物車裡有商品在等你（示意）', folder: 'inbox', unread: true, starred: false,
       body: ['提醒你：購物車內容保存在這台裝置的 localStorage。',
         '本站為示意商店，不販售真實商品、不收取任何款項。結帳頁的表單僅供練習輸入驗證。'] },
@@ -1175,7 +1175,7 @@ globalThis.KOS = globalThis.KOS || {};
   ];
 
   var HELP_FAQ = [
-    { q: 'Kavalan Web 是真的網路嗎？',
+    { q: 'WhiskyBoss Web 是真的網路嗎？',
       a: '不是。所有頁面都是本機語料庫的虛構示意內容，以 kavalan:// 協定載入，不連外、不追蹤。新聞、商品、天氣、信件皆為示意。' },
     { q: '為什麼有些 CSS 沒有效果？',
       a: '引擎只支援子集：flex 與 table 版面、常用顏色與間距。grid、transform、canvas 不支援，詳見 kavalan://docs 的支援表。' },
@@ -1311,7 +1311,7 @@ globalThis.KOS = globalThis.KOS || {};
       '<div class="header-inner">' +
         '<a class="brand" href="kavalan://home">🌐 ' + SITE_NAME + '</a>' +
         '<form class="header-search" action="kavalan://search" method="get">' +
-          '<input type="text" name="q" placeholder="搜尋 Kavalan Web…" aria-label="站內搜尋">' +
+          '<input type="text" name="q" placeholder="搜尋 WhiskyBoss Web…" aria-label="站內搜尋">' +
           '<button type="submit">搜尋</button>' +
         '</form>' +
         '<a class="cart-link" href="kavalan://shop/cart">🛒 購物車 <span id="cart-count" class="badge">0</span></a>' +
@@ -1334,7 +1334,7 @@ globalThis.KOS = globalThis.KOS || {};
         '</p>' +
         '<p class="disclaimer">本站所有新聞、商品、天氣、信件與討論皆為虛構示意內容，' +
           '不構成醫療、財務或投資建議。涉及酒類內容：未滿十八歲禁止飲酒。</p>' +
-        '<p class="copyright">© 2026 Kavalan Web（示意）· 語料庫時間 ' + CORPUS_NOW + '</p>' +
+        '<p class="copyright">© 2026 WhiskyBoss Web（示意）· 語料庫時間 ' + CORPUS_NOW + '</p>' +
       '</div>' +
     '</footer>';
   }
@@ -1511,7 +1511,7 @@ globalThis.KOS = globalThis.KOS || {};
    * ================================================================ */
 
   var SITE_CSS = [
-    '/* Kavalan Web 共用樣式（示意站台） */',
+    '/* WhiskyBoss Web 共用樣式（示意站台） */',
     '* { box-sizing: border-box; }',
     'body { margin: 0; font-family: sans-serif; color: #1f2937; background: #f3f4f6; line-height: 1.6; }',
     'a { color: #1d4ed8; text-decoration: none; }',
@@ -1669,7 +1669,7 @@ globalThis.KOS = globalThis.KOS || {};
    * ================================================================ */
 
   var SITE_JS = [
-    '/* Kavalan Web 共用腳本（示意站台） */',
+    '/* WhiskyBoss Web 共用腳本（示意站台） */',
     '(function () {',
     '  var CART_KEY = "kavalan-cart";',
     '  var PREF_KEY = "kavalan-prefs";',
@@ -1784,7 +1784,7 @@ globalThis.KOS = globalThis.KOS || {};
   ].join('\n');
 
   var ROBOTS_TXT = [
-    '# Kavalan Web robots.txt（示意）',
+    '# WhiskyBoss Web robots.txt（示意）',
     'User-agent: *',
     'Allow: kavalan://home',
     'Allow: kavalan://news',
@@ -2019,7 +2019,7 @@ globalThis.KOS = globalThis.KOS || {};
     }).join('');
 
     var body = crumbs([['首頁', 'home'], ['新聞', null]]) +
-      '<h1>📰 Kavalan 新聞</h1>' +
+      '<h1>📰 WhiskyBoss 新聞</h1>' +
       '<p class="lead">虛構示意新聞，練習列表、分類與分頁。共 ' + NEWS.length + ' 篇。</p>' +
       categoryTabs(NEWS_CATEGORIES, cat, 'news', 'category') +
       '<div class="columns"><div class="col-main">' +
@@ -2098,7 +2098,7 @@ globalThis.KOS = globalThis.KOS || {};
     }).join('');
 
     var body = crumbs([['首頁', 'home'], ['維基', null]]) +
-      '<h1>📚 Kavalan 維基</h1>' +
+      '<h1>📚 WhiskyBoss 維基</h1>' +
       '<p class="lead">示意百科全書：' + WIKI.length +
         ' 個條目，含資訊框、目錄錨點與交叉連結。</p>' +
       '<section class="panel"><h2>🌟 特色條目：' + featured.icon + ' ' +
@@ -2148,7 +2148,7 @@ globalThis.KOS = globalThis.KOS || {};
     var body = crumbs([['首頁', 'home'], ['維基', 'wiki'], [w.title, null]]) +
       '<article class="panel">' +
         '<h1>' + w.icon + ' ' + esc(w.title) + '</h1>' +
-        '<p class="card-meta">Kavalan 維基示意條目 · 關鍵字：' +
+        '<p class="card-meta">WhiskyBoss 維基示意條目 · 關鍵字：' +
           tagChips(w.keywords) + '</p>' +
         infobox +
         '<p class="lead">' + esc(w.summary) + '</p>' +
@@ -2316,7 +2316,7 @@ globalThis.KOS = globalThis.KOS || {};
     var onSale = PRODUCTS.filter(function (p) { return p.oldPrice > p.price; });
 
     var body = crumbs([['首頁', 'home'], ['商店', null]]) +
-      '<h1>🛒 Kavalan 商店</h1>' +
+      '<h1>🛒 WhiskyBoss 商店</h1>' +
       '<p class="lead">虛構示意商店：' + PRODUCTS.length +
         ' 件商品、' + onSale.length + ' 件特價中。不販售真實商品、不收取款項。</p>' +
       '<div class="toolbar">' +
@@ -2594,7 +2594,7 @@ globalThis.KOS = globalThis.KOS || {};
 
     var recent = threadsByBoard(null).slice(0, 8);
     var body = crumbs([['首頁', 'home'], ['論壇', null]]) +
-      '<h1>💬 Kavalan 論壇</h1>' +
+      '<h1>💬 WhiskyBoss 論壇</h1>' +
       '<p class="lead">示意討論區：回文會存在 localStorage，重新整理不會消失。</p>' +
       '<h2>看板</h2>' + boardCards +
       '<h2>最新主題</h2>' +
@@ -2873,7 +2873,7 @@ globalThis.KOS = globalThis.KOS || {};
     }).join('') + '</div>';
 
     var body = crumbs([['首頁', 'home'], ['信箱', null]]) +
-      '<h1>✉️ Kavalan 信箱</h1>' +
+      '<h1>✉️ WhiskyBoss 信箱</h1>' +
       '<p class="lead">虛構示意信箱：點信件在右側閱讀，已讀與星號存在 localStorage。</p>' +
       folderTabs +
       '<div class="toolbar"><label>搜尋信件 ' +
@@ -2918,7 +2918,7 @@ globalThis.KOS = globalThis.KOS || {};
     var j = supportSummary(DOC_JS_FEATURES);
     var body = crumbs([['首頁', 'home'], ['文件', null]]) +
       '<h1>📖 迷你瀏覽器引擎文件</h1>' +
-      '<p class="lead">本引擎渲染 Kavalan Web 的全部頁面。範圍刻意縮小，' +
+      '<p class="lead">本引擎渲染 WhiskyBoss Web 的全部頁面。範圍刻意縮小，' +
         '讓解析、cascade、排版與直譯的原理一目了然。</p>' +
       docsNav('docs') +
       '<h2>渲染管線</h2>' +
@@ -3403,8 +3403,8 @@ globalThis.KOS = globalThis.KOS || {};
   function aboutPage() {
     var stats = corpusStats();
     var body = crumbs([['首頁', 'home'], ['關於', null]]) +
-      '<h1>ℹ️ 關於 Kavalan Web</h1>' +
-      '<p class="lead">Kavalan Web 是 Kavalan Everything 迷你瀏覽器引擎的示範語料庫：' +
+      '<h1>ℹ️ 關於 WhiskyBoss Web</h1>' +
+      '<p class="lead">WhiskyBoss Web 是 WhiskyBoss Everything 迷你瀏覽器引擎的示範語料庫：' +
         '一組互相連結的虛構網站，用來練習與展示 HTML 解析、CSS 排版與 JS 直譯。</p>' +
       '<h2>語料庫統計</h2><div class="stat-row">' +
         '<div class="stat"><div class="s-num">' + stats.news + '</div>新聞</div>' +
@@ -3448,7 +3448,7 @@ globalThis.KOS = globalThis.KOS || {};
 
     var body = crumbs([['首頁', 'home'], ['說明', null]]) +
       '<h1>❓ 使用說明</h1>' +
-      '<p class="lead">第一次來 Kavalan Web？這頁帶你快速上手。</p>' +
+      '<p class="lead">第一次來 WhiskyBoss Web？這頁帶你快速上手。</p>' +
       '<h2>網址怎麼寫</h2>' +
       '<table class="data-table"><thead><tr><th>你輸入</th><th>會到哪裡</th></tr></thead><tbody>' +
         '<tr><td><code>kavalan://home</code></td><td>首頁（入口）</td></tr>' +
@@ -3624,16 +3624,16 @@ globalThis.KOS = globalThis.KOS || {};
       });
     }
 
-    add('kavalan://home', 'Kavalan Web 首頁', '🏠', '入口',
+    add('kavalan://home', 'WhiskyBoss Web 首頁', '🏠', '入口',
       ['首頁', '入口', 'portal'], SITE_TAGLINE + ' 新聞 維基 商店 論壇 天氣 信箱 遊戲');
-    add('kavalan://news', 'Kavalan 新聞', '📰', '新聞',
+    add('kavalan://news', 'WhiskyBoss 新聞', '📰', '新聞',
       ['新聞', '頭條'], NEWS.map(function (n) { return n.title; }).join(' '));
     NEWS.forEach(function (n) {
       add('kavalan://news/article/' + n.id, n.title, n.icon, '新聞',
         n.tags.concat([n.category, n.author]),
         n.summary + ' ' + n.body.join(' '));
     });
-    add('kavalan://wiki', 'Kavalan 維基', '📚', '維基',
+    add('kavalan://wiki', 'WhiskyBoss 維基', '📚', '維基',
       ['維基', '百科'], WIKI.map(function (w) { return w.title; }).join(' '));
     WIKI.forEach(function (w) {
       add('kavalan://wiki/article/' + w.slug, w.title, w.icon, '維基',
@@ -3642,14 +3642,14 @@ globalThis.KOS = globalThis.KOS || {};
           return s.h + ' ' + s.paras.join(' ');
         }).join(' '));
     });
-    add('kavalan://shop', 'Kavalan 商店', '🛒', '商店',
+    add('kavalan://shop', 'WhiskyBoss 商店', '🛒', '商店',
       ['商店', '購物'], PRODUCTS.map(function (p) { return p.name; }).join(' '));
     PRODUCTS.forEach(function (p) {
       add('kavalan://shop/product/' + p.id, p.name, p.icon, '商店',
         p.tags.concat([p.category]),
         p.desc + ' ' + p.specs.map(function (kv) { return kv.join(' '); }).join(' '));
     });
-    add('kavalan://forum', 'Kavalan 論壇', '💬', '論壇',
+    add('kavalan://forum', 'WhiskyBoss 論壇', '💬', '論壇',
       ['論壇', '討論'], FORUM_BOARDS.map(function (b) { return b.name; }).join(' '));
     FORUM_THREADS.forEach(function (t) {
       var board = boardById(t.board);
@@ -3664,7 +3664,7 @@ globalThis.KOS = globalThis.KOS || {};
       add('kavalan://weather?city=' + c.id, c.name + '天氣', '🌤️', '天氣',
         ['天氣', c.name], c.desc + ' 七日預報 降雨機率');
     });
-    add('kavalan://mail', 'Kavalan 信箱', '✉️', '信箱',
+    add('kavalan://mail', 'WhiskyBoss 信箱', '✉️', '信箱',
       ['信箱', '郵件', '收件匣'], '示意信箱 收件匣 已寄出 垃圾信');
     add('kavalan://games', '小遊戲', '🎮', '遊戲',
       ['遊戲', '小遊戲'], GAMES.map(function (g) { return g.title; }).join(' '));
@@ -3677,7 +3677,7 @@ globalThis.KOS = globalThis.KOS || {};
       '渲染管線 解析 cascade 排版 繪製 支援表 ' +
       DOC_HTML_TAGS.concat(DOC_CSS_PROPS, DOC_JS_FEATURES)
         .map(function (r) { return r[0]; }).join(' '));
-    add('kavalan://about', '關於 Kavalan Web', 'ℹ️', '站務',
+    add('kavalan://about', '關於 WhiskyBoss Web', 'ℹ️', '站務',
       ['關於', '聲明'], '語料庫統計 內容聲明 示意資料');
     add('kavalan://help', '使用說明', '❓', '站務',
       ['說明', '快捷鍵', 'FAQ'],
@@ -3784,7 +3784,7 @@ globalThis.KOS = globalThis.KOS || {};
     var content;
     if (!q) {
       content = '<div class="empty"><div class="e-icon">🔎</div>' +
-        '<p>輸入關鍵字搜尋整個 Kavalan Web。</p>' +
+        '<p>輸入關鍵字搜尋整個 WhiskyBoss Web。</p>' +
         '<p>試試：' + tagChips(['威士忌', '火車', '鍵盤', '瀏覽器', '天氣', '咖啡']) +
         '</p></div>';
     } else if (!results.length) {
@@ -3963,7 +3963,7 @@ globalThis.KOS = globalThis.KOS || {};
     var w = wikiBySlug(params.slug);
     if (!w) return null;
     var body = '<article class="panel">' +
-      '<p class="card-meta">Kavalan 維基 · 列印版 · kavalan://wiki/article/' +
+      '<p class="card-meta">WhiskyBoss 維基 · 列印版 · kavalan://wiki/article/' +
         w.slug + '</p>' +
       '<h1>' + w.icon + ' ' + esc(w.title) + '</h1>' +
       '<p class="lead">' + esc(w.summary) + '</p>' +
@@ -4207,11 +4207,11 @@ globalThis.KOS = globalThis.KOS || {};
         '  </item>';
     }).join('\n');
     return {
-      title: 'Kavalan 新聞 RSS', favicon: '📡',
+      title: 'WhiskyBoss 新聞 RSS', favicon: '📡',
       contentType: 'application/rss+xml',
       html: '<?xml version="1.0" encoding="UTF-8"?>\n' +
         '<rss version="2.0">\n<channel>\n' +
-        '  <title>Kavalan 新聞（示意）</title>\n' +
+        '  <title>WhiskyBoss 新聞（示意）</title>\n' +
         '  <link>kavalan://news</link>\n' +
         '  <description>虛構示意新聞 feed</description>\n' +
         '  <language>zh-TW</language>\n' +
@@ -4321,7 +4321,7 @@ globalThis.KOS = globalThis.KOS || {};
       '<div class="e-icon">🧭</div>' +
       '<h1>404 — 找不到這個頁面</h1>' +
       '<p class="lead">網址 <code>kavalan://' + esc(path || '') +
-        '</code> 不在 Kavalan Web 語料庫裡。</p>' +
+        '</code> 不在 WhiskyBoss Web 語料庫裡。</p>' +
       '<p>可能是打錯字，或頁面已搬家。你是不是想找：</p>' +
       '<ul style="text-align:left;max-width:480px;margin:12px auto">' +
         suggestions.map(function (p) {
@@ -4525,14 +4525,14 @@ globalThis.KOS = globalThis.KOS || {};
 
   function listPages() {
     return [
-      { url: 'kavalan://home', title: 'Kavalan Web 首頁', favicon: '🏠', category: '入口' },
-      { url: 'kavalan://news', title: 'Kavalan 新聞', favicon: '📰', category: '新聞' },
-      { url: 'kavalan://wiki', title: 'Kavalan 維基', favicon: '📚', category: '維基' },
-      { url: 'kavalan://shop', title: 'Kavalan 商店', favicon: '🛒', category: '商店' },
+      { url: 'kavalan://home', title: 'WhiskyBoss Web 首頁', favicon: '🏠', category: '入口' },
+      { url: 'kavalan://news', title: 'WhiskyBoss 新聞', favicon: '📰', category: '新聞' },
+      { url: 'kavalan://wiki', title: 'WhiskyBoss 維基', favicon: '📚', category: '維基' },
+      { url: 'kavalan://shop', title: 'WhiskyBoss 商店', favicon: '🛒', category: '商店' },
       { url: 'kavalan://shop/cart', title: '購物車', favicon: '🛒', category: '商店' },
-      { url: 'kavalan://forum', title: 'Kavalan 論壇', favicon: '💬', category: '論壇' },
+      { url: 'kavalan://forum', title: 'WhiskyBoss 論壇', favicon: '💬', category: '論壇' },
       { url: 'kavalan://weather', title: '天氣預報', favicon: '🌤️', category: '天氣' },
-      { url: 'kavalan://mail', title: 'Kavalan 信箱', favicon: '✉️', category: '信箱' },
+      { url: 'kavalan://mail', title: 'WhiskyBoss 信箱', favicon: '✉️', category: '信箱' },
       { url: 'kavalan://games', title: '小遊戲', favicon: '🎮', category: '遊戲' },
       { url: 'kavalan://games/guess', title: '猜數字', favicon: '🎯', category: '遊戲' },
       { url: 'kavalan://games/memory', title: '記憶翻牌', favicon: '🃏', category: '遊戲' },

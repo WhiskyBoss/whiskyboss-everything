@@ -1,5 +1,5 @@
-/* Kavalan Everything — browser-ui.js
- * Kavalan Browser 的瀏覽器外殼（chrome UI）：分頁列、工具列、網址列與建議、
+/* WhiskyBoss Everything — browser-ui.js
+ * WhiskyBoss Browser 的瀏覽器外殼（chrome UI）：分頁列、工具列、網址列與建議、
  * 書籤列、主選單、尋找列、狀態列、canvas 檢視區與自訂捲軸、歷史／書籤／
  * 下載／設定／關於面板、alert/confirm/prompt/select 對話框、開發者工具
  * 容器、工作階段還原，以及多視窗支援。
@@ -23,7 +23,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
    * ================================================================ */
 
   var APP_ID = 'browser';
-  var APP_NAME = 'Kavalan Browser';
+  var APP_NAME = 'WhiskyBoss Browser';
   var APP_ICON = '🌐';
   var APP_CATEGORY = '網路';
   var APP_WIDTH = 1100;
@@ -68,11 +68,11 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 
   /* 內建頁面後備清單（B.pages 缺席時供建議與新分頁使用）。 */
   var FALLBACK_PAGES = [
-    { url: 'kavalan://home', title: 'Kavalan 首頁', icon: '🏠',
+    { url: 'kavalan://home', title: 'WhiskyBoss 首頁', icon: '🏠',
       description: '瀏覽器首頁與常用網站' },
     { url: 'kavalan://newtab', title: '新分頁', icon: '➕',
       description: '開啟新的空白分頁' },
-    { url: 'kavalan://search', title: 'Kavalan 搜尋', icon: '🔍',
+    { url: 'kavalan://search', title: 'WhiskyBoss 搜尋', icon: '🔍',
       description: '搜尋內建網站與頁面' },
     { url: 'kavalan://whisky', title: '威士忌地圖', icon: '🥃',
       description: '世界威士忌酒廠地圖' },
@@ -84,11 +84,11 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       description: '中華民國法條文查詢' },
     { url: 'kavalan://games', title: '遊戲大廳', icon: '🎮',
       description: '內建小遊戲集合' },
-    { url: 'kavalan://news', title: 'Kavalan 新聞', icon: '📰',
+    { url: 'kavalan://news', title: 'WhiskyBoss 新聞', icon: '📰',
       description: '示意新聞首頁' },
     { url: 'kavalan://weather', title: '天氣', icon: '🌤️',
       description: '台灣各地天氣' },
-    { url: 'kavalan://about', title: '關於 Kavalan Browser', icon: 'ℹ️',
+    { url: 'kavalan://about', title: '關於 WhiskyBoss Browser', icon: 'ℹ️',
       description: '引擎資訊與版本' },
     { url: 'kavalan://settings', title: '瀏覽器設定', icon: '⚙️',
       description: '首頁、縮放與瀏覽資料' },
@@ -233,7 +233,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       return fn.apply(thisArg || null, args || []);
     } catch (e) {
       if (typeof console !== 'undefined' && console.warn) {
-        console.warn('[Kavalan Browser]', e);
+        console.warn('[WhiskyBoss Browser]', e);
       }
       return undefined;
     }
@@ -611,8 +611,8 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         detail: '此頁面透過 HTTPS 載入（迷你引擎示意）。' };
     }
     if (p.scheme === 'kavalan' || p.scheme === 'about') {
-      return { icon: '🌐', label: 'Kavalan 內建頁面', level: 'internal',
-        detail: '這是 Kavalan Browser 內建的頁面，不經過網路。' };
+      return { icon: '🌐', label: 'WhiskyBoss 內建頁面', level: 'internal',
+        detail: '這是 WhiskyBoss Browser 內建的頁面，不經過網路。' };
     }
     if (p.scheme === 'file') {
       return { icon: '📄', label: '本機檔案', level: 'internal',
@@ -1101,7 +1101,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       B.createTab = function (opts) {
         var rt = runtime();
         if (!rt) {
-          throw new Error('Kavalan Browser runtime 尚未載入');
+          throw new Error('WhiskyBoss Browser runtime 尚未載入');
         }
         return rt.createTab(opts || {});
       };
@@ -1113,7 +1113,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         var win = openApp(APP_ID, args);
         if (!win && typeof document !== 'undefined') {
           notify('無法開啟瀏覽器',
-            'Kavalan Browser 尚未註冊或視窗管理員未就緒。', '⚠️');
+            'WhiskyBoss Browser 尚未註冊或視窗管理員未就緒。', '⚠️');
         }
         return win;
       };
@@ -1369,9 +1369,9 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       var page = pageForUrl(url);
       var query = searchQueryOf(url);
       if (query !== null) {
-        tab.title = query ? query + ' - Kavalan 搜尋' : 'Kavalan 搜尋';
+        tab.title = query ? query + ' - WhiskyBoss 搜尋' : 'WhiskyBoss 搜尋';
         tab.favicon = '🔍';
-        tab.heading = query ? '「' + query + '」的搜尋結果' : 'Kavalan 搜尋';
+        tab.heading = query ? '「' + query + '」的搜尋結果' : 'WhiskyBoss 搜尋';
         tab.bodyText = runtime()
           ? ''
           : '瀏覽器引擎（runtime）尚未載入，無法顯示搜尋結果。\n' +
@@ -1822,7 +1822,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         icon: '🔍',
         title: q,
         url: SEARCH_URL + encodeURIComponent(q),
-        detail: '以 Kavalan 搜尋',
+        detail: '以 WhiskyBoss 搜尋',
         score: isSearchQuery(q) ? 900 : 120
       });
     } else {
@@ -3401,7 +3401,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
             (err && err.message ? err.message : String(err)) +
             '\n請按 Ctrl+R 重新載入，或開啟開發者工具查看主控台。');
           if (typeof console !== 'undefined' && console.error) {
-            console.error('[Kavalan Browser] render', err);
+            console.error('[WhiskyBoss Browser] render', err);
           }
         }
       } else {
@@ -4503,7 +4503,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
           action: function () { openPanel('settings'); } },
         { label: '鍵盤快捷鍵', icon: '⌨️', shortcut: 'Ctrl+/',
           action: showShortcutsDialog },
-        { label: '關於 Kavalan Browser', icon: 'ℹ️',
+        { label: '關於 WhiskyBoss Browser', icon: 'ℹ️',
           action: function () { openPanel('about'); } }
       ], { className: 'kb-main-menu' });
       state.menuOpen = true;
@@ -5476,7 +5476,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         '點按首頁按鈕或 Alt+Home 時開啟的頁面。', homepageInput);
 
       var engineSelect = selectControl('kavalan', [
-        ['kavalan', 'Kavalan 搜尋']
+        ['kavalan', 'WhiskyBoss 搜尋']
       ], function () { /* 固定引擎 */ });
       engineSelect.disabled = true;
       settingRow(bodyEl, '搜尋引擎',
@@ -5613,7 +5613,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       el('div', 'kb-about-logo', APP_ICON, hero);
       el('div', 'kb-about-name', APP_NAME, hero);
       el('div', 'kb-about-version',
-        'Kavalan Everything · 迷你瀏覽器引擎', hero);
+        'WhiskyBoss Everything · 迷你瀏覽器引擎', hero);
       el('p', 'kb-about-detail',
         '以自製 HTML/CSS 解析、版面配置與 canvas 渲染引擎顯示頁面，' +
         '不使用 iframe。內建頁面以 kavalan:// 網址提供。', hero);
@@ -6032,7 +6032,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
           } catch (err) {
             panel = null;
             if (typeof console !== 'undefined' && console.warn) {
-              console.warn('[Kavalan Browser] devtools', err);
+              console.warn('[WhiskyBoss Browser] devtools', err);
             }
           }
         }
@@ -6869,7 +6869,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       width: APP_WIDTH,
       height: APP_HEIGHT,
       single: false,
-      description: 'Kavalan 迷你瀏覽器：自製引擎渲染內建網站',
+      description: 'WhiskyBoss 迷你瀏覽器：自製引擎渲染內建網站',
       open: function (args, win) {
         assemblePublicApi();
         return createBrowser(win, args || {});

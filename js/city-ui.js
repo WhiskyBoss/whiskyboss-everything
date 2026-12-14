@@ -1,5 +1,5 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
-/* Kavalan City UI (site #1001) — toolbar / HUD / budget / charts / info /
+/* WhiskyBoss City UI (site #1001) — toolbar / HUD / budget / charts / info /
    advisor ticker / minimap / save-load-export. Consumes KOS.city (sim) and
    KOS.cityRender (renderer) per SPEC.md contracts. All state lives in the
    open() closure so multiple city windows can run side by side. */
@@ -445,7 +445,7 @@ function kcityOpen(args, win) {
 
   if (!KOS.city || typeof KOS.city.createCity !== 'function') {
     var fatal = kcityEl('div', 'kcity-fatal',
-      '⚠️ 城市模擬核心（city-sim.js）尚未載入，Kavalan City 無法啟動。請重新整理 Kavalan OS 後再試。');
+      '⚠️ 城市模擬核心（city-sim.js）尚未載入，WhiskyBoss City 無法啟動。請重新整理 WhiskyBoss OS 後再試。');
     body.appendChild(fatal);
     return;
   }
@@ -495,7 +495,7 @@ function kcityOpen(args, win) {
   fileBtns.appendChild(kcityBtn('📂 開啟', '開啟 .city 檔案 (Ctrl+O)', function () { openDialog(); }));
   fileBtns.appendChild(kcityBtn('💾 儲存', '儲存城市 (Ctrl+S)', function () { saveCity(false); }));
   fileBtns.appendChild(kcityBtn('另存新檔', '另存為新的 .city 檔案', function () { saveCity(true); }));
-  fileBtns.appendChild(kcityBtn('📊 匯出預算', '把預算匯出到 Kavalan Sheet', function () { exportBudget(); }));
+  fileBtns.appendChild(kcityBtn('📊 匯出預算', '把預算匯出到 WhiskyBoss Sheet', function () { exportBudget(); }));
   top.appendChild(fileBtns);
 
   ui.cityName = kcityEl('div', 'kcity-cityname', '—');
@@ -755,7 +755,7 @@ function kcityOpen(args, win) {
       function () { exportBudget(); }, 'kcity-primary'));
     pane.appendChild(exportRow);
     pane.appendChild(kcityEl('div', 'kcity-note',
-      '匯出為 .sheet 檔案，可在 Kavalan Sheet 裡繼續分析與畫圖表。'));
+      '匯出為 .sheet 檔案，可在 WhiskyBoss Sheet 裡繼續分析與畫圖表。'));
 
     budgetRefs = { rows: rows, taxSlider: taxSlider, taxVal: taxVal, funding: funding, loanInfo: loanInfo };
   })();
@@ -856,7 +856,7 @@ function kcityOpen(args, win) {
 
     pane.appendChild(kcityEl('h4', '', '關於'));
     pane.appendChild(kcityEl('div', 'kcity-note',
-      'Kavalan City 是 Kavalan OS 內建的城市模擬遊戲。所有模型（需求、污染、地價、災害）皆為簡化示意，' +
+      'WhiskyBoss City 是 WhiskyBoss OS 內建的城市模擬遊戲。所有模型（需求、污染、地價、災害）皆為簡化示意，' +
       '非真實都市規劃建議。非營利教育用途。'));
 
     infoRefs = { bars: bars, coverage: coverage, stats: stats, inspectBox: inspectBox };
@@ -936,12 +936,12 @@ function kcityOpen(args, win) {
 
   /* ================= title / dirty ================= */
   function updateTitle() {
-    var name = city ? (city.name || '未命名城市') : 'Kavalan City';
+    var name = city ? (city.name || '未命名城市') : 'WhiskyBoss City';
     ui.cityName.textContent = name;
     ui.dirtyVal.textContent = dirty ? '● 未儲存' : (currentPath ? '已儲存' : '');
     ui.dirtyVal.style.color = dirty ? '#f5b942' : '#93a0ba';
     if (win && win.setTitle) {
-      try { win.setTitle('🏙️ Kavalan City — ' + name + (dirty ? ' ●' : '')); } catch (e) { /* noop */ }
+      try { win.setTitle('🏙️ WhiskyBoss City — ' + name + (dirty ? ' ●' : '')); } catch (e) { /* noop */ }
     }
   }
   function markDirty() {
@@ -1260,7 +1260,7 @@ function kcityOpen(args, win) {
   function newCityDialog() {
     guardDirty('建立新城市', function () {
       showDialog('🆕 建立新城市', function (content) {
-        var name = field(content, '城市名稱', textInput('Kavalan 市', '例如：噶瑪蘭市'));
+        var name = field(content, '城市名稱', textInput('WhiskyBoss 市', '例如：噶瑪蘭市'));
         var size = field(content, '地圖大小', selectInput(
           [['48', '小（48 × 48）'], ['64', '中（64 × 64）'], ['96', '大（96 × 96）']], '64'));
         var seedRow = kcityEl('div', 'kcity-field');
@@ -1379,7 +1379,7 @@ function kcityOpen(args, win) {
           var msg = (res && res.msg) || (label.replace('觸發', '') + '發生了！');
           banner('⚠️ ' + msg);
           pushAdvisor(msg);
-          notify('Kavalan City 災害', msg, '⚠️');
+          notify('WhiskyBoss City 災害', msg, '⚠️');
         }
         drawMap(); refreshAll();
       }, true);
@@ -1443,7 +1443,7 @@ function kcityOpen(args, win) {
         kcityFmt(loaded.population) + '，資金 ' + kcityMoney(loaded.funds) + '。繼續建設吧，市長！');
       toast('📂 已開啟 ' + path);
     } catch (e) {
-      if (!city) startNewCity({ name: 'Kavalan 市', w: 64, h: 64, seed: Math.floor(Math.random() * 1000000), funds: 20000 });
+      if (!city) startNewCity({ name: 'WhiskyBoss 市', w: 64, h: 64, seed: Math.floor(Math.random() * 1000000), funds: 20000 });
       toast('開啟失敗：' + (e.message || e));
       pushAdvisor('⚠️ 無法開啟 ' + path + '：' + (e.message || e) + '。已改為建立新城市。');
     }
@@ -1462,7 +1462,7 @@ function kcityOpen(args, win) {
       dirty = false;
       updateTitle();
       toast('💾 已儲存到 ' + path);
-      notify('Kavalan City', '「' + (city.name || '城市') + '」已儲存到 ' + path, '💾');
+      notify('WhiskyBoss City', '「' + (city.name || '城市') + '」已儲存到 ' + path, '💾');
       return true;
     } catch (e) {
       toast('儲存失敗：' + (e.message || e));
@@ -1479,7 +1479,7 @@ function kcityOpen(args, win) {
     showDialog('💾 另存新檔', function (content) {
       var path = field(content, '儲存路徑（.city）', textInput(suggested));
       content.appendChild(kcityEl('div', 'kcity-note',
-        '檔案會存進 Kavalan OS 的虛擬檔案系統，可在檔案總管裡找到。'));
+        '檔案會存進 WhiskyBoss OS 的虛擬檔案系統，可在檔案總管裡找到。'));
       return { path: path };
     }, [
       { label: '取消', value: false },
@@ -1510,9 +1510,9 @@ function kcityOpen(args, win) {
       return;
     }
     toast('📊 預算已匯出到 ' + path);
-    pushAdvisor('預算表已匯出到 ' + path + '，可以在 Kavalan Sheet 裡做進一步分析。');
+    pushAdvisor('預算表已匯出到 ' + path + '，可以在 WhiskyBoss Sheet 裡做進一步分析。');
     if (KOS.openApp) {
-      confirmDialog('📊 匯出完成', '預算已寫入 ' + path + '。要現在用 Kavalan Sheet 開啟嗎？',
+      confirmDialog('📊 匯出完成', '預算已寫入 ' + path + '。要現在用 WhiskyBoss Sheet 開啟嗎？',
         '開啟試算表', function () {
           try { KOS.openApp('sheet', { path: path }); }
           catch (e) { toast('開啟試算表失敗：' + (e.message || e)); }
@@ -1847,7 +1847,7 @@ function kcityOpen(args, win) {
       var text = kcityMsgText(d) || '城市發生災害！';
       banner('⚠️ ' + text);
       pushAdvisor(text);
-      notify('Kavalan City 災害', text, '⚠️');
+      notify('WhiskyBoss City 災害', text, '⚠️');
     });
     if (report && report.messages && report.messages.length && !disasters.length) {
       advisorIdx = 0;   /* newest city message first */
@@ -1941,7 +1941,7 @@ function kcityOpen(args, win) {
             });
           setTimeout(function () {
             if (!root.isConnected) {
-              notify('Kavalan City', '城市視窗已關閉，未儲存的變更已遺失。', '⚠️');
+              notify('WhiskyBoss City', '城市視窗已關閉，未儲存的變更已遺失。', '⚠️');
               cleanup();
             }
           }, 80);
@@ -1967,7 +1967,7 @@ function kcityOpen(args, win) {
     loadFromPath(args.path);
   } else {
     startNewCity({
-      name: 'Kavalan 市', w: 64, h: 64,
+      name: 'WhiskyBoss 市', w: 64, h: 64,
       seed: Math.floor(Math.random() * 1000000), funds: 20000
     });
   }
@@ -1980,7 +1980,7 @@ function kcityOpen(args, win) {
 if (KOS.registerApp) {
   KOS.registerApp({
     id: 'city',
-    name: 'Kavalan City',
+    name: 'WhiskyBoss City',
     icon: '🏙️',
     category: '遊戲',
     width: 1120,

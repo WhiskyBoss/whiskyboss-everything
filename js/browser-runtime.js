@@ -1,4 +1,4 @@
-/* Kavalan Everything — browser-runtime.js
+/* WhiskyBoss Everything — browser-runtime.js
  * 迷你瀏覽器引擎的執行期（runtime）：分頁、導航、頁面載入管線、
  * window/document 全域環境、事件派送、表單、尋找、縮放、捲動、
  * 下載、書籤/歷史/設定儲存。
@@ -26,7 +26,7 @@ globalThis.KOS = globalThis.KOS || {};
   var B = KOS.browser = KOS.browser || {};
 
   var VERSION = '1.0.0';
-  var USER_AGENT = 'KavalanBrowser/1.0 (Kavalan OS; zh-TW) KavalanEngine/1.0';
+  var USER_AGENT = 'WhiskyBossBrowser/1.0 (WhiskyBoss OS; zh-TW) WhiskyBossEngine/1.0';
   var HOME_URL = 'kavalan://home/';
   var SEARCH_HOST = 'search';
   var DEFAULT_HOST = 'home';
@@ -1363,7 +1363,7 @@ globalThis.KOS = globalThis.KOS || {};
     var title = status === 404 ? '找不到頁面' : '無法載入頁面';
     var detail = message || defaultErrorDetail(status);
     return '<!DOCTYPE html>\n<html lang="zh-TW"><head><meta charset="utf-8">' +
-      '<title>' + escapeHTML(title) + ' — Kavalan 瀏覽器</title>' +
+      '<title>' + escapeHTML(title) + ' — WhiskyBoss 瀏覽器</title>' +
       '<style>' + ERROR_PAGE_CSS + '</style></head><body>' +
       '<div class="card">' +
       '<p class="code">' + escapeHTML(status) + '</p>' +
@@ -1375,14 +1375,14 @@ globalThis.KOS = globalThis.KOS || {};
       '<a class="btn secondary" href="' + HOME_URL + '">回到首頁</a>' +
       '</div>' +
       '<p>錯誤代碼：' + escapeHTML(status) + ' ' +
-      escapeHTML(statusText(status)) + ' · Kavalan 瀏覽器</p>' +
+      escapeHTML(statusText(status)) + ' · WhiskyBoss 瀏覽器</p>' +
       '</div></body></html>';
   }
 
   function defaultErrorDetail(status) {
     if (status === 404) {
       return '您要找的頁面不存在。請檢查網址是否輸入正確，' +
-        '或是這個網站還沒有被收錄進 Kavalan 網路。';
+        '或是這個網站還沒有被收錄進 WhiskyBoss 網路。';
     }
     if (status === 403) return '這個頁面不允許存取，可能需要登入或權限不足。';
     if (status === 500) return '網站伺服器發生錯誤，請稍後再試一次。';
@@ -1393,7 +1393,7 @@ globalThis.KOS = globalThis.KOS || {};
   function subsystemMissingHTML(name, url) {
     return errorPageHTML(503, url,
       '瀏覽器子系統「' + name + '」尚未載入，無法顯示這個頁面。' +
-      '這通常代表引擎檔案不完整，請重新整理 Kavalan OS。');
+      '這通常代表引擎檔案不完整，請重新整理 WhiskyBoss OS。');
   }
 
   function plainTextPageHTML(title, text) {
@@ -2189,12 +2189,12 @@ globalThis.KOS = globalThis.KOS || {};
     var settings = store.getSettings();
     g.navigator = {
       userAgent: settings.userAgent || USER_AGENT,
-      appName: 'Kavalan Browser',
+      appName: 'WhiskyBoss Browser',
       appVersion: VERSION,
       language: settings.language || 'zh-TW',
       languages: [settings.language || 'zh-TW', 'zh', 'en'],
-      platform: 'Kavalan OS',
-      vendor: 'Kavalan',
+      platform: 'WhiskyBoss OS',
+      vendor: 'WhiskyBoss',
       onLine: true,
       cookieEnabled: true,
       hardwareConcurrency: 4,
@@ -4015,7 +4015,7 @@ globalThis.KOS = globalThis.KOS || {};
     if (/^(mailto:|tel:|sms:)/i.test(trimmed)) {
       if (isFn(tab.onExternalLink)) tab.onExternalLink(trimmed, tab);
       else if (tab._global) {
-        tab._global.alert('這是外部連結（' + trimmed + '），Kavalan 瀏覽器無法直接開啟。');
+        tab._global.alert('這是外部連結（' + trimmed + '），WhiskyBoss 瀏覽器無法直接開啟。');
       }
       return true;
     }

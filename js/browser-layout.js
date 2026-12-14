@@ -6,7 +6,7 @@ globalThis.KOS = globalThis.KOS || {};
   var B = KOS.browser;
 
   /* ================================================================
-   * Kavalan Everything — 迷你瀏覽器排版引擎 (browser-layout.js)
+   * WhiskyBoss Everything — 迷你瀏覽器排版引擎 (browser-layout.js)
    *
    * 實作 CSS 視覺格式化模型的實用子集：
    *   - 區塊排版（寬高、box-sizing、margin auto、margin collapsing）

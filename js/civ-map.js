@@ -4,7 +4,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
 var civ = KOS.civ || (KOS.civ = {});
 var mapGen = civ.mapGen || (civ.mapGen = {});
 
-/* Kavalan Everything 文明模組：六角地圖、程序生成、尋路與視野。
+/* WhiskyBoss Everything 文明模組：六角地圖、程序生成、尋路與視野。
    本檔只負責地圖層，不處理城市生產、科技或外交狀態。
    所有隨機流程皆由種子決定，相同輸入必產生相同地圖。 */
 

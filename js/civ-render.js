@@ -1,5 +1,5 @@
 var KOS = globalThis.KOS || (globalThis.KOS = {});
-/* Kavalan Everything #1002 — 文明模組渲染器 civ-render.js
+/* WhiskyBoss Everything #1002 — 文明模組渲染器 civ-render.js
    六角地圖、程序化圖示、城市橫幅、單位、霧、覆蓋圖層、小地圖與動畫。
    無圖片素材、無 DOM 載入相依；所有繪圖都在收到 ctx 的函式內進行。 */
 (function () {

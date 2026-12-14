@@ -1,4 +1,4 @@
-// Kavalan Everything #1002 — 文明模組：宗教系統（萬神殿、創教、壓力傳播、神學戰鬥、信仰購買、宗教勝利）
+// WhiskyBoss Everything #1002 — 文明模組：宗教系統（萬神殿、創教、壓力傳播、神學戰鬥、信仰購買、宗教勝利）
 // 純邏輯、headless 可測；資料表優先讀 civ.PANTHEONS / civ.BELIEFS / civ.RELIGION_NAMES（call-time），缺席時用內建後備表。
 var KOS = globalThis.KOS || (globalThis.KOS = {});
 (function () {
