@@ -1,10 +1,18 @@
+/*!
+ * Kavalan Everything — Site #1002
+ * Copyright (c) 2026 Kavalan-Whisky. All Rights Reserved.
+ * Unauthorized copying, modification, or redistribution is prohibited.
+ * See LICENSE. Build fingerprint: KAVALAN-EVERYTHING-1002-0B1BAA61F0564A84
+ */
 globalThis.KOS = globalThis.KOS || {};
 (function () {
   'use strict';
   var KOS = globalThis.KOS;
 
   KOS.version = '1.0.0';
-  KOS.BUILD_LINES = 633764;
+  KOS.BUILD_LINES = 633774;
+  KOS.COPYRIGHT = 'Copyright (c) 2026 Kavalan-Whisky. All Rights Reserved.';
+  KOS.BUILD_FINGERPRINT = 'KAVALAN-EVERYTHING-1002-0B1BAA61F0564A84';
   KOS.apps = {};
   KOS.notifications = [];
   KOS.stats = { bootTime: 0, appsOpened: 0, bootedAt: 0 };

@@ -2,7 +2,7 @@
 
 **Live: https://kavalan-whisky.github.io/kavalan-everything/**
 
-The 300,000-line challenge that landed at **633,764 lines** (HTML + CSS + JS,
+The 300,000-line challenge that landed at **633,774 lines** (HTML + CSS + JS,
 612,073 non-blank, zero dependencies, no build step). A complete platform
 built on Kavalan OS (#1001): 73 apps, one shared virtual filesystem,
 everything interoperates.
@@ -59,3 +59,12 @@ for t in tests/test-*.js; do node "$t"; done
 Non-profit, educational use only. Simulated/estimated data is labelled 示意
 and does not represent real data or professional advice; finance demos are
 not investment advice. 未滿十八歲禁止飲酒。
+
+## Copyright
+
+Copyright (c) 2026 Kavalan-Whisky. All Rights Reserved.
+
+No part of this work — source code, design, artwork, or text — may be
+copied, modified, or redistributed without prior written permission.
+See [LICENSE](LICENSE). Unauthorized use may result in DMCA takedown
+requests and other legal remedies.
