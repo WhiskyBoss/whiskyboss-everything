@@ -4033,7 +4033,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       fields = {};
       if (mode === 'text') {
         fields.text = field(formBox, '內容（網址會自動補 https://）',
-          'https://kavalan-whisky.github.io/', (args && args.text) || '');
+          'https://whiskyboss.github.io/', (args && args.text) || '');
         fields.text.addEventListener('input', render);
       } else if (mode === 'wifi') {
         fields.ssid = field(formBox, 'Wi-Fi 名稱 (SSID)', 'MyWiFi', '');

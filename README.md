@@ -1,6 +1,6 @@
 # Kavalan Everything — 第 1002 個網站
 
-**Live: https://kavalan-whisky.github.io/kavalan-everything/**
+**Live: https://whiskyboss.github.io/kavalan-everything/**
 
 The 300,000-line challenge that landed at **633,774 lines** (HTML + CSS + JS,
 612,073 non-blank, zero dependencies, no build step). A complete platform
@@ -62,7 +62,7 @@ not investment advice. 未滿十八歲禁止飲酒。
 
 ## Copyright
 
-Copyright (c) 2026 Kavalan-Whisky. All Rights Reserved.
+Copyright (c) 2026 WhiskyBoss. All Rights Reserved.
 
 No part of this work — source code, design, artwork, or text — may be
 copied, modified, or redistributed without prior written permission.

@@ -684,7 +684,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     { ssid: 'NTUB-Campus', signal: 58, security: 'WPA2-Enterprise', band: '5 GHz', channel: 36 },
     { ssid: 'CoffeeShop_5F', signal: 47, security: 'WPA2', band: '2.4 GHz', channel: 11 },
     { ssid: 'xfinitywifi', signal: 33, security: '開放', band: '2.4 GHz', channel: 3 },
-    { ssid: 'Kavalan-Whisky-Office', signal: 78, security: 'WPA3', band: '5 GHz', channel: 157 }
+    { ssid: 'WhiskyBoss-Office', signal: 78, security: 'WPA3', band: '5 GHz', channel: 157 }
   ];
   function signalBars(signal) {
     signal = clamp(signal, 0, 100);

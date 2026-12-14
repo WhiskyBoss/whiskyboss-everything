@@ -1630,7 +1630,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
     ['kavalan-markdown', 'Markdown 轉 HTML（示意）', ['1.0.0', '1.5.0', '2.0.0'], { 'kavalan-color': '^2.0.0' }, 42000, ['文件']],
     ['kavalan-queue', '工作佇列（示意）', ['0.8.0', '1.0.0'], { 'kavalan-date': '>=1.0.0 <3.0.0' }, 9700, ['工具']],
     ['kavalan-orm-lite', '輕量資料對映（示意）', ['0.2.0', '0.4.0'], { 'kavalan-json': '^1.0.0', 'kavalan-queue': '^1.0.0' }, 7300, ['資料']],
-    ['kavalan-whisky-data', '威士忌酒廠資料集（示意）', ['1.0.0', '1.1.0'], { 'kavalan-csv': '^1.0.0' }, 26500, ['資料', '威士忌']],
+    ['whiskyboss-data', '威士忌酒廠資料集（示意）', ['1.0.0', '1.1.0'], { 'kavalan-csv': '^1.0.0' }, 26500, ['資料', '威士忌']],
     ['kavalan-tw-geo', '台灣地理資料（示意）', ['1.0.0', '2.0.0'], { 'kavalan-json': '^1.0.0' }, 19300, ['台灣', '資料']],
     ['kavalan-game-kit', '2D 遊戲工具包（示意）', ['0.9.0', '1.0.0', '1.3.0'], { 'kavalan-color': '~2.0.0', 'kavalan-queue': '^1.0.0' }, 35400, ['遊戲']],
     ['kavalan-ai-lite', '小型機器學習工具（示意）', ['0.1.0', '0.3.0'], { 'kavalan-chart': '^1.0.0' }, 11200, ['AI']]
@@ -3328,7 +3328,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
       sample: '範例 A123456789 與 B287654321（皆為虛構示意）',
       note: '僅示意格式，不做檢查碼驗證，請勿輸入真實證號' },
     { name: 'URL', pattern: 'https?://[^\\s/$.?#][^\\s]*', flags: 'gi',
-      sample: '見 https://kavalan-whisky.github.io/kavalan-everything/ 與 http://example.com/a?b=1',
+      sample: '見 https://whiskyboss.github.io/kavalan-everything/ 與 http://example.com/a?b=1',
       note: '示意擷取，尾端標點可能被包含' },
     { name: '日期 YYYY-MM-DD', pattern: '(\\d{4})-(\\d{2})-(\\d{2})', flags: 'g',
       sample: '活動 2026-12-15 至 2026-12-20，報名截止 2026-12-01',

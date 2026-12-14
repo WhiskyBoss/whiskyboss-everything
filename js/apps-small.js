@@ -2787,7 +2787,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
           ? Number(KOS.BUILD_LINES).toLocaleString('zh-TW') + ' 行'
           : '—');
       infoCard('網站編號', '第 1001 個');
-      infoCard('作者', 'Kavalan-Whisky');
+      infoCard('作者', 'WhiskyBoss');
 
       var feat = h('div', 'text-align:left;margin:6px 0 4px;', null, scroll);
       h('h3', 'font-size:15px;margin:0 0 8px;', '✨ 內建功能', feat);
@@ -2824,11 +2824,11 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         'display:flex;gap:14px;justify-content:center;flex-wrap:wrap;' +
         'margin:14px 0 4px;font-size:13px;', null, scroll);
       [['🌐 千站入口 Portal',
-        'https://kavalan-whisky.github.io/kavalan-portal/'],
+        'https://whiskyboss.github.io/kavalan-portal/'],
        ['🌌 網站星系 Galaxy',
-        'https://kavalan-whisky.github.io/site-galaxy/'],
+        'https://whiskyboss.github.io/site-galaxy/'],
        ['🎉 第 1000 站',
-        'https://kavalan-whisky.github.io/kavalan-1000/']].forEach(function (pair) {
+        'https://whiskyboss.github.io/kavalan-1000/']].forEach(function (pair) {
         var a = h('a', 'color:#5b9bff;text-decoration:none;', pair[0], links);
         a.href = pair[1];
         a.target = '_blank';
@@ -2843,7 +2843,7 @@ var KOS = globalThis.KOS || (globalThis.KOS = {});
         '本站不販售任何酒類；未滿十八歲禁止飲酒，酒後請勿駕車。',
         scroll);
       h('div', 'font-size:12px;opacity:.55;margin-top:8px;',
-        '© Kavalan-Whisky・以純 HTML / CSS / JavaScript 打造，無外部相依。',
+        '© WhiskyBoss・以純 HTML / CSS / JavaScript 打造，無外部相依。',
         scroll);
     }
   });
